@@ -19,10 +19,12 @@ The app was written entirely by Claude Code.
 | --- | --- |
 | ![Home](docs/screens/home.jpg) | ![Movies](docs/screens/movies.jpg) |
 | ![Movie page](docs/screens/details.jpg) | ![Player](docs/screens/player.jpg) |
+| ![Time line with chapters and preview](docs/screens/timeline.jpg) | ![Finer winding: hold OK and pull up](docs/screens/finer.jpg) |
+| ![Request titles](docs/screens/requests.jpg) | ![Surprise me](docs/screens/surprise.jpg) |
 | ![Search](docs/screens/search.jpg) | ![Movie map](docs/screens/map.jpg) |
 | ![Liquid Glass](docs/screens/glass.jpg) | ![Player with Liquid Glass](docs/screens/glass-player.jpg) |
-| ![Saved scene](docs/screens/scene.jpg) | ![Surprise me](docs/screens/surprise.jpg) |
-| ![Kids mode](docs/screens/kids.jpg) | ![Sign in](docs/screens/signin.jpg) |
+| ![Saved scene](docs/screens/scene.jpg) | ![Kids mode](docs/screens/kids.jpg) |
+| ![Year in review](docs/screens/review.jpg) | ![Sign in](docs/screens/signin.jpg) |
 
 **Languages:** German, English, French, Spanish, Italian and Dutch. The app follows the language of the TV; you can also pick one in the settings (first entry). The translations were machine-made and have not been checked by native speakers, corrections are welcome.
 
@@ -67,13 +69,14 @@ The connection to the Jellyfin server is plain **HTTP**, HTTPS is not supported 
 - Movies, shows, collections, genres, favorites and a search that tolerates typos and also takes text from the phone
 - Direct play including HDR and Dolby Atmos as far as the TV supports it; otherwise the server repackages or converts the file
 - Audio tracks, text and PGS subtitles, two subtitles at once, chapters, skip intro, next episode, preloading for a fast start
+- A time line for the Magic Remote: point at it and it opens up with time marks, chapters and a preview; hold OK and pull up to wind finer; one press takes you back after a jump
 - Quote search: type a line and the movie starts at that point (reads the text subtitles of the library while the app is open)
 - Favorite scenes, background facts while paused, “must be finished by …”, missing parts of movie series, a map of movies and people
 - Keep watching in the corner while you browse: press Back twice during a movie (once ends it)
 - Two looks: classic, or Liquid Glass with bars, buttons and windows that let the background shine through
 - “Surprise me”: a few questions, one suggestion
 - Phone as remote control, SyncPlay, kids mode with PIN, yearly review
-- Optional: requests through Seerr, calendar from Sonarr and Radarr, notifications and camera picture through Home Assistant
+- Optional: requests through Seerr, starting with the missing parts of your film series, calendar from Sonarr and Radarr, notifications and camera picture through Home Assistant
 
 How to connect the phone and Home Assistant, with ready-made automations: [Phone and Home Assistant](docs/PHONE-AND-HOME-ASSISTANT.md).
 

@@ -80,6 +80,6 @@ impl App {
         self.parts.chapters = [("The Storm", 0), ("Night Watch", 1_260_000), ("The Signal", 2_700_000), ("First Light", 4_320_000)].iter().map(|c| (c.1, c.0.to_string())).collect();
         if let Some(p) = &mut self.player { p.begin_at(4_560_000); p.sub = Some(0); }
         let line = |a: i64, b: i64, t: &str| subs::Line { from: 4_560_000 + a, to: 4_560_000 + b, text: vec![t.into()] };
-        self.subs = Some(subs::Subs::Text(vec![line(1500, 4200, "Keep the light burning."), line(4900, 8200, "Someone out there is still looking for it.")]));
+        self.subs = Some(subs::Subs::Text(vec![line(1500, 4200, "Keep the light burning.")]));
     }
 }

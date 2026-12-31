@@ -14,7 +14,17 @@ def cast(x):
 def media(x): return [{'Id': 's' + x['id'], 'Bitrate': 62000000, 'Size': 48 * 10**9, 'Container': 'mkv', 'DefaultAudioStreamIndex': 1, 'MediaStreams': [
     {'Type': 'Video', 'Index': 0, 'Codec': 'hevc', 'Width': 3840, 'Height': 2160, 'VideoRangeType': 'DOVIWithHDR10'}, {'Type': 'Audio', 'Index': 1, 'Codec': 'truehd', 'Channels': 8, 'DisplayTitle': 'English - TrueHD Atmos - 7.1', 'Language': 'eng'},
     {'Type': 'Audio', 'Index': 2, 'Codec': 'eac3', 'Channels': 6, 'DisplayTitle': 'Spanish - Dolby Digital+ - 5.1', 'Language': 'spa'}, {'Type': 'Subtitle', 'Index': 3, 'Codec': 'subrip', 'IsTextSubtitleStream': True, 'IsExternal': True, 'Language': 'eng', 'DisplayTitle': 'English'}]}]
-def base(x): return {'Id': x['id'], 'Name': x['title'], 'SortName': x['title'].lower().removeprefix('the ').removeprefix('a '), 'ProductionYear': x['year'], 'PremiereDate': f"{x['year']}-{1 + x['seed'] % 12:02}-14T00:00:00.0000000Z", 'Genres': x['genres'], 'Overview': x['text'], 'OfficialRating': AGE[x['age']],
+WISH = D['wishes']; SERIES = {w['of']: n for n, w in enumerate(WISH) if w['of']}
+def ids(x): return {'ProviderIds': {'Tmdb': str(5000 + int(x['id'][1:])), **({'TmdbCollection': str(100 + SERIES[x['id']])} if x['id'] in SERIES else {})}} if x['id'][0] == 'm' else {}
+def seerr(p, q):
+    f = lambda w: {'id': 8000 + int(w['id'][2:]), 'mediaType': 'movie', 'title': w['title'], 'overview': w['text'], 'releaseDate': f"{w['year']}-05-01", 'posterPath': f"/P-{w['id']}.jpg"}
+    if p.endswith('/auth/me'): return {'id': 1}
+    if '/collection/' in p: k = WISH[int(p.rsplit('/', 1)[1]) - 100]; o = MAP[k['of']]; return {'name': o['title'] + ' Collection', 'parts': [{'id': 5000 + int(o['id'][1:]), 'mediaType': 'movie', 'title': o['title'], 'releaseDate': f"{o['year']}-05-01"}, f(k)]}
+    if p.endswith('/search'):
+        t = q.get('query', [''])[0].lower(); own = [{'id': 5000 + int(m['id'][1:]), 'mediaType': 'movie', 'title': m['title'], 'releaseDate': f"{m['year']}-05-01", 'mediaInfo': {'status': 5, 'jellyfinMediaId': m['id']}} for m in D['movies'] if t in m['title'].lower()]
+        return {'results': [f(w) for w in WISH if t in w['title'].lower()] + own}
+    return {'results': []}
+def base(x): return ids(x) | {'Id': x['id'], 'Name': x['title'], 'SortName': x['title'].lower().removeprefix('the ').removeprefix('a '), 'ProductionYear': x['year'], 'PremiereDate': f"{x['year']}-{1 + x['seed'] % 12:02}-14T00:00:00.0000000Z", 'Genres': x['genres'], 'Overview': x['text'], 'OfficialRating': AGE[x['age']],
     'CommunityRating': x['score'], 'BackdropImageTags': ['x'], 'ImageTags': {'Primary': 'x', 'Logo': 'x'}, 'People': cast(x)}
 def movie(x, full=True):
     i = x['id']; o = base(x) | {'Type': 'Movie', 'RunTimeTicks': x['mins'] * MIN, 'Trickplay': {'s' + i: {'320': {'Width': 320, 'Height': 134, 'TileWidth': 10, 'TileHeight': 10, 'ThumbnailCount': 588, 'Interval': 10000}}} if i == 'm0' else {}, 'UserData': {'PlaybackPositionTicks': POS.get(i, 0) * MIN, 'PlayedPercentage': 100 * POS.get(i, 0) / x['mins'], 'Played': i in SEEN and i not in POS, 'IsFavorite': i in FAV}}
@@ -67,6 +77,8 @@ class H(http.server.BaseHTTPRequestHandler):
             try: b = image(path, q)
             except Exception as e: print('image', path, repr(e), flush=True); return self.out({}, code=404)
             return self.out(*b)
+        if path.startswith('/poster/'): return self.out(open(f'{ART}/{os.path.basename(path)}', 'rb').read(), 'image/jpeg')
+        if path.startswith('/seerr/'): return self.out(seerr(path, q))
         if path == '/QuickConnect/Connect': return self.out({'Authenticated': 'manual' not in sys.argv})
         if path == '/System/Info/Public': return self.out({'ServerName': 'Living Room', 'Version': '10.11.0'})
         if path == '/Users/Public': return self.out([{'Id': 'u1', 'Name': 'Alex', 'HasPassword': True}, {'Id': 'u2', 'Name': 'Guest', 'HasPassword': False}])

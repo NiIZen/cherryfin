@@ -64,10 +64,26 @@ Starling Avenue|2025|32|Comedy,Romance|0|7.9|city|sunset|couple|script|A street,
 Low Orbit|2023|49|Science Fiction,Comedy|6|8.2|space|gold|astronaut|slab|The cleaning crew of a space station saves the world. Again. In the night shift.'''
 P=['Ines Halloran','Matteo Varga','Priya Lindqvist','Jonah Okafor','Clara Winterfeld','Teo Marchetti','Amara Sund','Felix Arbogast','Noor Castellan','Ivo Brandt','Mei Tanaka-Ross','Solomon Pryce','Greta Vasile','Rafael Quill','Hanna Osterberg','Dario Finch','Leila Montrose','Oskar Wyndham','Yuna Feldspar','Caspar Holt','Nadia Ferrow','Emil Sorrento','Tessa Blackwood','Arjun Mercer']
 R=['Ida','The Keeper','Captain Rourke','Marlow','Dr. Sen','Old Per','Juno','Inspector Vale','Tomas','The Stranger','Wren','Agnes','Kit','Commander Oyelaran','Mina','Silas']
+# Titles that are not in the library: missing parts of a series (last column: the film it belongs to) and finds for "light".
+W='''Northbound: The Long Night|2020|101|Adventure|6|7.4|aurora|night|cabin|wide|The postman is snowed in with a letter that must not arrive.|m25
+Saturn Motel: Checkout|2022|94|Comedy,Science Fiction|6|7.2|space|mint|rocket|slab|Room 41 has never existed. Somebody has just booked it.|m33
+Kilometer One|2022|99|Drama,Comedy|6|7.5|road|sunset|car|slab|Father and daughter drive home again. This time they talk.|m18
+Iron Tide: Undertow|2023|121|Action,Drama|16|7.0|storm|teal|boat|heavy|What the storm sank is coming back up.|m15
+November Ghosts|2021|93|Comedy,Fantasy|6|7.0|hill|fog|house|gothic|The hotel is closed for the season, which the ghosts have been looking forward to all year.|m26
+Shadows of Arden|2022|114|Fantasy,Drama|12|7.6|forest|plum|deer|serif|The forest remembers her as well.|m7
+The Umbrella Thief Returns|2021|90|Comedy,Crime|0|7.1|city|coral|umbrella|round|Now the raincoats are gone too.|m41
+Hollow Creek: Downstream|2019|91|Horror,Mystery|16|6.4|forest|night|house|heavy|Everything that whispers has to come out somewhere.|m13
+Seven Rivers: The Delta|2020|117|Adventure,Drama|6|7.3|peaks|dawn|boat|serif|The last river has a hundred mouths.|m34
+Vanishing Blue: Surface|2023|105|Mystery,Drama|12|7.4|deep|violet|diver|wide|She was not the only one who came back.|m43
+Lightweavers|2024|108|Fantasy,Adventure|6|7.9|aurora|aurora|walker|serif|Two sisters mend the northern lights by hand.|
+Nine Lights North|2025|97|Drama|6|7.7|sea|dusk|lighthouse|wide|Nine lighthouses, one bicycle and a promise.|
+City of Rain and Light|2022|112|Romance,Drama|6|7.5|city|rain|couple|script|They only see each other in puddles.|
+The Lamplighter's Holiday|2023|89|Family,Comedy|0|7.6|hill|gold|shop|round|For one week the town has to do without him.|
+Slow Light|2026|126|Science Fiction,Mystery|12|8.0|rings|cobalt||wide|The signal is four hundred years old and it answers their questions.|'''
 def rows(t,k): 
     o=[]
     for n,l in enumerate(t.splitlines()):
         a=l.split('|'); o.append(dict(id=f'{k}{n}',title=a[0],year=int(a[1]),mins=int(a[2]),genres=a[3].split(','),age=int(a[4]),score=float(a[5]),scene=a[6],pal=a[7],fig=a[8],type=a[9],text=a[10],seed=n*7+(3 if k=='m' else 211)))
     return o
-D=dict(movies=rows(M,'m'),shows=rows(T,'x'),people=P,roles=R)
+D=dict(movies=rows(M,'m'),shows=rows(T,'x'),wishes=[r|{'of':l.split('|')[11]} for r,l in zip(rows(W,'mw'),W.splitlines())],people=P,roles=R)
 if __name__=='__main__': json.dump(D,open('data.json','w'),indent=0); print(len(D['movies']),len(D['shows']),len(P))
