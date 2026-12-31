@@ -1,0 +1,13 @@
+.toolchain/
+target/
+release/
+app/config.json
+__pycache__/
+
+# Drafts and the large video stay on this computer
+design/icons/kirschen/
+design/icons/jellyfin/
+design/icons/varianten/
+design/icons/weich/
+design/icons/heutiges/*.png
+docs/demo-1080p.mp4

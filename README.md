@@ -1,0 +1,90 @@
+# Cherryfin Native
+
+![Cherryfin Native](docs/icon160.png)
+
+Native Jellyfin client for LG webOS TVs, written in Rust. There is no browser inside: SDL2 draws the interface, and the TV's own media player plays the original file.
+Independent project, not affiliated with LG, Apple or the Jellyfin project.
+
+The app was written entirely by Claude Code.
+
+[![Demo video](docs/demo.webp)](docs/demo.mp4)
+
+*Click the preview for the full video. All movies, shows, people and ratings in it are invented; the artwork was drawn for this demo.*
+
+| | |
+| --- | --- |
+| ![Home](docs/screens/home.jpg) | ![Movies](docs/screens/movies.jpg) |
+| ![Movie page](docs/screens/details.jpg) | ![Player](docs/screens/player.jpg) |
+| ![Search](docs/screens/search.jpg) | ![Movie map](docs/screens/map.jpg) |
+| ![Liquid Glass](docs/screens/glass.jpg) | ![Player with Liquid Glass](docs/screens/glass-player.jpg) |
+| ![Saved scene](docs/screens/scene.jpg) | ![Surprise me](docs/screens/surprise.jpg) |
+| ![Kids mode](docs/screens/kids.jpg) | ![Sign in](docs/screens/signin.jpg) |
+
+**Languages:** German, English, French, Spanish, Italian and Dutch. The app follows the language of the TV; you can also pick one in the settings (first entry). The translations were machine-made and have not been checked by native speakers, corrections are welcome.
+
+## Does it need a rooted TV?
+
+It is built to work without root. The app is a normal webOS package, runs inside the TV's app sandbox with its own restricted user, and uses no root functions.
+
+| | Regular TV, Developer Mode | Rooted TV, Homebrew Channel |
+| --- | --- | --- |
+| Installing | from a computer | from a computer or on the TV |
+| Expiry | LG removes the app when the Developer Mode session runs out, so renew it in time | none |
+
+**Tested so far:** one TV, an LG OLED C3 (2023), which is rooted. Installing on a TV without root and other models have not been tried yet. Reports are welcome under [Issues](../../issues).
+
+- webOS 5 (2020 models) is the minimum by design; the app relies on a video window function of webOS 5 and newer.
+- On some TVs, Developer Mode is known to block video in native apps. If the interface works but no video starts, please report the model.
+
+## Installing without root
+
+1. Create a free LG developer account and install the **Developer Mode** app from the LG Content Store on the TV.
+2. Sign in there, turn on **Dev Mode Status** and then **Key Server**.
+3. Install [webOS Dev Manager](https://github.com/webosbrew/dev-manager-desktop) on a computer in the same network and add the TV.
+4. Download `org.cherryfin.nativetv_<version>_arm.ipk` from [Releases](../../releases/latest) and install it in Dev Manager under **Apps**.
+
+Extend the session in the Developer Mode app from time to time. Once it has expired, the apps installed this way are gone, including their sign-in and settings.
+
+## First start
+
+The app looks for Jellyfin servers in the home network. Sign in with your phone (QR code), Quick Connect, or name and password. The password is neither stored nor logged.
+
+The connection to the Jellyfin server is plain **HTTP**, HTTPS is not supported yet. Use the app in your home network only.
+
+## Features
+
+- Movies, shows, collections, genres, favorites and a search that tolerates typos and also takes text from the phone
+- Direct play including HDR and Dolby Atmos as far as the TV supports it; otherwise the server repackages or converts the file
+- Audio tracks, text and PGS subtitles, two subtitles at once, chapters, skip intro, next episode, preloading for a fast start
+- Quote search: type a line and the movie starts at that point (reads the text subtitles of the library while the app is open)
+- Favorite scenes, background facts while paused, “must be finished by …”, missing parts of movie series, a map of movies and people
+- Keep watching in the corner while you browse: press Back twice during a movie (once ends it)
+- Two looks: classic, or Liquid Glass with bars, buttons and windows that let the background shine through
+- “Surprise me”: a few questions, one suggestion
+- Phone as remote control, SyncPlay, kids mode with PIN, yearly review
+- Optional: requests through Seerr, calendar from Sonarr and Radarr, notifications and camera picture through Home Assistant
+
+## What leaves the home network
+
+No tracking and no account with the app. For extras it asks public services, using only public title numbers and names:
+
+| Service | For |
+| --- | --- |
+| api.agregarr.org, Wikidata, api.tvmaze.com | ratings, movie series |
+| Wikipedia (in your language) | facts while paused |
+| JustWatch, mdblist.com | rows under “Discover”, posters of missing titles |
+| api.kinocheck.com, YouTube app | trailers |
+
+Ratings, facts and the discover rows can be turned off in the settings.
+
+## Building
+
+    rustup target add armv7-unknown-linux-gnueabi
+    python -m venv .toolchain && .toolchain/Scripts/python -m pip install ziglang cargo-zigbuild
+    bash build.sh --public     # Windows with Git Bash -> release/public/
+
+Structure, quirks and test helpers are described in [docs/ENTWICKLUNG.md](docs/ENTWICKLUNG.md) (German).
+
+## License
+
+[GPL-3.0](LICENSE). Third-party software: [THIRD-PARTY.md](THIRD-PARTY.md).

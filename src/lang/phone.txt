@@ -1,0 +1,45 @@
+# The page on the phone. No straight quotes: the texts also stand inside scripts and attributes.
+Anmelden|Sign in|Connexion|Iniciar sesión|Accedi|Inloggen
+Name und Passwort hier eingeben oder einfügen. Der Fernseher meldet sich dann an.|Type or paste your name and password here. The TV then signs in.|Saisissez ou collez ici votre nom et votre mot de passe. Le téléviseur se connecte ensuite.|Escribe o pega aquí tu nombre y contraseña. El televisor iniciará sesión.|Scrivi o incolla qui nome e password. Il televisore effettua poi l’accesso.|Typ of plak hier je naam en wachtwoord. De tv logt dan in.
+Passwort|Password|Mot de passe|Contraseña|Password|Wachtwoord
+Zeigen|Show|Afficher|Mostrar|Mostra|Tonen
+Verbinden|Connect|Connecter|Conectar|Collega|Verbinden
+Tippe einen Titel. Der Fernseher zeigt die Treffer sofort.|Type a title. The TV shows the matches right away.|Tapez un titre. Le téléviseur affiche aussitôt les résultats.|Escribe un título. El televisor muestra los resultados al momento.|Scrivi un titolo. Il televisore mostra subito i risultati.|Typ een titel. De tv toont de resultaten meteen.
+Film, Serie, Folge, Person|Movie, show, episode, person|Film, série, épisode, personne|Película, serie, episodio, persona|Film, serie, episodio, persona|Film, serie, aflevering, persoon
+Am Fernseher ist gerade nichts einzugeben. Öffne dort die Suche, dann kannst du hier tippen.|There is nothing to type on the TV right now. Open the search there, then you can type here.|Il n’y a rien à saisir sur le téléviseur pour l’instant. Ouvrez-y la recherche, puis tapez ici.|Ahora no hay nada que escribir en el televisor. Abre allí la búsqueda y podrás escribir aquí.|Al momento non c’è nulla da scrivere sul televisore. Apri lì la ricerca, poi potrai scrivere qui.|Er valt nu niets in te vullen op de tv. Open daar het zoeken, dan kun je hier typen.
+Stelle im Film|Position in the movie|Position dans le film|Posición en la película|Posizione nel film|Plek in de film
+Zurückspringen|Skip back|Reculer|Saltar atrás|Salta indietro|Terugspringen
+Abspielen oder Pause|Play or pause|Lecture ou pause|Reproducir o pausar|Riproduci o pausa|Afspelen of pauzeren
+Vorspringen|Skip forward|Avancer|Saltar adelante|Salta avanti|Vooruitspringen
+Beenden|Stop|Arrêter|Detener|Interrompi|Stoppen
+Hoch|Up|Haut|Arriba|Su|Omhoog
+Lauter|Louder|Plus fort|Más volumen|Alza il volume|Harder
+Links|Left|Gauche|Izquierda|Sinistra|Links
+Rechts|Right|Droite|Derecha|Destra|Rechts
+Ton aus|Mute|Couper le son|Silenciar|Disattiva audio|Geluid uit
+Runter|Down|Bas|Abajo|Giù|Omlaag
+Leiser|Quieter|Moins fort|Menos volumen|Abbassa il volume|Zachter
+Film, Serie oder ein Satz daraus|Movie, show or a line from it|Film, série ou une réplique|Película, serie o una frase de ella|Film, serie o una sua battuta|Film, serie of een zin eruit
+Alles|All|Tout|Todo|Tutto|Alles
+Ungesehen|Unwatched|Non vus|Sin ver|Non visti|Niet gezien
+Am Fernseher abspielen|Play on the TV|Lire sur le téléviseur|Reproducir en el televisor|Riproduci sul televisore|Afspelen op de tv
+Am Fernseher zeigen|Show on the TV|Afficher sur le téléviseur|Mostrar en el televisor|Mostra sul televisore|Tonen op de tv
+Schließen|Close|Fermer|Cerrar|Chiudi|Sluiten
+Der Fernseher meldet sich an …|The TV is signing in …|Le téléviseur se connecte…|El televisor está iniciando sesión…|Il televisore sta effettuando l’accesso…|De tv logt in …
+Fernseher nicht erreichbar|TV not reachable|Téléviseur injoignable|No se puede acceder al televisor|Televisore non raggiungibile|Tv niet bereikbaar
+Wird geprüft …|Checking …|Vérification…|Comprobando…|Verifica in corso…|Wordt gecontroleerd …
+Verbergen|Hide|Masquer|Ocultar|Nascondi|Verbergen
+Szene gemerkt|Scene saved|Scène enregistrée|Escena guardada|Scena salvata|Scène bewaard
+Am Fernseher fortsetzen|Resume on the TV|Reprendre sur le téléviseur|Continuar en el televisor|Riprendi sul televisore|Verder kijken op de tv
+Startet am Fernseher|Starting on the TV|Lancement sur le téléviseur|Empieza en el televisor|Si avvia sul televisore|Start op de tv
+Wird am Fernseher gezeigt|Shown on the TV|Affiché sur le téléviseur|Se muestra en el televisor|Mostrato sul televisore|Wordt op de tv getoond
+In diesen Szenen gesagt|Said in these scenes|Dit dans ces scènes|Se dice en estas escenas|Detto in queste scene|Gezegd in deze scènes
+Szene startet am Fernseher|The scene starts on the TV|La scène démarre sur le téléviseur|La escena empieza en el televisor|La scena si avvia sul televisore|De scène start op de tv
+Alle Titel|All titles|Tous les titres|Todos los títulos|Tutti i titoli|Alle titels
+Dazu gibt es in deiner Bibliothek nichts.|Nothing in your library matches.|Rien dans votre bibliothèque ne correspond.|No hay nada parecido en tu biblioteca.|Nella tua libreria non c’è nulla di simile.|Daarover staat niets in je bibliotheek.
+Mehr zeigen|Show more|Afficher plus|Mostrar más|Mostra altro|Meer tonen
+Läuft am Fernseher|Playing on the TV|En lecture sur le téléviseur|Se reproduce en el televisor|In riproduzione sul televisore|Speelt op de tv
+{} verbinden|Connect {}|Connecter {}|Conectar {}|Collega {}|{} verbinden
+Wird am Fernseher geöffnet|Opening on the TV|Ouverture sur le téléviseur|Se abre en el televisor|Si apre sul televisore|Wordt op de tv geopend
+Der Fernseher ist aus, oder Cherryfin ist dort nicht geöffnet|The TV is off, or Cherryfin is not open there|Le téléviseur est éteint ou Cherryfin n’y est pas ouvert|El televisor está apagado o Cherryfin no está abierto allí|Il televisore è spento oppure Cherryfin non è aperto|De tv staat uit, of Cherryfin is daar niet geopend
+Verbindung zum Fernseher unterbrochen|Connection to the TV lost|Connexion au téléviseur interrompue|Se ha perdido la conexión con el televisor|Connessione al televisore interrotta|Verbinding met de tv verbroken

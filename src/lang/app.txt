@@ -1,0 +1,533 @@
+# de|en|fr|es|it|nl   Texts of the app outside the settings. {} stands for a value, {0} {1} when the order differs.
+# -- dates and numbers
+Januar|January|janvier|enero|gennaio|januari
+Februar|February|février|febrero|febbraio|februari
+März|March|mars|marzo|marzo|maart
+April|April|avril|abril|aprile|april
+Mai|May|mai|mayo|maggio|mei
+Juni|June|juin|junio|giugno|juni
+Juli|July|juillet|julio|luglio|juli
+August|August|août|agosto|agosto|augustus
+September|September|septembre|septiembre|settembre|september
+Oktober|October|octobre|octubre|ottobre|oktober
+November|November|novembre|noviembre|novembre|november
+Dezember|December|décembre|diciembre|dicembre|december
+Montag|Monday|lundi|lunes|lunedì|maandag
+Dienstag|Tuesday|mardi|martes|martedì|dinsdag
+Mittwoch|Wednesday|mercredi|miércoles|mercoledì|woensdag
+Donnerstag|Thursday|jeudi|jueves|giovedì|donderdag
+Freitag|Friday|vendredi|viernes|venerdì|vrijdag
+Samstag|Saturday|samedi|sábado|sabato|zaterdag
+Sonntag|Sunday|dimanche|domingo|domenica|zondag
+Gestern|Yesterday|Hier|Ayer|Ieri|Gisteren
+Heute|Today|Aujourd’hui|Hoy|Oggi|Vandaag
+Morgen|Tomorrow|Demain|Mañana|Domani|Morgen
+{}. {} {}|{1} {0}, {2}|{} {} {}|{} de {} de {}|{} {} {}|{} {} {}
+{}, {}. {}|{0}, {2} {1}|{} {} {}|{}, {} de {}|{} {} {}|{} {} {}
+{} Std. {} Min.|{} h {} min|{} h {} min|{} h {} min|{} h {} min|{} u {} min
+{} Std.|{} h|{} h|{} h|{} h|{} u
+{} Min.|{} min|{} min|{} min|{} min|{} min
+{} Bilder/s|{} fps|{} im/s|{} fps|{} fps|{} beelden/s
+ Bilder/s| fps| im/s| fps| fps| beelden/s
+# -- countries
+Deutschland|Germany|Allemagne|Alemania|Germania|Duitsland
+Großbritannien|United Kingdom|Royaume-Uni|Reino Unido|Regno Unito|Verenigd Koninkrijk
+Frankreich|France|France|Francia|Francia|Frankrijk
+Italien|Italy|Italie|Italia|Italia|Italië
+Spanien|Spain|Espagne|España|Spagna|Spanje
+Österreich|Austria|Autriche|Austria|Austria|Oostenrijk
+Schweiz|Switzerland|Suisse|Suiza|Svizzera|Zwitserland
+Kanada|Canada|Canada|Canadá|Canada|Canada
+Australien|Australia|Australie|Australia|Australia|Australië
+Neuseeland|New Zealand|Nouvelle-Zélande|Nueva Zelanda|Nuova Zelanda|Nieuw-Zeeland
+Südkorea|South Korea|Corée du Sud|Corea del Sur|Corea del Sud|Zuid-Korea
+China|China|Chine|China|Cina|China
+Hongkong|Hong Kong|Hong Kong|Hong Kong|Hong Kong|Hongkong
+Indien|India|Inde|India|India|India
+Irland|Ireland|Irlande|Irlanda|Irlanda|Ierland
+Belgien|Belgium|Belgique|Bélgica|Belgio|België
+Niederlande|Netherlands|Pays-Bas|Países Bajos|Paesi Bassi|Nederland
+Dänemark|Denmark|Danemark|Dinamarca|Danimarca|Denemarken
+Schweden|Sweden|Suède|Suecia|Svezia|Zweden
+Norwegen|Norway|Norvège|Noruega|Norvegia|Noorwegen
+Finnland|Finland|Finlande|Finlandia|Finlandia|Finland
+Polen|Poland|Pologne|Polonia|Polonia|Polen
+Tschechien|Czechia|Tchéquie|Chequia|Cechia|Tsjechië
+Ungarn|Hungary|Hongrie|Hungría|Ungheria|Hongarije
+Mexiko|Mexico|Mexique|México|Messico|Mexico
+Brasilien|Brazil|Brésil|Brasil|Brasile|Brazilië
+Südafrika|South Africa|Afrique du Sud|Sudáfrica|Sudafrica|Zuid-Afrika
+Russland|Russia|Russie|Rusia|Russia|Rusland
+Türkei|Turkey|Turquie|Turquía|Turchia|Turkije
+Island|Iceland|Islande|Islandia|Islanda|IJsland
+Rumänien|Romania|Roumanie|Rumanía|Romania|Roemenië
+Bulgarien|Bulgaria|Bulgarie|Bulgaria|Bulgaria|Bulgarije
+# -- about a title
+Video|Video|Vidéo|Vídeo|Video|Video
+Bild|Picture|Image|Imagen|Immagine|Beeld
+Datei|File|Fichier|Archivo|File|Bestand
+Originaltitel|Original title|Titre original|Título original|Titolo originale|Originele titel
+Erstausstrahlung|First aired|Première diffusion|Primera emisión|Prima TV|Eerste uitzending
+Erschienen|Released|Sortie|Estreno|Uscita|Verschenen
+Status|Status|Statut|Estado|Stato|Status
+Wird fortgesetzt|Continuing|En cours|En emisión|In corso|Loopt nog
+Abgeschlossen|Ended|Terminée|Finalizada|Conclusa|Afgelopen
+Umfang|Scope|Contenu|Contenido|Contenuto|Omvang
+Staffel|season|saison|temporada|stagione|seizoen
+Staffeln|seasons|saisons|temporadas|stagioni|seizoenen
+Staffel {}|Season {}|Saison {}|Temporada {}|Stagione {}|Seizoen {}
+Extras|Extras|Bonus|Extras|Extra|Extra’s
+Folge|Episode|Épisode|Episodio|Episodio|Aflevering
+Folgen|Episodes|Épisodes|Episodios|Episodi|Afleveringen
+Folgenlänge|Episode length|Durée des épisodes|Duración del episodio|Durata degli episodi|Lengte per aflevering
+Freigabe|Age rating|Classification|Clasificación|Classificazione|Leeftijd
+Wertung|Score|Note|Nota|Voto|Score
+Wertung {}|Score {}|Note {}|Nota {}|Voto {}|Score {}
+{} von 10|{} out of 10|{} sur 10|{} de 10|{} su 10|{} van 10
+ von 10| out of 10| sur 10| de 10| su 10| van 10
+Kritiken|Critics|Critiques|Críticas|Critica|Recensies
+{} % positiv|{}% positive|{} % positives|{} % positivas|{}% positive|{}% positief
+Genre|Genre|Genre|Género|Genere|Genre
+Regie|Director|Réalisation|Dirección|Regia|Regie
+Drehbuch|Writer|Scénario|Guion|Sceneggiatura|Scenario
+Produktion|Producer|Production|Producción|Produzione|Productie
+Musik|Music|Musique|Música|Musica|Muziek
+Studio|Studio|Studio|Estudio|Studio|Studio
+Land|Country|Pays|País|Paese|Land
+Schlagwörter|Tags|Mots-clés|Etiquetas|Tag|Trefwoorden
+Auflösung|Resolution|Résolution|Resolución|Risoluzione|Resolutie
+Videoformat|Video format|Format vidéo|Formato|Formato video|Videoformaat
+Bildrate|Frame rate|Images/s|Fotogramas|Fotogrammi/s|Beeldsnelheid
+Ordner|Folder|Dossier|Carpeta|Cartella|Map
+Container|Container|Conteneur|Contenedor|Contenitore|Container
+Datenrate|Bitrate|Débit|Tasa de bits|Bitrate|Bitrate
+Hinzugefügt|Added|Ajouté|Añadido|Aggiunto|Toegevoegd
+Abgespielt|Played|Lectures|Reproducido|Riprodotto|Afgespeeld
+Einmal|Once|Une fois|Una vez|Una volta|Eén keer
+{}-mal|{} times|{} fois|{} veces|{} volte|{} keer
+Handlung|Plot|Résumé|Argumento|Trama|Verhaal
+Informationen|Information|Informations|Información|Informazioni|Informatie
+Bild und Ton|Video & audio|Image et son|Imagen y sonido|Video e audio|Beeld en geluid
+Über|About|À propos|Acerca de|Informazioni|Over
+Besetzung und Crew|Cast and crew|Distribution et équipe|Reparto y equipo|Cast e troupe|Cast en crew
+Ähnliche Titel|Similar titles|Titres similaires|Títulos similares|Titoli simili|Vergelijkbare titels
+Wer spielt wo mit?|Who plays where?|Qui joue dans quoi ?|¿Quién actúa dónde?|Chi recita dove?|Wie speelt waarin?
+Kapitel|Chapters|Chapitres|Capítulos|Capitoli|Hoofdstukken
+Kapitel {}|Chapter {}|Chapitre {}|Capítulo {}|Capitolo {}|Hoofdstuk {}
+Ohne Text|No text|Sans texte|Sin texto|Senza testo|Zonder tekst
+Original  ·  {}, {} Mbit/s|Original  ·  {}, {} Mbit/s|Original  ·  {}, {} Mbit/s|Original  ·  {}, {} Mbit/s|Originale  ·  {}, {} Mbit/s|Origineel  ·  {}, {} Mbit/s
+Original  ·  {}|Original  ·  {}|Original  ·  {}|Original  ·  {}|Originale  ·  {}|Origineel  ·  {}
+# -- camera
+Kamera|Camera|Caméra|Cámara|Telecamera|Camera
+Kamera antwortet nicht|Camera is not responding|La caméra ne répond pas|La cámara no responde|La telecamera non risponde|Camera reageert niet
+Kamera wird geladen …|Loading camera …|Chargement de la caméra …|Cargando la cámara …|Caricamento telecamera …|Camera wordt geladen …
+Film angehalten  ·  OK spielt weiter  ·  Zurück schließt|Movie paused  ·  OK resumes  ·  Back closes|Film en pause  ·  OK reprend  ·  Retour ferme|Película en pausa  ·  OK continúa  ·  Atrás cierra|Film in pausa  ·  OK riprende  ·  Indietro chiude|Film gepauzeerd  ·  OK gaat verder  ·  Terug sluit
+Zurück schließt|Back closes|Retour ferme|Atrás cierra|Indietro chiude|Terug sluit
+# -- discover, calendar, services
+API-Schlüssel|API key|Clé API|Clave API|Chiave API|API-sleutel
+Webhook-ID|Webhook ID|ID du webhook|ID del webhook|ID del webhook|Webhook-ID
+Steht in der Automation, die die Mitteilung schickt, beim Auslöser „Webhook“|Found in the automation that sends the notification, at the “Webhook” trigger|Dans l’automatisation qui envoie la notification, au déclencheur « Webhook »|En la automatización que envía el aviso, en el disparador «Webhook»|Nell’automazione che invia la notifica, al trigger “Webhook”|Staat in de automatisering die de melding stuurt, bij de trigger “Webhook”
+Steht in {} unter Einstellungen  ·  Allgemein|Found in {} under Settings  ·  General|Dans {}, sous Settings  ·  General|En {}, en Settings  ·  General|In {}, sotto Settings  ·  General|Staat in {} onder Settings  ·  General
+Unerwartete Antwort|Unexpected answer|Réponse inattendue|Respuesta inesperada|Risposta inattesa|Onverwacht antwoord
+Bitte eine Adresse eingeben|Please enter an address|Saisissez une adresse|Escribe una dirección|Inserisci un indirizzo|Voer een adres in
+Bitte nur die Webhook-ID eingeben, nicht die ganze Adresse|Please enter only the webhook ID, not the whole address|Saisissez seulement l’ID du webhook, pas toute l’adresse|Escribe solo el ID del webhook, no la dirección completa|Inserisci solo l’ID del webhook, non l’intero indirizzo|Voer alleen de webhook-ID in, niet het hele adres
+Dort antwortet nicht {}|{} is not answering there|{} ne répond pas à cette adresse|{} no responde ahí|{} non risponde a quell’indirizzo|{} antwoordt daar niet
+Der API-Schlüssel stimmt nicht|The API key is wrong|La clé API est incorrecte|La clave API no es correcta|La chiave API non è corretta|De API-sleutel klopt niet
+{} ist unter dieser Adresse nicht erreichbar|{} cannot be reached at this address|{} est injoignable à cette adresse|No se puede acceder a {} en esa dirección|{} non è raggiungibile a questo indirizzo|{} is op dit adres niet bereikbaar
+Serie|Show|Série|Serie|Serie|Serie
+Film|Movie|Film|Película|Film|Film
+Person|Person|Personne|Persona|Persona|Persoon
+Sammlung|Collection|Collection|Colección|Raccolta|Collectie
+keine Titel|no titles|aucun titre|sin títulos|nessun titolo|geen titels
+Filmreihen ergänzen|Complete your series|Compléter les sagas|Completar sagas|Completa le saghe|Reeksen aanvullen
+Dein Jahr|Your year|Votre année|Tu año|Il tuo anno|Jouw jaar
+Überrasch mich|Surprise me|Surprenez-moi|Sorpréndeme|Sorprendimi|Verras me
+Muss aus sein um …|Must be over by …|Fini à …|Acabar antes de …|Finire entro le …|Klaar om …
+Filmkarte|Movie map|Carte des films|Mapa de películas|Mappa dei film|Filmkaart
+Gemeinsam schauen|Watch together|Regarder ensemble|Ver juntos|Guarda insieme|Samen kijken
+Titel anfragen|Request titles|Demander un titre|Pedir títulos|Richiedi titoli|Titels aanvragen
+Kalender|Calendar|Calendrier|Calendario|Calendario|Kalender
+Deine Bibliothek|Your library|Votre bibliothèque|Tu biblioteca|La tua libreria|Jouw bibliotheek
+Was schauen wir?|What shall we watch?|On regarde quoi ?|¿Qué vemos?|Cosa guardiamo?|Wat gaan we kijken?
+Fehler|Error|Erreur|Error|Errore|Fout
+Zuletzt angefragt|Recently requested|Demandés récemment|Pedidos recientemente|Richiesti di recente|Onlangs aangevraagd
+Wartet auf Freigabe|Waiting for approval|En attente de validation|Pendiente de aprobación|In attesa di approvazione|Wacht op goedkeuring
+Angefragt|Requested|Demandé|Pedido|Richiesto|Aangevraagd
+Teilweise da|Partly available|En partie disponible|Disponible en parte|Disponibile in parte|Deels aanwezig
+Bald in deiner Bibliothek|Soon in your library|Bientôt dans votre bibliothèque|Pronto en tu biblioteca|Presto nella tua libreria|Binnenkort in je bibliotheek
+Nicht in deiner Bibliothek|Not in your library|Absent de votre bibliothèque|No está en tu biblioteca|Non nella tua libreria|Niet in je bibliotheek
+Seerr ist nicht verbunden|Seerr is not connected|Seerr n’est pas connecté|Seerr no está conectado|Seerr non è collegato|Seerr is niet verbonden
+Seerr kennt diesen Titel nicht|Seerr does not know this title|Seerr ne connaît pas ce titre|Seerr no conoce este título|Seerr non conosce questo titolo|Seerr kent deze titel niet
+Ist schon angefragt|Already requested|Déjà demandé|Ya está pedido|Già richiesto|Al aangevraagd
+Seerr erlaubt dir das nicht (Rechte oder Kontingent)|Seerr does not allow this (permissions or quota)|Seerr ne vous y autorise pas (droits ou quota)|Seerr no te lo permite (permisos o cuota)|Seerr non te lo consente (permessi o quota)|Seerr staat dit niet toe (rechten of limiet)
+Im Kino|In theaters|Au cinéma|En cines|Al cinema|In de bioscoop
+Digital|Digital|Numérique|Digital|Digitale|Digitaal
+Auf Disc|On disc|En disque|En disco|Su disco|Op schijf
+Film  ·  {}|Movie  ·  {}|Film  ·  {}|Película  ·  {}|Film  ·  {}|Film  ·  {}
+Ohne {} geht es nicht|{} is required|{} est indispensable|Hace falta {}|{} è necessario|{} is verplicht
+Verbindung zu {} wird geprüft …|Checking connection to {} …|Vérification de la connexion à {} …|Comprobando la conexión con {} …|Verifica della connessione a {} …|Verbinding met {} wordt gecontroleerd …
+{} ist verbunden|{} is connected|{} est connecté|{} está conectado|{} è collegato|{} is verbonden
+{} ist getrennt|{} is disconnected|{} est déconnecté|{} está desconectado|{} è scollegato|{} is losgekoppeld
+{} verbinden: {}|Connect {}: {}|Connecter {} : {}|Conectar {}: {}|Collega {}: {}|{} verbinden: {}
+Adresse|Address|Adresse|Dirección|Indirizzo|Adres
+Leere Adresse und „Weiter“ trennt die Verbindung|An empty address and “Next” disconnects|Adresse vide puis « Suivant » pour déconnecter|Dirección vacía y «Siguiente» desconecta|Indirizzo vuoto e “Avanti” scollega|Leeg adres en “Volgende” verbreekt de verbinding
+Am einfachsten am Handy: Code rechts scannen, Text dort einfügen|Easiest on the phone: scan the code on the right, paste the text there|Plus simple au téléphone : scannez le code à droite et collez-y le texte|Más fácil con el móvil: escanea el código de la derecha y pega el texto|Più facile dal telefono: scansiona il codice a destra e incolla il testo|Het makkelijkst op je telefoon: scan de code rechts en plak de tekst daar
+Fertig|Done|OK|Listo|Fatto|Klaar
+Weiter|Next|Suivant|Siguiente|Avanti|Volgende
+# -- movie series
+vollständig|complete|complète|completa|completa|compleet
+1 Teil fehlt|1 part missing|1 film manquant|falta 1 parte|manca 1 parte|1 deel ontbreekt
+{} Teile fehlen|{} parts missing|{} films manquants|faltan {} partes|mancano {} parti|{} delen ontbreken
+Angekündigt|Announced|Annoncé|Anunciada|Annunciato|Aangekondigd
+Kommt {}|Coming {}|Prévu en {}|Llega en {}|In arrivo nel {}|Komt in {}
+Filmreihen werden verglichen. Beim ersten Mal dauert das etwas|Comparing movie series. The first time takes a while|Comparaison des sagas. La première fois, cela prend un peu de temps|Comparando sagas. La primera vez tarda un poco|Confronto delle saghe. La prima volta richiede un po’ di tempo|Filmreeksen worden vergeleken. De eerste keer duurt dat even
+Alle deine Filmreihen sind vollständig|All your movie series are complete|Toutes vos sagas sont complètes|Todas tus sagas están completas|Tutte le tue saghe sono complete|Al je filmreeksen zijn compleet
+# -- server, sign-in
+Server nicht erreichbar|Server cannot be reached|Serveur injoignable|No se puede acceder al servidor|Server non raggiungibile|Server niet bereikbaar
+Dort antwortet kein Jellyfin|No Jellyfin is answering there|Aucun Jellyfin ne répond à cette adresse|Ahí no responde ningún Jellyfin|Lì non risponde nessun Jellyfin|Daar antwoordt geen Jellyfin
+Unter dieser Adresse antwortet kein Jellyfin|No Jellyfin is answering at this address|Aucun Jellyfin ne répond à cette adresse|Ningún Jellyfin responde en esa dirección|Nessun Jellyfin risponde a questo indirizzo|Op dit adres antwoordt geen Jellyfin
+Name oder Passwort stimmt nicht|Wrong name or password|Nom ou mot de passe incorrect|Nombre o contraseña incorrectos|Nome o password errati|Naam of wachtwoord klopt niet
+Der Server hat die Anmeldung nicht bestätigt|The server did not confirm the sign-in|Le serveur n’a pas confirmé la connexion|El servidor no confirmó el acceso|Il server non ha confermato l’accesso|De server heeft de aanmelding niet bevestigd
+Testmodus: nichts geändert|Test mode: nothing changed|Mode test : rien n’a changé|Modo de prueba: nada ha cambiado|Modalità test: nulla è cambiato|Testmodus: niets gewijzigd
+Dafür fehlen dir die Rechte auf dem Server|You lack the permission for this on the server|Vous n’avez pas les droits nécessaires sur le serveur|No tienes permisos para eso en el servidor|Non hai i permessi necessari sul server|Je hebt daarvoor geen rechten op de server
+Server liefert keine Teilstücke|Server does not deliver partial files|Le serveur n’envoie pas de fragments|El servidor no entrega fragmentos|Il server non fornisce frammenti|Server levert geen deelstukken
+zu groß|too large|trop volumineux|demasiado grande|troppo grande|te groot
+kein Text|no text|pas de texte|sin texto|nessun testo|geen tekst
+Die Quelle gibt den Untertitel gerade nicht her|The source does not provide the subtitle right now|La source ne fournit pas ce sous-titre pour le moment|La fuente no ofrece el subtítulo ahora mismo|La fonte non fornisce il sottotitolo al momento|De bron levert de ondertitel nu niet
+Geladen, aber der Server zeigt den Untertitel noch nicht|Loaded, but the server does not list the subtitle yet|Chargé, mais le serveur n’affiche pas encore le sous-titre|Cargado, pero el servidor aún no muestra el subtítulo|Caricato, ma il server non mostra ancora il sottotitolo|Geladen, maar de server toont de ondertitel nog niet
+Passt genau  ·  |Exact match  ·  |Correspond exactement  ·  |Coincide exactamente  ·  |Corrispondenza esatta  ·  |Past precies  ·  
+Erzwungen  ·  |Forced  ·  |Forcé  ·  |Forzado  ·  |Forzato  ·  |Geforceerd  ·  
+Maschinell übersetzt  ·  |Machine translated  ·  |Traduction automatique  ·  |Traducción automática  ·  |Traduzione automatica  ·  |Machinaal vertaald  ·  
+Bitte einen Benutzernamen eingeben|Please enter a user name|Saisissez un nom d’utilisateur|Escribe un nombre de usuario|Inserisci un nome utente|Voer een gebruikersnaam in
+Anmeldung läuft …|Signing in …|Connexion en cours …|Iniciando sesión …|Accesso in corso …|Aanmelden …
+Server wird gesucht …|Looking for the server …|Recherche du serveur …|Buscando el servidor …|Ricerca del server …|Server wordt gezocht …
+Anmelden bei {}  ·  {}|Sign in to {}  ·  {}|Connexion à {}  ·  {}|Acceder a {}  ·  {}|Accedi a {}  ·  {}|Aanmelden bij {}  ·  {}
+Jellyfin wird im Heimnetz gesucht …|Looking for Jellyfin in your home network …|Recherche de Jellyfin sur votre réseau …|Buscando Jellyfin en tu red …|Ricerca di Jellyfin nella rete di casa …|Jellyfin wordt gezocht in je thuisnetwerk …
+Verbinde mit {} …|Connecting to {} …|Connexion à {} …|Conectando con {} …|Connessione a {} …|Verbinden met {} …
+Am Handy|On your phone|Au téléphone|Con el móvil|Dal telefono|Op je telefoon
+Code mit der Kamera scannen,|Scan the code with the camera,|Scannez le code avec l’appareil photo,|Escanea el código con la cámara,|Scansiona il codice con la fotocamera,|Scan de code met de camera,
+Name und Passwort eintippen oder einfügen|type or paste name and password|puis tapez ou collez nom et mot de passe|escribe o pega nombre y contraseña|scrivi o incolla nome e password|typ of plak naam en wachtwoord
+Nicht verfügbar|Not available|Indisponible|No disponible|Non disponibile|Niet beschikbaar
+Schon am Handy oder PC angemeldet?|Already signed in on a phone or PC?|Déjà connecté sur un téléphone ou un PC ?|¿Ya has accedido en el móvil o el PC?|Hai già effettuato l’accesso da telefono o PC?|Al aangemeld op je telefoon of pc?
+Dort auf dein Profil tippen, „Quick Connect“|Tap your profile there, choose|Touchez-y votre profil, choisissez|Toca allí tu perfil, elige|Tocca lì il tuo profilo, scegli|Tik daar op je profiel, kies
+wählen und diesen Code eingeben.|“Quick Connect” and enter this code.|« Quick Connect » et saisissez ce code.|«Quick Connect» y escribe este código.|“Quick Connect” e inserisci questo codice.|“Quick Connect” en voer deze code in.
+Server wählen|Choose server|Choisir le serveur|Elegir servidor|Scegli il server|Server kiezen
+Mit der Fernbedienung|With the remote|Avec la télécommande|Con el mando|Con il telecomando|Met de afstandsbediening
+Adresse eingeben|Enter address|Saisir l’adresse|Escribir dirección|Inserisci indirizzo|Adres invoeren
+Name und Passwort|Name and password|Nom et mot de passe|Nombre y contraseña|Nome e password|Naam en wachtwoord
+Anderer Server|Other server|Autre serveur|Otro servidor|Altro server|Andere server
+Benutzername|User name|Nom d’utilisateur|Nombre de usuario|Nome utente|Gebruikersnaam
+Der Name deines Jellyfin-Kontos|The name of your Jellyfin account|Le nom de votre compte Jellyfin|El nombre de tu cuenta de Jellyfin|Il nome del tuo account Jellyfin|De naam van je Jellyfin-account
+Passwort für {}|Password for {}|Mot de passe de {}|Contraseña de {}|Password di {}|Wachtwoord voor {}
+Wird nur zum Anmelden benutzt und nicht gespeichert|Only used to sign in and never stored|Sert uniquement à la connexion et n’est pas enregistré|Solo se usa para acceder y no se guarda|Serve solo per l’accesso e non viene salvata|Alleen gebruikt om aan te melden en niet opgeslagen
+Adresse des Servers|Server address|Adresse du serveur|Dirección del servidor|Indirizzo del server|Adres van de server
+Zum Beispiel 192.168.1.10|For example 192.168.1.10|Par exemple 192.168.1.10|Por ejemplo 192.168.1.10|Per esempio 192.168.1.10|Bijvoorbeeld 192.168.1.10
+Leer|Space|Espace|Espacio|Spazio|Spatie
+Löschen|Delete|Effacer|Borrar|Cancella|Wissen
+Entf|Del|Eff.|Borrar|Canc|Wis
+Lieber am Handy?|Rather on your phone?|Plutôt au téléphone ?|¿Mejor con el móvil?|Meglio dal telefono?|Liever op je telefoon?
+Scannen und einfügen|Scan and paste|Scannez et collez|Escanea y pega|Scansiona e incolla|Scannen en plakken
+Zurück bricht ab|Back cancels|Retour annule|Atrás cancela|Indietro annulla|Terug annuleert
+HTTPS-Adressen gehen noch nicht, bitte die Adresse im Heimnetz nehmen|HTTPS addresses do not work yet, please use the home network address|Les adresses HTTPS ne sont pas encore prises en charge, utilisez l’adresse du réseau local|Las direcciones HTTPS aún no funcionan, usa la dirección de tu red local|Gli indirizzi HTTPS non funzionano ancora, usa l’indirizzo della rete di casa|HTTPS-adressen werken nog niet, gebruik het adres in je thuisnetwerk
+Kein Server gefunden. Bitte die Adresse eingeben.|No server found. Please enter the address.|Aucun serveur trouvé. Saisissez l’adresse.|No se encontró ningún servidor. Escribe la dirección.|Nessun server trovato. Inserisci l’indirizzo.|Geen server gevonden. Voer het adres in.
+# -- kids mode, PIN
+Damit kommst nur du wieder heraus|This way only you can get out again|Vous seul pourrez en sortir|Así solo tú podrás salir|Così solo tu potrai uscirne|Zo kom alleen jij er weer uit
+Zu viele Versuche, bitte kurz warten|Too many tries, please wait a moment|Trop d’essais, patientez un instant|Demasiados intentos, espera un momento|Troppi tentativi, attendi un momento|Te veel pogingen, wacht even
+Zur Sicherheit noch einmal|Once more to be sure|Encore une fois pour confirmer|Otra vez para confirmar|Ancora una volta per conferma|Nog een keer voor de zekerheid
+PIN gespeichert|PIN saved|Code PIN enregistré|PIN guardado|PIN salvato|Pincode opgeslagen
+Das war nicht zweimal dieselbe PIN|The two PINs did not match|Les deux codes PIN diffèrent|Los dos PIN no coinciden|I due PIN non coincidono|Dat was niet twee keer dezelfde pincode
+Falsche PIN|Wrong PIN|Code PIN incorrect|PIN incorrecto|PIN errato|Onjuiste pincode
+Zu viele Versuche, bitte eine Minute warten|Too many tries, please wait a minute|Trop d’essais, patientez une minute|Demasiados intentos, espera un minuto|Troppi tentativi, attendi un minuto|Te veel pogingen, wacht een minuut
+Für Erwachsene|For grown-ups|Pour les adultes|Para adultos|Per gli adulti|Voor volwassenen
+PIN eingeben|Enter PIN|Saisir le code PIN|Escribe el PIN|Inserisci il PIN|Pincode invoeren
+Neue PIN festlegen|Set new PIN|Définir un code PIN|Crear un PIN nuevo|Imposta un nuovo PIN|Nieuwe pincode instellen
+PIN wiederholen|Repeat PIN|Répéter le code PIN|Repite el PIN|Ripeti il PIN|Pincode herhalen
+Zurück|Back|Retour|Atrás|Indietro|Terug
+Lieblinge|Favorites|Préférés|Favoritos|Preferiti|Lievelingen
+Kinderkino|Kids’ cinema|Ciné des enfants|Cine infantil|Cinema dei bambini|Kinderbioscoop
+Für heute ist Schluss. Morgen geht es weiter!|That’s it for today. More tomorrow!|C’est fini pour aujourd’hui. À demain !|Se acabó por hoy. ¡Mañana más!|Per oggi basta. A domani!|Klaar voor vandaag. Morgen weer verder!
+Im Kindermodus nicht freigegeben|Not allowed in kids mode|Non autorisé en mode enfants|No permitido en el modo infantil|Non consentito nella modalità bambini|Niet toegestaan in de kindermodus
+Hier geht es für Erwachsene hinaus|Grown-ups leave here|Sortie pour les adultes|Salida para adultos|Uscita per gli adulti|Uitgang voor volwassenen
+Gut zu wissen|Good to know|Bon à savoir|Para saber más|Buono a sapersi|Goed om te weten
+Wikipedia, CC BY-SA|Wikipedia, CC BY-SA|Wikipédia, CC BY-SA|Wikipedia, CC BY-SA|Wikipedia, CC BY-SA|Wikipedia, CC BY-SA
+# -- menus and notices
+Technik|Technical|Technique|Técnica|Dettagli|Techniek
+Gemeinsam|Together|Ensemble|Juntos|Insieme|Samen
+Szenen|Scenes|Scènes|Escenas|Scene|Scènes
+Im Internet suchen …|Search the internet …|Chercher sur Internet …|Buscar en Internet …|Cerca su Internet …|Zoeken op internet …
+Zweiter Untertitel …|Second subtitle …|Deuxième sous-titre …|Segundo subtítulo …|Secondo sottotitolo …|Tweede ondertitel …
+Dafür Seerr verbinden: Einstellungen, Entdecken|Connect Seerr for this: Settings, Discover|Connectez d’abord Seerr : Réglages, Découvrir|Conecta Seerr para esto: Ajustes, Descubrir|Serve Seerr: Impostazioni, Scopri|Verbind hiervoor Seerr: Instellingen, Ontdekken
+Tippe einen Titel. Was dir fehlt, steht hinter deinen Treffern|Type a title. What you do not have follows your matches|Tapez un titre. Ce qui vous manque suit vos résultats|Escribe un título. Lo que te falta va detrás de tus resultados|Scrivi un titolo. Ciò che ti manca segue i tuoi risultati|Typ een titel. Wat je mist staat achter je resultaten
+Startet gleich bei allen …|Starting for everyone …|Démarrage pour tout le monde …|Empieza enseguida para todos …|Tra poco parte per tutti …|Start zo bij iedereen …
+Lade …|Loading …|Chargement …|Cargando …|Caricamento …|Laden …
+Lädt …|Loading …|Chargement …|Cargando …|Caricamento …|Laden …
+Bild wird übernommen …|Applying picture …|Application de l’image …|Aplicando la imagen …|Applicazione dell’immagine …|Afbeelding wordt overgenomen …
+Zu diesem Titel gibt es hier keine Beschreibung.|There is no description for this title here.|Aucune description pour ce titre.|No hay descripción de este título.|Non c’è una descrizione per questo titolo.|Er is hier geen beschrijving van deze titel.
+Wird angefragt …|Requesting …|Demande en cours …|Pidiendo …|Richiesta in corso …|Wordt aangevraagd …
+Angefragt. Seerr kümmert sich darum|Requested. Seerr takes care of it|Demandé. Seerr s’en occupe|Pedido. Seerr se encarga|Richiesto. Ci pensa Seerr|Aangevraagd. Seerr regelt het
+Untertitel geladen und eingeschaltet|Subtitle loaded and turned on|Sous-titre chargé et activé|Subtítulo cargado y activado|Sottotitolo caricato e attivato|Ondertitel geladen en ingeschakeld
+Bild übernommen|Picture applied|Image appliquée|Imagen aplicada|Immagine applicata|Afbeelding overgenomen
+Keine Videodatei gefunden|No video file found|Aucun fichier vidéo trouvé|No se encontró ningún archivo de vídeo|Nessun file video trovato|Geen videobestand gevonden
+Untertitel nicht verfügbar: {}|Subtitles not available: {}|Sous-titres indisponibles : {}|Subtítulos no disponibles: {}|Sottotitoli non disponibili: {}|Ondertitels niet beschikbaar: {}
+Neuer Titel in der Bibliothek|New title in the library|Nouveau titre dans la bibliothèque|Título nuevo en la biblioteca|Nuovo titolo nella libreria|Nieuwe titel in de bibliotheek
+{} neue Titel in der Bibliothek|{} new titles in the library|{} nouveaux titres dans la bibliothèque|{} títulos nuevos en la biblioteca|{} nuovi titoli nella libreria|{} nieuwe titels in de bibliotheek
+Der Fernseher kann die Datei so nicht abspielen. Der Server verpackt sie neu …|The TV cannot play the file as it is. The server is repackaging it …|Le téléviseur ne peut pas lire ce fichier tel quel. Le serveur le reconditionne …|El televisor no puede reproducir el archivo así. El servidor lo reempaqueta …|Il televisore non può riprodurre il file così com’è. Il server lo sta riconfezionando …|De tv kan het bestand zo niet afspelen. De server verpakt het opnieuw …
+Der Server rechnet den Film um …|The server is converting the movie …|Le serveur convertit le film …|El servidor está convirtiendo la película …|Il server sta convertendo il film …|De server rekent de film om …
+Keine Bewertung|No rating|Pas de note|Sin valoración|Nessuna valutazione|Geen beoordeling
+Kein zweiter|No second one|Pas de deuxième|Sin segundo|Nessun secondo|Geen tweede
+Diese Szene merken|Save this scene|Garder cette scène|Guardar esta escena|Salva questa scena|Deze scène bewaren
+Suche läuft …|Searching …|Recherche en cours …|Buscando …|Ricerca in corso …|Zoeken …
+Nichts gefunden|Nothing found|Aucun résultat|No se encontró nada|Nessun risultato|Niets gevonden
+Nur hier zeigen|Show only here|Afficher seulement ici|Mostrar solo aquí|Mostra solo qui|Alleen hier tonen
+Im Bild eingeblendet lassen|Keep on screen|Garder à l’écran|Dejar en pantalla|Lascia sullo schermo|In beeld laten staan
+Schaust du noch? Mit OK geht es bei der nächsten Folge weiter|Still watching? OK continues with the next episode|Toujours là ? OK lance l’épisode suivant|¿Sigues viendo? OK continúa con el siguiente episodio|Stai ancora guardando? OK passa al prossimo episodio|Kijk je nog? OK gaat verder met de volgende aflevering
+Schlummer-Timer: Wiedergabe beendet|Sleep timer: playback stopped|Minuterie de veille : lecture arrêtée|Temporizador: reproducción detenida|Timer di spegnimento: riproduzione terminata|Slaaptimer: afspelen gestopt
+Der Film startet nicht|The movie does not start|Le film ne démarre pas|La película no arranca|Il film non parte|De film start niet
+Nicht verbunden|Not connected|Non connecté|No conectado|Non collegato|Niet verbonden
+Verbunden mit {}|Connected to {}|Connecté à {}|Conectado a {}|Collegato a {}|Verbonden met {}
+Angemeldet als|Signed in as|Connecté en tant que|Sesión de|Accesso come|Aangemeld als
+Server|Server|Serveur|Servidor|Server|Server
+Version|Version|Version|Versión|Versione|Versie
+Bildschirm|Screen|Écran|Pantalla|Schermo|Scherm
+{} Hz, Oberfläche mit 60 Bildern pro Sekunde|{} Hz, interface at 60 frames per second|{} Hz, interface à 60 images par seconde|{} Hz, interfaz a 60 fotogramas por segundo|{} Hz, interfaccia a 60 fotogrammi al secondo|{} Hz, interface met 60 beelden per seconde
+Zuerst die bisherige|The current one first|D’abord le code actuel|Primero el actual|Prima quello attuale|Eerst de huidige
+Wird neu geladen|Reloading|Rechargement|Recargando|Ricaricamento|Wordt opnieuw geladen
+Bilder werden neu geladen|Reloading pictures|Rechargement des images|Recargando las imágenes|Ricaricamento delle immagini|Afbeeldingen worden opnieuw geladen
+Alles steht wieder auf Standard|Everything is back to default|Tout est revenu aux valeurs par défaut|Todo vuelve a estar por defecto|Tutto è tornato predefinito|Alles staat weer op standaard
+Untertitel werden geladen …|Loading subtitles …|Chargement des sous-titres …|Cargando subtítulos …|Caricamento sottotitoli …|Ondertitels worden geladen …
+Der Server lädt den Untertitel …|The server is loading the subtitle …|Le serveur charge le sous-titre …|El servidor está cargando el subtítulo …|Il server sta caricando il sottotitolo …|De server laadt de ondertitel …
+Noch einmal Zurück beendet die App|Press Back again to close the app|Retour encore une fois pour quitter|Pulsa Atrás otra vez para salir|Premi ancora Indietro per uscire|Druk nog eens op Terug om te sluiten
+Kein Videofenster|No video window|Pas de fenêtre vidéo|Sin ventana de vídeo|Nessuna finestra video|Geen videovenster
+Laden abgelehnt: {}|Loading refused: {}|Chargement refusé : {}|Carga rechazada: {}|Caricamento rifiutato: {}|Laden geweigerd: {}
+Wiedergabefehler|Playback error|Erreur de lecture|Error de reproducción|Errore di riproduzione|Afspeelfout
+# -- movie map
+Zu deinen Filmen kennt der Server keine Darsteller|The server knows no actors for your movies|Le serveur ne connaît aucun acteur pour vos films|El servidor no conoce actores de tus películas|Il server non conosce attori per i tuoi film|De server kent geen acteurs bij je films
+Die Filmkarte wird gezeichnet …|Drawing the movie map …|La carte des films se dessine …|Dibujando el mapa de películas …|Creazione della mappa dei film …|De filmkaart wordt getekend …
+Von hier führt kein Weg weiter|No path leads on from here|Aucun chemin ne part d’ici|Desde aquí no hay más camino|Da qui non si prosegue|Vanaf hier gaat het niet verder
+1 weiterer Titel|1 more title|1 autre titre|1 título más|1 altro titolo|Nog 1 titel
+{} weitere Titel|{} more titles|{} autres titres|{} títulos más|Altri {} titoli|Nog {} titels
+Weitere|More|Autres|Más|Altri|Meer
+{} von {}|{} of {}|{} sur {}|{} de {}|{} di {}|{} van {}
+Seite {} von {}|Page {} of {}|Page {} sur {}|Página {} de {}|Pagina {} di {}|Pagina {} van {}
+OK: alle Titel|OK: all titles|OK : tous les titres|OK: todos los títulos|OK: tutti i titoli|OK: alle titels
+OK: zum Film|OK: to the movie|OK : vers le film|OK: a la película|OK: al film|OK: naar de film
+Zurück: ein Schritt zurück|Back: one step back|Retour : une étape en arrière|Atrás: un paso atrás|Indietro: un passo indietro|Terug: een stap terug
+# -- subtitles read from files
+Index beschädigt|Index damaged|Index endommagé|Índice dañado|Indice danneggiato|Index beschadigd
+Index nicht gefunden|Index not found|Index introuvable|Índice no encontrado|Indice non trovato|Index niet gevonden
+Index unvollständig|Index incomplete|Index incomplet|Índice incompleto|Indice incompleto|Index onvolledig
+kein Matroska|not a Matroska file|pas un fichier Matroska|no es Matroska|non è Matroska|geen Matroska
+Datei ohne Index|File without index|Fichier sans index|Archivo sin índice|File senza indice|Bestand zonder index
+Spur fehlt|Track missing|Piste manquante|Falta la pista|Traccia mancante|Spoor ontbreekt
+Format {}|Format {}|Format {}|Formato {}|Formato {}|Formaat {}
+verschlüsselte Spur|encrypted track|piste chiffrée|pista cifrada|traccia cifrata|versleuteld spoor
+unbekannte Kompression|unknown compression|compression inconnue|compresión desconocida|compressione sconosciuta|onbekende compressie
+Untertitel stehen nicht im Index|Subtitles are not in the index|Sous-titres absents de l’index|Los subtítulos no están en el índice|I sottotitoli non sono nell’indice|Ondertitels staan niet in de index
+keine Bilder in der Untertiteldatei|no pictures in the subtitle file|aucune image dans le fichier de sous-titres|no hay imágenes en el archivo de subtítulos|nessuna immagine nel file dei sottotitoli|geen beelden in het ondertitelbestand
+unbekanntes Untertitelformat|unknown subtitle format|format de sous-titres inconnu|formato de subtítulos desconocido|formato dei sottotitoli sconosciuto|onbekend ondertitelformaat
+Der zweite Untertitel ist nicht verfügbar|The second subtitle is not available|Le deuxième sous-titre est indisponible|El segundo subtítulo no está disponible|Il secondo sottotitolo non è disponibile|De tweede ondertitel is niet beschikbaar
+Dieser Untertitel läuft schon als erster|This subtitle is already shown as the first|Ce sous-titre est déjà affiché en premier|Este subtítulo ya se muestra como primero|Questo sottotitolo è già attivo come primo|Deze ondertitel staat al als eerste aan
+# -- notices on the phone
+Am Fernseher anmelden|Sign in on the TV|Se connecter sur le téléviseur|Acceder en el televisor|Accedi sul televisore|Aanmelden op de tv
+Tippe hier und gib Name und Passwort am Handy ein.|Tap here and enter name and password on your phone.|Touchez ici et saisissez nom et mot de passe sur le téléphone.|Toca aquí y escribe nombre y contraseña en el móvil.|Tocca qui e inserisci nome e password sul telefono.|Tik hier en voer naam en wachtwoord in op je telefoon.
+Dienst verbinden|Connect service|Connecter un service|Conectar servicio|Collega servizio|Dienst verbinden
+Tippe hier und füge Adresse und Schlüssel am Handy ein.|Tap here and paste address and key on your phone.|Touchez ici et collez l’adresse et la clé sur le téléphone.|Toca aquí y pega la dirección y la clave en el móvil.|Tocca qui e incolla indirizzo e chiave sul telefono.|Tik hier en plak adres en sleutel op je telefoon.
+Am Fernseher suchen|Search on the TV|Rechercher sur le téléviseur|Buscar en el televisor|Cerca sul televisore|Zoeken op de tv
+Tippe hier und schreib am Handy.|Tap here and type on your phone.|Touchez ici et tapez sur le téléphone.|Toca aquí y escribe en el móvil.|Tocca qui e scrivi sul telefono.|Tik hier en typ op je telefoon.
+# -- scenes
+Beginnt kurz nach dem Start|Begins shortly after the start|Commence peu après le démarrage|Empieza poco después de abrir|Inizia poco dopo l’avvio|Begint kort na de start
+{} Titel durchsuchbar|{} titles searchable|{} titres consultables|Se puede buscar en {} títulos|{} titoli consultabili|{} titels doorzoekbaar
+{} von {} Titeln durchsuchbar|{} of {} titles searchable|{} titres sur {} consultables|Se puede buscar en {} de {} títulos|{} titoli su {} consultabili|{} van {} titels doorzoekbaar
+Szene wird gestartet …|Starting scene …|Lancement de la scène …|Iniciando la escena …|Avvio della scena …|Scène wordt gestart …
+Lieblingsszenen|Favorite scenes|Scènes préférées|Escenas favoritas|Scene preferite|Favoriete scènes
+Szene bei {} gemerkt  ·  zu finden unter Favoriten|Scene at {} saved  ·  find it under Favorites|Scène à {} gardée  ·  à retrouver dans Favoris|Escena en {} guardada  ·  está en Favoritos|Scena a {} salvata  ·  la trovi in Preferiti|Scène op {} bewaard  ·  te vinden onder Favorieten
+Diese Szene ist schon gemerkt|This scene is already saved|Cette scène est déjà gardée|Esta escena ya está guardada|Questa scena è già salvata|Deze scène is al bewaard
+Szene entfernt|Scene removed|Scène supprimée|Escena eliminada|Scena rimossa|Scène verwijderd
+# -- ratings
+Deine Bewertung|Your rating|Votre note|Tu valoración|La tua valutazione|Jouw beoordeling
+# -- phone as remote
+Diese Serie hat noch keine Folgen|This show has no episodes yet|Cette série n’a pas encore d’épisodes|Esta serie aún no tiene episodios|Questa serie non ha ancora episodi|Deze serie heeft nog geen afleveringen
+Es ist kein Handy verbunden|No phone is connected|Aucun téléphone connecté|No hay ningún móvil conectado|Nessun telefono collegato|Er is geen telefoon verbonden
+Getrennt. Der alte Code öffnet nichts mehr|Disconnected. The old code no longer opens anything|Déconnecté. L’ancien code n’ouvre plus rien|Desconectado. El código antiguo ya no abre nada|Scollegato. Il vecchio codice non apre più nulla|Ontkoppeld. De oude code opent niets meer
+Wird gestartet …|Starting …|Démarrage …|Iniciando …|Avvio …|Wordt gestart …
+Handy als Fernbedienung|Phone as remote control|Le téléphone comme télécommande|El móvil como mando|Telefono come telecomando|Telefoon als afstandsbediening
+1.  Handy ins gleiche WLAN bringen|1.  Connect the phone to the same Wi-Fi|1.  Connectez le téléphone au même Wi-Fi|1.  Conecta el móvil a la misma wifi|1.  Collega il telefono allo stesso Wi-Fi|1.  Verbind de telefoon met dezelfde wifi
+2.  Kamera auf den Code richten und den Link öffnen|2.  Point the camera at the code and open the link|2.  Visez le code avec l’appareil photo et ouvrez le lien|2.  Apunta la cámara al código y abre el enlace|2.  Inquadra il codice con la fotocamera e apri il link|2.  Richt de camera op de code en open de link
+3.  Die Seite zum Startbildschirm hinzufügen|3.  Add the page to the home screen|3.  Ajoutez la page à l’écran d’accueil|3.  Añade la página a la pantalla de inicio|3.  Aggiungi la pagina alla schermata Home|3.  Voeg de pagina toe aan het beginscherm
+Dort suchst du in Ruhe aus und startest am Fernseher. Wer den Code hat, kann mitsteuern. „Handy trennen“ in den Einstellungen macht ihn ungültig.|Browse there at your leisure and start on the TV. Anyone with the code can take control. “Disconnect phone” in the settings makes it invalid.|Choisissez-y tranquillement et lancez sur le téléviseur. Toute personne ayant le code peut piloter. « Déconnecter le téléphone » dans les réglages l’annule.|Elige ahí con calma y reproduce en el televisor. Quien tenga el código puede controlarlo. «Desconectar el móvil» en los ajustes lo invalida.|Scegli lì con calma e avvia sul televisore. Chi ha il codice può comandare. “Scollega il telefono” nelle impostazioni lo annulla.|Kies daar rustig en start op de tv. Wie de code heeft, kan meebedienen. “Telefoon ontkoppelen” in de instellingen maakt hem ongeldig.
+Eine Taste schließt diese Seite|Any key closes this page|Une touche ferme cette page|Cualquier tecla cierra esta página|Un tasto qualsiasi chiude questa pagina|Een toets sluit deze pagina
+# -- your year
+Dein Jahr wird zusammengestellt …|Putting your year together …|Votre année se prépare …|Preparando tu año …|Preparazione del tuo anno …|Je jaar wordt samengesteld …
+Noch hast du hier nichts zu Ende geschaut|You have not finished anything here yet|Vous n’avez encore rien terminé ici|Aún no has terminado nada aquí|Qui non hai ancora finito nulla|Je hebt hier nog niets afgekeken
+{} und {}|{} and {}|{} et {}|{} y {}|{} e {}|{} en {}
+Hoch: {}  ·  Runter: {}|Up: {}  ·  Down: {}|Haut : {}  ·  Bas : {}|Arriba: {}  ·  Abajo: {}|Su: {}  ·  Giù: {}|Omhoog: {}  ·  Omlaag: {}
+Hoch: {}|Up: {}|Haut : {}|Arriba: {}|Su: {}|Omhoog: {}
+Runter: {}|Down: {}|Bas : {}|Abajo: {}|Giù: {}|Omlaag: {}
+So lange lief etwas|That is how long something was playing|Voilà combien de temps vous avez regardé|Todo este tiempo hubo algo en marcha|Per tutto questo tempo hai guardato qualcosa|Zo lang speelde er iets
+Stunde|hour|heure|hora|ora|uur
+Stunden|hours|heures|horas|ore|uur
+Minuten|minutes|minutes|minutos|minuti|minuten
+Das sind {} Tage am Stück.|That is {} days in a row.|Cela fait {} jours d’affilée.|Son {} días seguidos.|Sono {} giorni di fila.|Dat zijn {} dagen aan één stuk.
+Du hast dir gut ausgesucht, was sich lohnt.|You chose well what was worth it.|Vous avez bien choisi.|Elegiste bien lo que valía la pena.|Hai scelto bene cosa valeva la pena.|Je hebt goed gekozen wat de moeite waard was.
+Im {} lief am meisten|{} was your busiest month|Votre mois le plus chargé : {}|Tu mes con más cine: {}|Il mese più intenso: {}|In {} keek je het meest
+Stunden je Monat. Dein stärkster Wochentag ist der {}.|Hours per month. Your busiest day of the week is {}.|Heures par mois. Votre jour préféré est le {}.|Horas al mes. Tu día más activo es el {}.|Ore al mese. Il tuo giorno più attivo: {}.|Uren per maand. Je drukste dag is {}.
+Deine Serie: {}|Your show: {}|Votre série : {}|Tu serie: {}|La tua serie: {}|Jouw serie: {}
+Nach gesehener Zeit|By time watched|Selon le temps de visionnage|Por tiempo visto|Per tempo di visione|Op kijktijd
+Am liebsten {}|Most of all {}|Votre préférence : {}|Lo que más ves: {}|Soprattutto {}|Het liefst {}
+Nach gesehener Zeit. Ein Titel kann in mehreren Genres zählen.|By time watched. A title can count in several genres.|Selon le temps de visionnage. Un titre peut compter dans plusieurs genres.|Por tiempo visto. Un título puede contar en varios géneros.|Per tempo di visione. Un titolo può contare in più generi.|Op kijktijd. Een titel kan in meerdere genres meetellen.
+{} war oft bei dir|{} was a frequent guest|{} était souvent chez vous|{} te visitó a menudo|{} ti ha fatto spesso compagnia|{} was vaak bij je
+In so vielen Filmen des Jahres|In this many movies of the year|Dans autant de films de l’année|En tantas películas del año|In questi film dell’anno|In zoveel films van het jaar
+Was in Erinnerung bleibt|What stays in memory|Ce qui reste en mémoire|Lo que queda en el recuerdo|Cosa resta nella memoria|Wat bijblijft
+Dein längster Tag|Your longest day|Votre plus longue journée|Tu día más largo|La tua giornata più lunga|Je langste dag
+{} an einem Tag|{} in one day|{} en une journée|{} en un día|{} in un giorno|{} op één dag
+Der längste Film|The longest movie|Le film le plus long|La película más larga|Il film più lungo|De langste film
+Der älteste Film|The oldest movie|Le film le plus ancien|La película más antigua|Il film più vecchio|De oudste film
+aus dem Jahr {}|from {}|de {}|de {}|del {}|uit {}
+Damit fing es an|It began with this|Tout a commencé par|Así empezó|È iniziato così|Hiermee begon het
+Damit hörte es auf|It ended with this|Tout s’est terminé par|Así terminó|È finito così|Hiermee eindigde het
+Nach 23 Uhr begonnen|Started after 11 p.m.|Commencés après 23 h|Empezados después de las 23 h|Iniziati dopo le 23|Na 23 uur begonnen
+Hoffentlich hast du ausgeschlafen|Hopefully you slept in|Vous avez fait la grasse matinée, j’espère|Ojalá durmieras hasta tarde|Speriamo che tu abbia dormito a sufficienza|Hopelijk heb je uitgeslapen
+{} in {}|{} in {}|{} en {}|{} en {}|{} nel {}|{} in {}
+Die letzten 24|The last 24|Les 24 derniers|Los últimos 24|Gli ultimi 24|De laatste 24
+Gezählt wird, wann ein Titel zuletzt lief. Wer etwas zweimal sah, findet es nur einmal.|This counts when a title was last played. Anything watched twice appears once.|Seule la dernière lecture compte. Un titre vu deux fois n’apparaît qu’une fois.|Cuenta la última vez que se vio un título. Lo visto dos veces aparece una sola vez.|Conta l’ultima visione di un titolo. Ciò che hai visto due volte compare una volta sola.|Geteld wordt wanneer een titel het laatst speelde. Wat je twee keer zag, staat er één keer.
+# -- surprise me
+Was soll es sein?|What should it be?|Que voulez-vous voir ?|¿Qué te apetece?|Cosa vuoi vedere?|Wat moet het worden?
+Ein Film|A movie|Un film|Una película|Un film|Een film
+Eine Serie|A show|Une série|Una serie|Una serie|Een serie
+Egal|Any|Peu importe|Da igual|È uguale|Maakt niet uit
+Wonach ist dir?|What are you in the mood for?|Envie de quoi ?|¿Qué te pide el cuerpo?|Di cosa hai voglia?|Waar heb je zin in?
+Lustig|Funny|Drôle|Divertido|Divertente|Grappig
+Spannend|Thrilling|Palpitant|Emocionante|Avvincente|Spannend
+Fantastisch|Fantastic|Fantastique|Fantástico|Fantastico|Fantastisch
+Gefühlvoll|Moving|Émouvant|Emotivo|Commovente|Gevoelig
+Gruselig|Scary|Effrayant|De miedo|Spaventoso|Griezelig
+Für alle|For everyone|Pour tous|Para todos|Per tutti|Voor iedereen
+Etwas lernen|Learn something|Apprendre|Aprender algo|Imparare qualcosa|Iets leren
+Wie viel Zeit hast du?|How much time do you have?|Combien de temps avez-vous ?|¿Cuánto tiempo tienes?|Quanto tempo hai?|Hoeveel tijd heb je?
+Bis 90 Minuten|Up to 90 minutes|90 minutes max.|Hasta 90 minutos|Fino a 90 minuti|Tot 90 minuten
+Bis 2 Stunden|Up to 2 hours|Jusqu’à 2 heures|Hasta 2 horas|Fino a 2 ore|Tot 2 uur
+Den ganzen Abend|All evening|Toute la soirée|Toda la noche|Tutta la sera|De hele avond
+Kennst du es schon?|Have you seen it before?|Déjà vu ?|¿Ya lo conoces?|Lo conosci già?|Ken je het al?
+Etwas Neues|Something new|Du nouveau|Algo nuevo|Qualcosa di nuovo|Iets nieuws
+Aus welcher Zeit?|From which era?|De quelle époque ?|¿De qué época?|Di che epoca?|Uit welke tijd?
+Aktuelles|Recent|Récent|Actual|Recente|Recent
+2000 bis 2015|2000 to 2015|2000 à 2015|2000 a 2015|Dal 2000 al 2015|2000 tot 2015
+Klassiker|Classics|Classiques|Clásicos|Classici|Klassiekers
+Ansehen|Watch|Regarder|Ver|Guarda|Kijken
+Etwas anderes|Something else|Autre chose|Otra cosa|Qualcos’altro|Iets anders
+Mehr dazu|More about it|En savoir plus|Más información|Scopri di più|Meer erover
+Neue Fragen|New questions|Autres questions|Nuevas preguntas|Nuove domande|Nieuwe vragen
+Zurück geht eine Frage zurück|Back returns to the previous question|Retour revient à la question précédente|Atrás vuelve a la pregunta anterior|Indietro torna alla domanda precedente|Terug gaat een vraag terug
+Wie wäre es damit?|How about this?|Que diriez-vous de ceci ?|¿Qué tal esto?|Che ne dici di questo?|Wat dacht je hiervan?
+Genau passend war nichts da. Wie wäre es damit?|Nothing matched exactly. How about this?|Rien ne correspondait exactement. Que diriez-vous de ceci ?|Nada encajaba del todo. ¿Qué tal esto?|Nulla corrispondeva del tutto. Che ne dici di questo?|Niets paste precies. Wat dacht je hiervan?
+In deiner Bibliothek ist dafür noch nichts|Your library has nothing for this yet|Votre bibliothèque n’a encore rien pour cela|Tu biblioteca aún no tiene nada para esto|La tua libreria non ha ancora nulla per questo|Je bibliotheek heeft hier nog niets voor
+# -- watching together
+Dein Konto darf nicht gemeinsam schauen. Das erlaubt der Server unter Benutzer, SyncPlay|Your account may not watch together. The server allows this under Users, SyncPlay|Votre compte ne peut pas regarder à plusieurs. Le serveur l’autorise sous Utilisateurs, SyncPlay|Tu cuenta no puede ver en grupo. El servidor lo permite en Usuarios, SyncPlay|Il tuo account non può guardare in gruppo. Il server lo consente in Utenti, SyncPlay|Je account mag niet samen kijken. De server staat dit toe onder Gebruikers, SyncPlay
+Gemeinsam schauen: {}|Watch together: {}|Regarder ensemble : {}|Ver juntos: {}|Guarda insieme: {}|Samen kijken: {}
+Noch ist niemand dazugekommen|Nobody has joined yet|Personne n’a encore rejoint|Aún no se ha unido nadie|Non si è ancora unito nessuno|Er is nog niemand bijgekomen
+Du schaust mit {}|You are watching with {}|Vous regardez avec {}|Estás viendo con {}|Stai guardando con {}|Je kijkt met {}
+Gruppe verlassen|Leave group|Quitter le groupe|Salir del grupo|Lascia il gruppo|Groep verlaten
+Neue Gruppe starten|Start a new group|Créer un groupe|Crear un grupo|Crea un gruppo|Nieuwe groep starten
+Gruppen werden gesucht …|Looking for groups …|Recherche de groupes …|Buscando grupos …|Ricerca dei gruppi …|Groepen worden gezocht …
+Beitreten: {}  ({})|Join: {}  ({})|Rejoindre : {}  ({})|Unirse: {}  ({})|Unisciti: {}  ({})|Deelnemen: {}  ({})
+Gruppe offen|Group open|Groupe ouvert|Grupo abierto|Gruppo aperto|Groep open
+Gemeinsam mit {}|Together with {}|Avec {}|Junto a {}|Insieme a {}|Samen met {}
+Fernseher|TV|Téléviseur|Televisor|Televisore|Tv
+{} am Fernseher|{} on the TV|{} sur le téléviseur|{} en el televisor|{} sul televisore|{} op de tv
+Gruppe gestartet. Andere finden sie in Jellyfin unter SyncPlay|Group started. Others find it in Jellyfin under SyncPlay|Groupe créé. Les autres le trouvent dans Jellyfin sous SyncPlay|Grupo creado. Los demás lo encuentran en Jellyfin, en SyncPlay|Gruppo creato. Gli altri lo trovano in Jellyfin sotto SyncPlay|Groep gestart. Anderen vinden hem in Jellyfin onder SyncPlay
+Du bist in der Gruppe|You are in the group|Vous êtes dans le groupe|Estás en el grupo|Sei nel gruppo|Je zit in de groep
+Jemand|Someone|Quelqu’un|Alguien|Qualcuno|Iemand
+schaut jetzt mit|is watching along now|regarde maintenant avec vous|se ha unido|si è unito al gruppo|kijkt nu mee
+ist gegangen|has left|est parti|se ha ido|è uscito|is weggegaan
+Die Gruppe ist beendet|The group has ended|Le groupe est terminé|El grupo ha terminado|Il gruppo è terminato|De groep is beëindigd
+Diese Gruppe gibt es nicht mehr|This group no longer exists|Ce groupe n’existe plus|Este grupo ya no existe|Questo gruppo non esiste più|Deze groep bestaat niet meer
+Jemand in der Gruppe darf diesen Titel nicht sehen|Someone in the group may not watch this title|Un membre du groupe n’a pas accès à ce titre|Alguien del grupo no puede ver este título|Qualcuno nel gruppo non può vedere questo titolo|Iemand in de groep mag deze titel niet zien
+Film der Gruppe wird geladen …|Loading the group’s movie …|Chargement du film du groupe …|Cargando la película del grupo …|Caricamento del film del gruppo …|Film van de groep wordt geladen …
+Die Gruppe hat den Film beendet|The group has stopped the movie|Le groupe a arrêté le film|El grupo ha terminado la película|Il gruppo ha terminato il film|De groep heeft de film beëindigd
+Gleich geht es mit der nächsten Folge weiter|The next episode follows shortly|L’épisode suivant arrive|Enseguida sigue el siguiente episodio|Tra poco il prossimo episodio|Zo gaat het verder met de volgende aflevering
+Warte auf die anderen …|Waiting for the others …|En attente des autres …|Esperando a los demás …|In attesa degli altri …|Wachten op de anderen …
+# -- trailers
+Trailer|Trailer|Bande-annonce|Tráiler|Trailer|Trailer
+Zu diesem Titel gibt es keinen Trailer|There is no trailer for this title|Aucune bande-annonce pour ce titre|No hay tráiler de este título|Non c’è un trailer per questo titolo|Er is geen trailer voor deze titel
+Trailer wird gesucht …|Looking for a trailer …|Recherche de la bande-annonce …|Buscando el tráiler …|Ricerca del trailer …|Trailer wordt gezocht …
+Trailer startet in YouTube …|Trailer starts in YouTube …|La bande-annonce démarre dans YouTube …|El tráiler empieza en YouTube …|Il trailer parte su YouTube …|Trailer start in YouTube …
+Die YouTube-App fehlt auf diesem Fernseher|The YouTube app is missing on this TV|L’application YouTube manque sur ce téléviseur|Falta la aplicación de YouTube en este televisor|L’app YouTube manca su questo televisore|De YouTube-app ontbreekt op deze tv
+# -- pages and player
+{}  ·  OK drücken zum Wiederholen|{}  ·  Press OK to try again|{}  ·  OK pour réessayer|{}  ·  Pulsa OK para reintentar|{}  ·  Premi OK per riprovare|{}  ·  Druk op OK om opnieuw te proberen
+Keine Bilder gefunden|No pictures found|Aucune image trouvée|No se encontraron imágenes|Nessuna immagine trovata|Geen afbeeldingen gevonden
+Verbinde Sonarr oder Radarr: Einstellungen, Entdecken|Connect Sonarr or Radarr: Settings, Discover|Connectez Sonarr ou Radarr : Réglages, Découvrir|Conecta Sonarr o Radarr: Ajustes, Descubrir|Collega Sonarr o Radarr: Impostazioni, Scopri|Verbind Sonarr of Radarr: Instellingen, Ontdekken
+In nächster Zeit ist nichts geplant|Nothing is planned for the near future|Rien de prévu prochainement|No hay nada previsto próximamente|Nulla in programma a breve|Er staat voorlopig niets gepland
+Hier ist noch nichts|Nothing here yet|Rien ici pour l’instant|Aquí aún no hay nada|Qui non c’è ancora nulla|Hier is nog niets
+Handlung verborgen, bis du die Folge gesehen hast.|Plot hidden until you have watched the episode.|Résumé masqué jusqu’à ce que vous ayez vu l’épisode.|Argumento oculto hasta que veas el episodio.|Trama nascosta finché non hai visto l’episodio.|Verhaal verborgen tot je de aflevering hebt gezien.
+Fortsetzen|Resume|Reprendre|Reanudar|Riprendi|Hervatten
+Von vorn|From start|Du début|Desde el inicio|Dall’inizio|Vanaf begin
+Von vorn abspielen|Play from the beginning|Lire depuis le début|Reproducir desde el principio|Riproduci dall’inizio|Vanaf het begin afspelen
+Gesehen|Watched|Vu|Visto|Visto|Bekeken
+Als gesehen markieren|Mark as watched|Marquer comme vu|Marcar como visto|Segna come visto|Markeren als bekeken
+Als ungesehen markieren|Mark as unwatched|Marquer comme non vu|Marcar como no visto|Segna come non visto|Markeren als niet bekeken
+Bewerten|Rate|Noter|Valorar|Valuta|Beoordelen
+Favorit|Favorite|Favori|Favorito|Preferito|Favoriet
+Zu Favoriten|Add to favorites|Ajouter aux favoris|Añadir a favoritos|Aggiungi ai preferiti|Aan favorieten toevoegen
+Aus Favoriten entfernen|Remove from favorites|Retirer des favoris|Quitar de favoritos|Togli dai preferiti|Uit favorieten verwijderen
+Bilder ändern|Change pictures|Changer les images|Cambiar imágenes|Cambia immagini|Afbeeldingen wijzigen
+Noch {}|{} left|Encore {}|Quedan {}|Ancora {}|Nog {}
+Mehr|More|Plus|Más|Altro|Meer
+Wirklich? Nochmal OK drücken|Are you sure? Press OK again|Vraiment ? Appuyez encore sur OK|¿Seguro? Pulsa OK otra vez|Sicuro? Premi ancora OK|Zeker weten? Druk nog eens op OK
+Mit Zurück oder den Pfeilen abbrechen|Cancel with Back or the arrow keys|Annuler avec Retour ou les flèches|Cancela con Atrás o las flechas|Annulla con Indietro o le frecce|Annuleren met Terug of de pijltjes
+So sehen deine Untertitel aus.|This is what your subtitles look like.|Voici à quoi ressemblent vos sous-titres.|Así se ven tus subtítulos.|Ecco come appaiono i tuoi sottotitoli.|Zo zien je ondertitels eruit.
+Titel, Person, Zitat|Title, person, quote|Titre, personne, réplique|Título, persona, frase|Titolo, persona, battuta|Titel, persoon, citaat
+Am Handy tippen|Type on your phone|Taper au téléphone|Escribir en el móvil|Scrivi dal telefono|Typen op je telefoon
+Code mit der Kamera scannen|Scan the code with the camera|Code à scanner en photo|Escanea el código con la cámara|Codice da inquadrare|Scan de code met de camera
+Zuletzt gesucht und neu|Recent searches and new titles|Recherches récentes et nouveautés|Búsquedas recientes y novedades|Ricerche recenti e novità|Laatst gezocht en nieuw
+Keine Treffer|No matches|Aucun résultat|Sin resultados|Nessun risultato|Geen resultaten
+Zur Serie|Go to show|Voir la série|Ir a la serie|Vai alla serie|Naar de serie
+Details|Details|Détails|Detalles|Dettagli|Details
+Bei Seerr anfragen|Request on Seerr|Demander sur Seerr|Pedir en Seerr|Richiedi su Seerr|Aanvragen bij Seerr
+Trailer ansehen|Watch trailer|Voir la bande-annonce|Ver tráiler|Guarda il trailer|Trailer bekijken
+Worum geht es?|What is it about?|De quoi ça parle ?|¿De qué trata?|Di cosa parla?|Waar gaat het over?
+Szene entfernen|Remove scene|Supprimer la scène|Quitar escena|Rimuovi scena|Scène verwijderen
+Dieses Bild verwenden|Use this picture|Utiliser cette image|Usar esta imagen|Usa questa immagine|Deze afbeelding gebruiken
+Schriftzug|Logo|Logo|Logotipo|Logo|Logo
+Nächste Folge|Next episode|Épisode suivant|Siguiente episodio|Episodio successivo|Volgende aflevering
+Intro überspringen|Skip intro|Passer l’intro|Omitir intro|Salta sigla|Intro overslaan
+Rückblick überspringen|Skip recap|Passer le récapitulatif|Omitir resumen|Salta riassunto|Terugblik overslaan
+Vorschau überspringen|Skip preview|Passer l’aperçu|Omitir avance|Salta anteprima|Vooruitblik overslaan
+Werbung überspringen|Skip commercials|Passer la publicité|Omitir anuncios|Salta pubblicità|Reclame overslaan
+Endet um {}|Ends at {}|Se termine à {}|Termina a las {}|Finisce alle {}|Eindigt om {}
+Server rechnet um …|Server is converting …|Conversion par le serveur …|El servidor convierte …|Conversione sul server …|Server rekent om …
+Pause|Paused|Pause|Pausa|Pausa|Pauze
+Original, direkt vom Server|Original, straight from the server|Original, directement du serveur|Original, directo del servidor|Originale, direttamente dal server|Origineel, rechtstreeks van de server
+Original, vom Server neu verpackt|Original, repackaged by the server|Original, reconditionné par le serveur|Original, reempaquetado por el servidor|Originale, riconfezionato dal server|Origineel, door de server opnieuw verpakt
+Umgerechnet auf {}p mit {} Mbit/s|Converted to {}p at {} Mbit/s|Converti en {}p à {} Mbit/s|Convertido a {}p con {} Mbit/s|Convertito in {}p a {} Mbit/s|Omgerekend naar {}p met {} Mbit/s
+Vorgeladen|Preloaded|Préchargé|Precargado|Precaricato|Vooraf geladen
+{} Sekunden|{} seconds|{} secondes|{} segundos|{} secondi|{} seconden
+# -- must be over by
+bis {}|until {}|jusqu’à {}|hasta las {}|fino alle {}|tot {}
+Gewählt|Selected|Choisi|Elegido|Scelto|Gekozen
+Aus sein muss es um|It must be over by|Ce doit être fini à|Tiene que acabar a las|Deve finire entro le|Het moet klaar zijn om
+Das schaffst du noch zu Ende|You can still finish these|Vous pouvez encore les finir|Aún te da tiempo a terminarlos|Questi fai in tempo a finirli|Dit red je nog
+Passt genau|Fits exactly|Pile à l’heure|Encaja justo|Calza a pennello|Past precies
+Ist früher aus|Ends earlier|Se termine plus tôt|Termina antes|Finisce prima|Is eerder klaar
+Schon gesehen, passt auch|Already watched, fits too|Déjà vu, convient aussi|Ya visto, también encaja|Già visto, va bene lo stesso|Al gezien, past ook
+Fertig bis {}|Done by {}|Fini à {}|Termina a las {}|Finito entro le {}|Klaar om {}
+Cluster beschädigt|Cluster damaged|Cluster endommagé|Clúster dañado|Cluster danneggiato|Cluster beschadigd
+Cluster nicht gefunden|Cluster not found|Cluster introuvable|Clúster no encontrado|Cluster non trovato|Cluster niet gevonden
+Block beschädigt|Block damaged|Bloc endommagé|Bloque dañado|Blocco danneggiato|Blok beschadigd
+Block zu groß|Block too large|Bloc trop grand|Bloque demasiado grande|Blocco troppo grande|Blok te groot
+Block unvollständig|Block incomplete|Bloc incomplet|Bloque incompleto|Blocco incompleto|Blok onvolledig
+Block fehlt|Block missing|Bloc manquant|Falta un bloque|Blocco mancante|Blok ontbreekt
+Block nicht gefunden|Block not found|Bloc introuvable|Bloque no encontrado|Blocco non trovato|Blok niet gevonden
+falsche Spur im Block|wrong track in the block|mauvaise piste dans le bloc|pista equivocada en el bloque|traccia sbagliata nel blocco|verkeerd spoor in het blok
+{}. {}|{1} {0}|{} {}|{} de {}|{} {}|{} {}
+1 Stern|1 star|1 étoile|1 estrella|1 stella|1 ster
+{} Sterne|{} stars|{} étoiles|{} estrellas|{} stelle|{} sterren
+1-mal|once|1 fois|1 vez|1 volta|1 keer
+{} fortsetzen|Resume {}|Reprendre {}|Continuar {}|Riprendi {}|{} hervatten
+{} abspielen|Play {}|Lire {}|Reproducir {}|Riproduci {}|{} afspelen
+unbekannt|unknown|inconnu|desconocido|sconosciuto|onbekend
+OK startet sofort  ·  Runter blendet aus|OK starts right away  ·  Down hides|OK lance aussitôt  ·  Bas masque|OK empieza ya  ·  Abajo oculta|OK avvia subito  ·  Giù nasconde|OK start meteen  ·  Omlaag verbergt
+Oben Zurück drücken: Film wieder groß|Press Back at the top: movie large again|Retour tout en haut : film en grand|Atrás arriba del todo: película grande|Indietro in cima: film di nuovo grande|Bovenaan Terug: film weer groot
+Ganz unten Runter drücken: zum Film|Press Down at the very bottom: to the movie|Bas tout en bas : vers le film|Abajo al final: a la película|Giù in fondo: al film|Onderaan Omlaag: naar de film
+Anhalten|Pause|Mettre en pause|Pausar|Metti in pausa|Pauzeren
+Ton, Untertitel, Qualität|Audio, subtitles, quality|Audio, sous-titres, qualité|Audio, subtítulos, calidad|Audio, sottotitoli, qualità|Audio, ondertitels, kwaliteit
+Klick entfernt die Bewertung|Click to remove the rating|Cliquez pour retirer la note|Haz clic para quitar la valoración|Clic per togliere la valutazione|Klik om de beoordeling te wissen

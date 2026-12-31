@@ -1,0 +1,370 @@
+# de|en|fr|es|it|nl   Texts of the settings. {} stands for a value, {0} {1} when the order differs.
+An|On|Activé|Sí|Sì|Aan
+Aus|Off|Désactivé|No|No|Uit
+Platz 1|Position 1|Position 1|Posición 1|Posizione 1|Plek 1
+Platz 2|Position 2|Position 2|Posición 2|Posizione 2|Plek 2
+Platz 3|Position 3|Position 3|Posición 3|Posizione 3|Plek 3
+Platz 4|Position 4|Position 4|Posición 4|Posizione 4|Plek 4
+Platz 5|Position 5|Position 5|Posición 5|Posizione 5|Plek 5
+Platz 6|Position 6|Position 6|Posición 6|Posizione 6|Plek 6
+Platz 7|Position 7|Position 7|Posición 7|Posizione 7|Plek 7
+Platz 8|Position 8|Position 8|Posición 8|Posizione 8|Plek 8
+Platz 9|Position 9|Position 9|Posición 9|Posizione 9|Plek 9
+Platz 10|Position 10|Position 10|Posición 10|Posizione 10|Plek 10
+Platz 11|Position 11|Position 11|Posición 11|Posizione 11|Plek 11
+Platz 12|Position 12|Position 12|Posición 12|Posizione 12|Plek 12
+Name|Name|Nom|Nombre|Nome|Naam
+Zuletzt hinzugefügt|Recently added|Ajoutés récemment|Añadidos recientemente|Aggiunti di recente|Onlangs toegevoegd
+Bewertung|Rating|Note|Valoración|Valutazione|Beoordeling
+Erscheinungsjahr|Release year|Année de sortie|Año de estreno|Anno di uscita|Jaar van uitgave
+Laufzeit|Runtime|Durée|Duración|Durata|Speelduur
+Zuletzt gesehen|Last watched|Vu récemment|Última vez|Ultima visione|Laatst bekeken
+Knopf anzeigen|Show button|Afficher un bouton|Mostrar botón|Mostra pulsante|Knop tonen
+Automatisch überspringen|Skip automatically|Passer automatiquement|Omitir automáticamente|Salta automaticamente|Automatisch overslaan
+Nichts tun|Do nothing|Ne rien faire|No hacer nada|Non fare nulla|Niets doen
+Deutsch|German|Allemand|Alemán|Tedesco|Duits
+Englisch|English|Anglais|Inglés|Inglese|Engels
+Französisch|French|Français|Francés|Francese|Frans
+Spanisch|Spanish|Espagnol|Español|Spagnolo|Spaans
+Italienisch|Italian|Italien|Italiano|Italiano|Italiaans
+Türkisch|Turkish|Turc|Turco|Turco|Turks
+Polnisch|Polish|Polonais|Polaco|Polacco|Pools
+Russisch|Russian|Russe|Ruso|Russo|Russisch
+Niederländisch|Dutch|Néerlandais|Neerlandés|Olandese|Nederlands
+Japanisch|Japanese|Japonais|Japonés|Giapponese|Japans
+Koreanisch|Korean|Coréen|Coreano|Coreano|Koreaans
+Zuletzt gewählte|Last chosen|Dernière choisie|Última elegida|Ultima scelta|Laatst gekozen
+Standardspur der Datei|Default track of the file|Piste par défaut du fichier|Pista predeterminada del archivo|Traccia predefinita del file|Standaardspoor van het bestand
+1 Sekunde früher|1 second earlier|1 seconde plus tôt|1 segundo antes|1 secondo prima|1 seconde eerder
+1 Sekunde später|1 second later|1 seconde plus tard|1 segundo después|1 secondo dopo|1 seconde later
+2 Sekunden früher|2 seconds earlier|2 secondes plus tôt|2 segundos antes|2 secondi prima|2 seconden eerder
+2 Sekunden später|2 seconds later|2 secondes plus tard|2 segundos después|2 secondi dopo|2 seconden later
+½ Sekunde früher|½ second earlier|½ seconde plus tôt|½ segundo antes|½ secondo prima|½ seconde eerder
+½ Sekunde später|½ second later|½ seconde plus tard|½ segundo después|½ secondo dopo|½ seconde later
+2 Sekunden|2 seconds|2 secondes|2 segundos|2 secondi|2 seconden
+4 Sekunden|4 seconds|4 secondes|4 segundos|4 secondi|4 seconden
+5 Sekunden|5 seconds|5 secondes|5 segundos|5 secondi|5 seconden
+6 Sekunden|6 seconds|6 secondes|6 segundos|6 secondi|6 seconden
+10 Sekunden|10 seconds|10 secondes|10 segundos|10 secondi|10 seconden
+15 Sekunden|15 seconds|15 secondes|15 segundos|15 secondi|15 seconden
+20 Sekunden|20 seconds|20 secondes|20 segundos|20 secondi|20 seconden
+30 Sekunden|30 seconds|30 secondes|30 segundos|30 secondi|30 seconden
+1 Minute|1 minute|1 minute|1 minuto|1 minuto|1 minuut
+1½ Minuten|1½ minutes|1½ minute|1½ minutos|1½ minuti|1½ minuut
+2 Minuten|2 minutes|2 minutes|2 minutos|2 minuti|2 minuten
+5 Minuten|5 minutes|5 minutes|5 minutos|5 minuti|5 minuten
+10 Minuten|10 minutes|10 minutes|10 minutos|10 minuti|10 minuten
+15 Minuten|15 minutes|15 minutes|15 minutos|15 minuti|15 minuten
+30 Minuten|30 minutes|30 minutes|30 minutos|30 minuti|30 minuten
+45 Minuten|45 minutes|45 minutes|45 minutos|45 minuti|45 minuten
+1 Stunde|1 hour|1 heure|1 hora|1 ora|1 uur
+1½ Stunden|1½ hours|1½ heure|1½ horas|1½ ore|1½ uur
+2 Stunden|2 hours|2 heures|2 horas|2 ore|2 uur
+Sprache|Language|Langue|Idioma|Lingua|Taal
+Automatisch folgt der Sprache des Fernsehers|Automatic follows the language of the TV|Automatique suit la langue du téléviseur|Automático usa el idioma del televisor|Automatico segue la lingua del televisore|Automatisch volgt de taal van de tv
+Automatisch|Automatic|Automatique|Automático|Automatico|Automatisch
+Akzentfarbe|Accent color|Couleur d’accent|Color de acento|Colore di risalto|Accentkleur
+Für Auswahl, Fokus und Fortschritt|For selection, focus and progress|Pour la sélection, le focus et la progression|Para selección, foco y progreso|Per selezione, focus e avanzamento|Voor selectie, focus en voortgang
+Weiß|White|Blanc|Blanco|Bianco|Wit
+Kirschrot|Cherry red|Rouge cerise|Rojo cereza|Rosso ciliegia|Kersenrood
+Blau|Blue|Bleu|Azul|Blu|Blauw
+Violett|Purple|Violet|Violeta|Viola|Paars
+Pink|Pink|Rose|Rosa|Rosa|Roze
+Orange|Orange|Orange|Naranja|Arancione|Oranje
+Gelb|Yellow|Jaune|Amarillo|Giallo|Geel
+Grün|Green|Vert|Verde|Verde|Groen
+Türkis|Turquoise|Turquoise|Turquesa|Turchese|Turkoois
+Hintergrundfarbe|Background color|Couleur de fond|Color de fondo|Colore di sfondo|Achtergrondkleur
+Tiefschwarz schaltet OLED-Pixel ganz ab|Pure black turns OLED pixels off completely|Le noir absolu éteint complètement les pixels OLED|El negro puro apaga por completo los píxeles OLED|Il nero assoluto spegne del tutto i pixel OLED|Diepzwart schakelt OLED-pixels helemaal uit
+Schwarz|Black|Noir|Negro|Nero|Zwart
+Tiefschwarz|Pure black|Noir absolu|Negro puro|Nero assoluto|Diepzwart
+Graphit|Graphite|Graphite|Grafito|Grafite|Grafiet
+Mitternachtsblau|Midnight blue|Bleu nuit|Azul medianoche|Blu notte|Middernachtblauw
+Dunkles Weinrot|Dark burgundy|Bordeaux foncé|Burdeos oscuro|Bordeaux scuro|Donker wijnrood
+Hintergrundbild|Background picture|Image de fond|Imagen de fondo|Immagine di sfondo|Achtergrondafbeelding
+Scharf, beim Blättern weich|Sharp, soft while browsing|Nette, floue pendant la navigation|Nítida, suave al navegar|Nitida, sfocata se scorri|Scherp, zacht tijdens bladeren
+Immer weich|Always soft|Toujours floue|Siempre suave|Sempre sfocata|Altijd zacht
+Abdunklung des Hintergrunds|Background dimming|Assombrissement du fond|Oscurecimiento del fondo|Oscuramento dello sfondo|Achtergrond dimmen
+Gering|Low|Léger|Leve|Leggero|Licht
+Normal|Normal|Normal|Normal|Normale|Normaal
+Stark|Strong|Fort|Fuerte|Forte|Sterk
+Stimmung|Mood|Ambiance|Ambiente|Atmosfera|Sfeer
+Bewegt sich über Startseite und Listen|Drifts across the home screen and lists|Défile sur l’accueil et les listes|Se mueve sobre el inicio y las listas|Si muove sulla home e sugli elenchi|Beweegt over het startscherm en de lijsten
+Schnee|Snow|Neige|Nieve|Neve|Sneeuw
+Blütenblätter|Petals|Pétales|Pétalos|Petali|Bloemblaadjes
+Glühwürmchen|Fireflies|Lucioles|Luciérnagas|Lucciole|Vuurvliegjes
+Uhr oben rechts|Clock at the top right|Horloge en haut à droite|Reloj arriba a la derecha|Orologio in alto a destra|Klok rechtsboven
+Größe der Karten|Card size|Taille des vignettes|Tamaño de las tarjetas|Dimensione delle schede|Grootte van de kaarten
+Klein|Small|Petit|Pequeño|Piccolo|Klein
+Groß|Large|Grand|Grande|Grande|Groot
+Sehr groß|Very large|Très grand|Muy grande|Molto grande|Heel groot
+Ecken|Corners|Coins|Esquinas|Angoli|Hoeken
+Eckig|Square|Droits|Rectas|Squadrati|Hoekig
+Rund|Round|Arrondis|Redondeadas|Arrotondati|Rond
+Sehr rund|Very round|Très arrondis|Muy redondeadas|Molto arrotondati|Heel rond
+Vergrößerung im Fokus|Zoom on focus|Zoom au focus|Ampliación al enfocar|Ingrandimento a fuoco|Vergroting bij focus
+Keine|None|Aucun|Ninguna|Nessuno|Geen
+Dezent|Subtle|Discret|Discreta|Leggero|Subtiel
+Rahmen im Fokus|Frame on focus|Cadre au focus|Marco al enfocar|Cornice a fuoco|Rand bij focus
+Schatten|Shadows|Ombres|Sombras|Ombre|Schaduw
+Titel unter Postern|Titles below posters|Titres sous les affiches|Títulos bajo los pósteres|Titoli sotto le locandine|Titels onder posters
+Nur im Fokus|Only on focus|Au focus uniquement|Solo al enfocar|Solo a fuoco|Alleen bij focus
+Immer|Always|Toujours|Siempre|Sempre|Altijd
+Nie|Never|Jamais|Nunca|Mai|Nooit
+Fortschrittsbalken|Progress bars|Barres de progression|Barras de progreso|Barre di avanzamento|Voortgangsbalken
+Häkchen bei Gesehenem|Checkmark on watched titles|Coche sur les titres vus|Marca en lo ya visto|Spunta sui titoli visti|Vinkje bij bekeken titels
+Spoilerschutz|Spoiler protection|Protection anti-spoiler|Protección contra spoilers|Protezione dagli spoiler|Spoilerbescherming
+Verbirgt Bild und Handlung ungesehener Folgen|Hides picture and plot of unwatched episodes|Masque l’image et le résumé des épisodes non vus|Oculta imagen y argumento de episodios no vistos|Nasconde immagine e trama degli episodi non visti|Verbergt beeld en verhaal van niet bekeken afleveringen
+Animationen|Animations|Animations|Animaciones|Animazioni|Animaties
+Lebendig|Lively|Vives|Vivas|Vivaci|Levendig
+Ruhig|Calm|Calmes|Tranquilas|Calme|Rustig
+Tempo beim Blättern|Scrolling speed|Vitesse de défilement|Velocidad al navegar|Velocità di scorrimento|Bladersnelheid
+Gemütlich|Relaxed|Tranquille|Pausada|Rilassata|Rustig aan
+Schnell|Fast|Rapide|Rápida|Veloce|Snel
+Kopfbereich|Header|En-tête|Cabecera|Intestazione|Kop
+Groß mit Titel und Bild|Large with title and picture|Grand avec titre et image|Grande con título e imagen|Grande con titolo e immagine|Groot met titel en beeld
+Nur Reihen|Rows only|Rangées uniquement|Solo filas|Solo righe|Alleen rijen
+Beschreibung im Kopfbereich|Description in the header|Description dans l’en-tête|Descripción en la cabecera|Descrizione nell’intestazione|Beschrijving in de kop
+Weiterschauen|Continue watching|Continuer à regarder|Seguir viendo|Continua a guardare|Verder kijken
+Nächste Folgen|Next up|À suivre|Siguientes episodios|Prossimi episodi|Volgende afleveringen
+Neue Filme|New movies|Nouveaux films|Películas nuevas|Nuovi film|Nieuwe films
+Neue Serien|New shows|Nouvelles séries|Series nuevas|Nuove serie|Nieuwe series
+Für dich ausgesucht|Picked for you|Choisis pour vous|Elegido para ti|Scelti per te|Voor jou gekozen
+Zufällige ungesehene Filme|Random unwatched movies|Films non vus au hasard|Películas no vistas al azar|Film non visti a caso|Willekeurige niet bekeken films
+Neue Folgen|New episodes|Nouveaux épisodes|Episodios nuevos|Nuovi episodi|Nieuwe afleveringen
+Meine Favoriten|My favorites|Mes favoris|Mis favoritos|I miei preferiti|Mijn favorieten
+Bestens bewertet|Top rated|Les mieux notés|Mejor valorados|I più votati|Best beoordeeld
+Gerade erschienen|Just released|Sortis récemment|Recién estrenados|Appena usciti|Net verschenen
+Nach Erscheinungsdatum|By release date|Par date de sortie|Por fecha de estreno|Per data di uscita|Op verschijningsdatum
+Nochmal ansehen|Watch again|À revoir|Volver a ver|Da rivedere|Nog eens kijken
+Bereits gesehene Filme|Movies you have already watched|Films déjà vus|Películas ya vistas|Film già visti|Al bekeken films
+Sammlungen|Collections|Collections|Colecciones|Raccolte|Collecties
+Genres|Genres|Genres|Géneros|Generi|Genres
+Weiterschauen und Nächste Folgen|Continue watching and Next up|Continuer à regarder et À suivre|Seguir viendo y Siguientes episodios|Continua a guardare e Prossimi episodi|Verder kijken en Volgende afleveringen
+Zwei Reihen|Two rows|Deux rangées|Dos filas|Due righe|Twee rijen
+Zusammen in einer Reihe|Together in one row|Ensemble dans une rangée|Juntos en una fila|Insieme in una riga|Samen in één rij
+Nächste Folgen von Serien aus|Next up for shows from|À suivre pour les séries de|Siguientes episodios de series de|Prossimi episodi delle serie di|Volgende afleveringen van series uit
+Jedem Zeitraum|Any time|Toute période|Cualquier fecha|Qualsiasi periodo|Elke periode
+Den letzten 30 Tagen|The last 30 days|Ces 30 derniers jours|Los últimos 30 días|Gli ultimi 30 giorni|De laatste 30 dagen
+Den letzten 3 Monaten|The last 3 months|Ces 3 derniers mois|Los últimos 3 meses|Gli ultimi 3 mesi|De laatste 3 maanden
+Dem letzten Jahr|The last year|L’année écoulée|El último año|L’ultimo anno|Het afgelopen jaar
+OK bei Weiterschauen|OK in Continue watching|OK dans Continuer à regarder|OK en Seguir viendo|OK in Continua a guardare|OK bij Verder kijken
+Spielt sofort ab|Plays right away|Lance la lecture|Reproduce al momento|Avvia subito|Speelt meteen af
+Öffnet die Detailseite|Opens the details page|Ouvre la fiche|Abre la ficha|Apre la scheda|Opent de detailpagina
+Gesehenes in „Neue …“ ausblenden|Hide watched titles in “New …”|Masquer les titres vus dans « Nouveaux … »|Ocultar lo visto en «Nuevos …»|Nascondi i titoli visti in “Nuovi …”|Bekeken titels verbergen in “Nieuwe …”
+Titel je Reihe|Titles per row|Titres par rangée|Títulos por fila|Titoli per riga|Titels per rij
+Karten bei Filmen und Serien|Cards for movies and shows|Vignettes des films et séries|Tarjetas de películas y series|Schede di film e serie|Kaarten bij films en series
+Poster|Poster|Affiche|Póster|Locandina|Poster
+Querformat|Landscape|Paysage|Horizontal|Orizzontale|Liggend
+Filme|Movies|Films|Películas|Film|Films
+Serien|Shows|Séries|Series|Serie|Series
+Favoriten|Favorites|Favoris|Favoritos|Preferiti|Favorieten
+Entdecken|Discover|Découvrir|Descubrir|Scopri|Ontdekken
+Start|Home|Accueil|Inicio|Home|Start
+Suche|Search|Recherche|Buscar|Cerca|Zoeken
+Einstellungen|Settings|Réglages|Ajustes|Impostazioni|Instellingen
+Sonst zu finden unter „Entdecken“|Otherwise found under “Discover”|Sinon, sous « Découvrir »|Si no, en «Descubrir»|Altrimenti in “Scopri”|Anders te vinden onder “Ontdekken”
+Beim Öffnen zeigen|Show when opening|Afficher à l’ouverture|Mostrar al abrir|Mostra all’apertura|Tonen bij openen
+Zurück auf der Startseite|Back on the home screen|Retour sur l’accueil|Atrás en el inicio|Indietro nella home|Terug op het startscherm
+Beendet die App|Closes the app|Ferme l’application|Cierra la aplicación|Chiude l’app|Sluit de app
+Fragt vorher nach|Asks first|Demande confirmation|Pregunta antes|Chiede conferma|Vraagt het eerst
+Filme sortieren nach|Sort movies by|Trier les films par|Ordenar películas por|Ordina i film per|Films sorteren op
+Die Buchstabenleiste gibt es nur beim Namen|The A–Z bar only appears when sorting by name|La barre A–Z n’existe que pour le tri par nom|La barra A–Z solo aparece al ordenar por nombre|La barra A–Z compare solo con l’ordine per nome|De A–Z-balk is er alleen bij sorteren op naam
+Serien sortieren nach|Sort shows by|Trier les séries par|Ordenar series por|Ordina le serie per|Series sorteren op
+Reihenfolge umkehren|Reverse order|Inverser l’ordre|Invertir el orden|Inverti l’ordine|Volgorde omkeren
+Nur Ungesehenes in Listen|Only unwatched titles in lists|Uniquement les titres non vus dans les listes|Solo lo no visto en las listas|Solo titoli non visti negli elenchi|Alleen niet bekeken titels in lijsten
+Filmreihen zusammenfassen|Group movie series|Regrouper les sagas|Agrupar sagas|Raggruppa le saghe|Filmreeksen groeperen
+Zeigt Sammlungen statt einzelner Filme|Shows collections instead of single movies|Affiche les collections au lieu des films|Muestra colecciones en vez de películas sueltas|Mostra le raccolte invece dei singoli film|Toont collecties in plaats van losse films
+Bewertungen aus dem Netz|Ratings from the internet|Notes issues d’Internet|Valoraciones de Internet|Valutazioni da Internet|Beoordelingen van internet
+Fragt freie Dienste mit der IMDb-Nummer des Titels|Asks free services using the title’s IMDb number|Interroge des services libres avec le numéro IMDb du titre|Consulta servicios libres con el número IMDb del título|Interroga servizi gratuiti con il numero IMDb del titolo|Vraagt vrije diensten met het IMDb-nummer van de titel
+Neues sofort anzeigen|Show new titles right away|Afficher les nouveautés aussitôt|Mostrar novedades al momento|Mostra subito le novità|Nieuwe titels meteen tonen
+Hält eine Verbindung zum Server offen|Keeps a connection to the server open|Garde une connexion ouverte avec le serveur|Mantiene abierta una conexión con el servidor|Mantiene aperta una connessione al server|Houdt een verbinding met de server open
+Hinweis bei neuen Titeln|Notice about new titles|Avis pour les nouveaux titres|Aviso de títulos nuevos|Avviso per i nuovi titoli|Melding bij nieuwe titels
+Qualität|Quality|Qualité|Calidad|Qualità|Kwaliteit
+Kleinere Stufen rechnet der Server um|Lower levels are converted by the server|Les niveaux inférieurs sont convertis par le serveur|El servidor convierte los niveles inferiores|I livelli inferiori vengono convertiti dal server|Lagere niveaus rekent de server om
+Original|Original|Original|Original|Originale|Origineel
+Automatisch umrechnen|Convert automatically|Convertir automatiquement|Convertir automáticamente|Converti automaticamente|Automatisch omzetten
+Wenn der Fernseher eine Datei nicht abspielen kann|When the TV cannot play a file|Si le téléviseur ne peut pas lire un fichier|Si el televisor no puede reproducir un archivo|Quando il televisore non può riprodurre un file|Als de tv een bestand niet kan afspelen
+Sofortstart|Instant start|Démarrage immédiat|Inicio inmediato|Avvio immediato|Directe start
+Lädt einen Titel schon, während seine Seite offen ist|Loads a title while its page is open|Charge un titre dès que sa fiche est ouverte|Carga un título mientras su ficha está abierta|Carica un titolo mentre la sua scheda è aperta|Laadt een titel al terwijl de pagina open is
+An, auch bei HDR ganz laden|On, load HDR fully too|Activé, HDR chargé en entier aussi|Sí, cargar también HDR por completo|Sì, carica del tutto anche l’HDR|Aan, ook HDR volledig laden
+Nächste Folge automatisch|Next episode automatically|Épisode suivant automatique|Siguiente episodio automático|Episodio successivo automatico|Volgende aflevering automatisch
+Hinweis auf die nächste Folge|Notice about the next episode|Annonce de l’épisode suivant|Aviso del siguiente episodio|Avviso dell’episodio successivo|Melding van de volgende aflevering
+Beim Abspann|At the credits|Au générique|En los créditos|Ai titoli di coda|Bij de aftiteling
+15 Sekunden vor Schluss|15 seconds before the end|15 secondes avant la fin|15 segundos antes del final|15 secondi prima della fine|15 seconden voor het einde
+30 Sekunden vor Schluss|30 seconds before the end|30 secondes avant la fin|30 segundos antes del final|30 secondi prima della fine|30 seconden voor het einde
+1 Minute vor Schluss|1 minute before the end|1 minute avant la fin|1 minuto antes del final|1 minuto prima della fine|1 minuut voor het einde
+Abspann gleich überspringen|Skip the credits right away|Passer aussitôt le générique|Omitir los créditos enseguida|Salta subito i titoli di coda|Aftiteling meteen overslaan
+„Schaust du noch?“|“Still watching?”|« Toujours là ? »|«¿Sigues viendo?»|“Stai ancora guardando?”|“Kijk je nog?”
+Hält an, wenn so viele Folgen von selbst liefen|Pauses after this many episodes in a row|Met en pause après autant d’épisodes à la suite|Pausa tras tantos episodios seguidos|Si ferma dopo questi episodi di fila|Pauzeert na zoveel afleveringen achter elkaar
+Nach 2 Folgen|After 2 episodes|Après 2 épisodes|Tras 2 episodios|Dopo 2 episodi|Na 2 afleveringen
+Nach 3 Folgen|After 3 episodes|Après 3 épisodes|Tras 3 episodios|Dopo 3 episodi|Na 3 afleveringen
+Nach 4 Folgen|After 4 episodes|Après 4 épisodes|Tras 4 episodios|Dopo 4 episodi|Na 4 afleveringen
+Nach 6 Folgen|After 6 episodes|Après 6 épisodes|Tras 6 episodios|Dopo 6 episodi|Na 6 afleveringen
+Schlummer-Timer|Sleep timer|Minuterie de veille|Temporizador de apagado|Timer di spegnimento|Slaaptimer
+Gilt nur, bis die App beendet wird|Only until the app is closed|Seulement jusqu’à la fermeture de l’application|Solo hasta que se cierre la aplicación|Solo fino alla chiusura dell’app|Alleen tot de app wordt gesloten
+Am Ende von Film oder Folge|At the end of the movie or episode|À la fin du film ou de l’épisode|Al final de la película o el episodio|Alla fine del film o dell’episodio|Aan het einde van film of aflevering
+Ohne Spuren schauen|Watch without a trace|Regarder sans laisser de trace|Ver sin dejar rastro|Guarda senza lasciare traccia|Kijken zonder sporen
+Fortschritt und Gesehen bleiben unverändert|Progress and watched status stay unchanged|La progression et le statut vu restent inchangés|El progreso y lo visto no cambian|Avanzamento e stato visto restano invariati|Voortgang en bekeken blijven ongewijzigd
+Links springt zurück um|Left skips back|Gauche recule de|Izquierda retrocede|Sinistra torna indietro di|Links springt terug
+Rechts springt vor um|Right skips forward|Droite avance de|Derecha avanza|Destra va avanti di|Rechts springt vooruit
+Spultasten springen um|Fast-forward keys skip|Les touches d’avance sautent de|Las teclas de avance saltan|I tasti di avanzamento saltano di|Spoeltoetsen springen
+Beim Fortsetzen zurückgehen um|Go back when resuming|Revenir en arrière à la reprise|Retroceder al reanudar|Torna indietro alla ripresa|Teruggaan bij hervatten
+Nach einer Pause zurückgehen um|Go back after a pause|Revenir en arrière après une pause|Retroceder tras una pausa|Torna indietro dopo una pausa|Teruggaan na een pauze
+Nichts|Nothing|Rien|Nada|Niente|Niets
+Film bei Kamera-Alarm anhalten|Pause the movie on a camera alert|Mettre en pause en cas d’alerte de la caméra|Pausar la película con una alerta de la cámara|Metti in pausa con un avviso della videocamera|Film pauzeren bij een cameramelding
+Das Kamerabild kommt über Home Assistant|The camera picture comes from Home Assistant|L’image de la caméra vient de Home Assistant|La imagen de la cámara llega desde Home Assistant|L’immagine della telecamera arriva da Home Assistant|Het camerabeeld komt via Home Assistant
+Größe des Kamerabilds|Size of the camera picture|Taille de l’image de la caméra|Tamaño de la imagen de la cámara|Dimensione dell’immagine della telecamera|Grootte van het camerabeeld
+Mitteilung ans Handy, wenn etwas zu tippen ist|Notify the phone when there is something to type|Avertir le téléphone quand il faut saisir du texte|Avisar al móvil cuando haya que escribir|Avvisa il telefono quando c’è da scrivere|Melding op je telefoon als er iets te typen is
+Bei Suche, Anmeldung und Diensten. Kommt über Home Assistant|For search, sign-in and services. Sent by Home Assistant|Recherche, connexion et services. Via Home Assistant|En búsqueda, acceso y servicios. Llega por Home Assistant|Per ricerca, accesso e servizi. Tramite Home Assistant|Bij zoeken, aanmelden en diensten. Via Home Assistant
+Steuern aus anderen Jellyfin-Apps|Control from other Jellyfin apps|Contrôle depuis d’autres apps Jellyfin|Control desde otras apps de Jellyfin|Controllo da altre app Jellyfin|Bediening vanuit andere Jellyfin-apps
+Dort über „Wiedergeben auf“ auswählen|Choose it there under “Play on”|À choisir là-bas via « Lire sur »|Elígelo allí en «Reproducir en»|Da scegliere lì in “Riproduci su”|Kies het daar bij “Afspelen op”
+Intro|Intro|Intro|Intro|Sigla|Intro
+Rückblick|Recap|Récapitulatif|Resumen|Riassunto|Terugblik
+Vorschau auf die nächste Folge|Preview of the next episode|Aperçu de l’épisode suivant|Avance del siguiente episodio|Anteprima dell’episodio successivo|Vooruitblik op de volgende aflevering
+Werbung|Commercials|Publicité|Anuncios|Pubblicità|Reclame
+Anzeige ausblenden nach|Hide the controls after|Masquer les commandes après|Ocultar los controles tras|Nascondi i comandi dopo|Bediening verbergen na
+Zeit rechts unten|Time at the bottom right|Temps en bas à droite|Tiempo abajo a la derecha|Tempo in basso a destra|Tijd rechtsonder
+Restzeit|Time left|Temps restant|Tiempo restante|Tempo rimanente|Resterende tijd
+Uhrzeit am Ende|Time it ends|Heure de fin|Hora de finalización|Ora di fine|Eindtijd
+Gesamtlänge|Total length|Durée totale|Duración total|Durata totale|Totale lengte
+Vorschaubilder beim Spulen|Preview pictures while seeking|Aperçus pendant l’avance|Imágenes previas al avanzar|Anteprime durante lo scorrimento|Voorbeeldbeelden bij het spoelen
+Wenn der Server sie erzeugt hat|If the server has created them|Si le serveur les a créés|Si el servidor las ha creado|Se il server le ha create|Als de server ze heeft gemaakt
+Wissen in der Pause|Facts while paused|Anecdotes pendant la pause|Curiosidades en la pausa|Curiosità in pausa|Weetjes tijdens de pauze
+Drehorte und Hintergründe aus der Wikipedia, ohne Handlung|Locations and background from Wikipedia, without the plot|Lieux et coulisses issus de Wikipédia, sans l’intrigue|Localizaciones y trasfondo de Wikipedia, sin el argumento|Luoghi e retroscena da Wikipedia, senza la trama|Locaties en achtergronden uit Wikipedia, zonder het verhaal
+Handlung bei Pause zeigen|Show the plot while paused|Afficher le résumé en pause|Mostrar el argumento en pausa|Mostra la trama in pausa|Verhaal tonen bij pauze
+Anzeige im Film abdunkeln|Dim the controls during movies|Assombrir les commandes pendant le film|Atenuar los controles en la película|Attenua i comandi durante il film|Bediening dimmen tijdens de film
+Angenehmer bei HDR|More pleasant with HDR|Plus agréable en HDR|Más agradable con HDR|Più gradevole con l’HDR|Prettiger bij HDR
+Nein|No|Non|No|No|Nee
+Etwas|A little|Un peu|Un poco|Un po’|Een beetje
+Tonspur|Audio track|Piste audio|Pista de audio|Traccia audio|Audiospoor
+Audiodeskription meiden|Avoid audio description|Éviter l’audiodescription|Evitar la audiodescripción|Evita l’audiodescrizione|Audiodescriptie vermijden
+Untertitel|Subtitles|Sous-titres|Subtítulos|Sottotitoli|Ondertitels
+Wie zuletzt gewählt|As last chosen|Selon le dernier choix|Como la última vez|Come l’ultima scelta|Zoals laatst gekozen
+Nur erzwungene|Forced only|Forcés uniquement|Solo forzados|Solo forzati|Alleen geforceerde
+Szenen über Zitate finden|Find scenes by quote|Trouver des scènes par réplique|Encontrar escenas por frase|Trova le scene dalle battute|Scènes vinden via citaten
+Liest Textuntertitel ein, solange kein Film läuft|Reads text subtitles while no movie is playing|Lit les sous-titres texte quand aucun film ne tourne|Lee los subtítulos de texto cuando no hay película|Legge i sottotitoli di testo quando non c’è un film in corso|Leest tekstondertitels zolang er geen film speelt
+Sprache der Untertitel|Subtitle language|Langue des sous-titres|Idioma de los subtítulos|Lingua dei sottotitoli|Taal van de ondertitels
+Für „Nur erzwungene“ und „Immer“|For “Forced only” and “Always”|Pour « Forcés uniquement » et « Toujours »|Para «Solo forzados» y «Siempre»|Per “Solo forzati” e “Sempre”|Voor “Alleen geforceerde” en “Altijd”
+Größe|Size|Taille|Tamaño|Dimensione|Grootte
+Farbe|Color|Couleur|Color|Colore|Kleur
+Hellgrau|Light gray|Gris clair|Gris claro|Grigio chiaro|Lichtgrijs
+Grau|Gray|Gris|Gris|Grigio|Grijs
+Hellblau|Light blue|Bleu clair|Azul claro|Azzurro|Lichtblauw
+Hellgrün|Light green|Vert clair|Verde claro|Verde chiaro|Lichtgroen
+Schrift|Font weight|Police|Letra|Carattere|Lettertype
+Kräftig|Bold|Gras|Negrita|Grassetto|Vet
+Rand|Outline|Contour|Contorno|Contorno|Omlijning
+Ohne|None|Sans|Sin|Senza|Geen
+Dünn|Thin|Fin|Fino|Sottile|Dun
+Dick|Thick|Épais|Grueso|Spesso|Dik
+Hintergrund|Background|Fond|Fondo|Sfondo|Achtergrond
+Leicht abgedunkelt|Slightly dimmed|Légèrement assombri|Ligeramente oscurecido|Leggermente scurito|Licht gedimd
+Dunkler Kasten|Dark box|Cadre sombre|Recuadro oscuro|Riquadro scuro|Donker vlak
+Abstand vom unteren Rand|Distance from the bottom|Distance du bord inférieur|Distancia al borde inferior|Distanza dal bordo inferiore|Afstand tot de onderrand
+Helligkeit|Brightness|Luminosité|Brillo|Luminosità|Helderheid
+Dunkler blendet weniger bei HDR, auch bei Bild-Untertiteln|Darker is less glaring with HDR, also for picture subtitles|Plus sombre, moins éblouissant en HDR, même en sous-titres image|Más oscuro deslumbra menos en HDR, también en subtítulos de imagen|Più scuro abbaglia meno in HDR, anche per i sottotitoli immagine|Donkerder verblindt minder bij HDR, ook bij beeldondertitels
+Voll|Full|Maximale|Completo|Piena|Volledig
+Zeitversatz|Delay|Décalage|Desfase|Ritardo|Tijdverschuiving
+Keiner|None|Aucun|Ninguno|Nessuno|Geen
+Beliebte Filme bei JustWatch|Popular movies on JustWatch|Films populaires sur JustWatch|Películas populares en JustWatch|Film popolari su JustWatch|Populaire films bij JustWatch
+Was in deinem Land gerade gefragt ist|What is in demand in your country right now|Ce qui plaît en ce moment dans votre pays|Lo que gusta ahora en tu país|Ciò che piace ora nel tuo paese|Wat nu populair is in jouw land
+Beliebte Serien bei JustWatch|Popular shows on JustWatch|Séries populaires sur JustWatch|Series populares en JustWatch|Serie popolari su JustWatch|Populaire series bij JustWatch
+IMDb Top 250: Filme|IMDb Top 250: Movies|IMDb Top 250 : films|IMDb Top 250: películas|IMDb Top 250: film|IMDb Top 250: films
+IMDb Top 250: Serien|IMDb Top 250: Shows|IMDb Top 250 : séries|IMDb Top 250: series|IMDb Top 250: serie|IMDb Top 250: series
+Die meistgesuchten Filme der Woche|The most searched movies of the week|Les films les plus recherchés de la semaine|Las películas más buscadas de la semana|I film più cercati della settimana|De meest gezochte films van de week
+Beliebte Filme bei TMDb|Popular movies on TMDb|Films populaires sur TMDb|Películas populares en TMDb|Film popolari su TMDb|Populaire films bij TMDb
+Beliebte Serien bei TMDb|Popular shows on TMDb|Séries populaires sur TMDb|Series populares en TMDb|Serie popolari su TMDb|Populaire series bij TMDb
+Fehlende Titel zeigen|Show missing titles|Afficher les titres manquants|Mostrar los títulos que faltan|Mostra i titoli mancanti|Ontbrekende titels tonen
+Stehen hinter denen, die du schon hast|Listed after the ones you already have|Placés après ceux que vous avez déjà|Van detrás de los que ya tienes|Dopo quelli che hai già|Staan achter de titels die je al hebt
+Kalender zeigt die nächsten|Calendar shows the next|Le calendrier montre les prochains|El calendario muestra los próximos|Il calendario mostra i prossimi|Kalender toont de komende
+7 Tage|7 days|7 jours|7 días|7 giorni|7 dagen
+2 Wochen|2 weeks|2 semaines|2 semanas|2 settimane|2 weken
+3 Wochen|3 weeks|3 semaines|3 semanas|3 settimane|3 weken
+6 Wochen|6 weeks|6 semaines|6 semanas|6 settimane|6 weken
+Zeigen bis zur Freigabe|Show up to age rating|Afficher jusqu’à l’âge de|Mostrar hasta la edad de|Mostra fino all’età di|Tonen tot leeftijd
+Nach der Altersfreigabe, die am Server steht|Based on the age rating on the server|Selon la classification indiquée sur le serveur|Según la clasificación del servidor|In base alla classificazione sul server|Volgens de leeftijdsclassificatie op de server
+FSK 0|All ages|Tous publics|Todas las edades|Per tutti|Alle leeftijden
+FSK 6|6 years|6 ans|6 años|6 anni|6 jaar
+FSK 12|12 years|12 ans|12 años|12 anni|12 jaar
+Titel ohne Freigabe zeigen|Show titles without a rating|Afficher les titres sans classification|Mostrar títulos sin clasificación|Mostra i titoli senza classificazione|Titels zonder classificatie tonen
+Sieh dir vorher an, welche das sind|Check first which ones they are|Vérifiez d’abord lesquels|Mira antes cuáles son|Controlla prima quali sono|Bekijk eerst welke dat zijn
+Schluss für heute nach|Done for today after|Fini pour aujourd’hui après|Fin por hoy tras|Basta per oggi dopo|Klaar voor vandaag na
+Angefangenes darf zu Ende geschaut werden|Anything started may be finished|Ce qui est commencé peut être terminé|Lo empezado se puede terminar|Ciò che è iniziato si può finire|Wat begonnen is mag worden afgekeken
+Ohne Grenze|No limit|Sans limite|Sin límite|Senza limite|Geen limiet
+1 Film oder Folge|1 movie or episode|1 film ou épisode|1 película o episodio|1 film o episodio|1 film of aflevering
+2 Filmen oder Folgen|2 movies or episodes|2 films ou épisodes|2 películas o episodios|2 film o episodi|2 films of afleveringen
+3 Filmen oder Folgen|3 movies or episodes|3 films ou épisodes|3 películas o episodios|3 film o episodi|3 films of afleveringen
+4 Filmen oder Folgen|4 movies or episodes|4 films ou épisodes|4 películas o episodios|4 film o episodi|4 films of afleveringen
+6 Filmen oder Folgen|6 movies or episodes|6 films ou épisodes|6 películas o episodios|6 film o episodi|6 films of afleveringen
+Bibliothek neu laden|Reload library|Recharger la bibliothèque|Recargar la biblioteca|Ricarica la libreria|Bibliotheek opnieuw laden
+Holt alle Listen frisch vom Server|Gets all lists fresh from the server|Récupère toutes les listes auprès du serveur|Vuelve a pedir todas las listas al servidor|Riprende tutti gli elenchi dal server|Haalt alle lijsten opnieuw van de server
+Bilder neu laden|Reload pictures|Recharger les images|Recargar las imágenes|Ricarica le immagini|Afbeeldingen opnieuw laden
+Leert den Zwischenspeicher der App|Clears the app’s cache|Vide le cache de l’application|Vacía la caché de la aplicación|Svuota la cache dell’app|Leegt de cache van de app
+Handy verbinden|Connect phone|Connecter un téléphone|Conectar el móvil|Collega il telefono|Telefoon verbinden
+Als Fernbedienung und zum Aussuchen|As a remote control and for browsing|Comme télécommande et pour choisir|Como mando y para elegir|Come telecomando e per scegliere|Als afstandsbediening en om te kiezen
+Handy trennen|Disconnect phone|Déconnecter le téléphone|Desconectar el móvil|Scollega il telefono|Telefoon ontkoppelen
+Der bisherige Code gilt dann nicht mehr|The current code then stops working|Le code actuel ne sera plus valable|El código actual dejará de valer|Il codice attuale non varrà più|De huidige code werkt dan niet meer
+Kindermodus starten|Start kids mode|Lancer le mode enfants|Iniciar el modo infantil|Avvia la modalità bambini|Kindermodus starten
+Bleibt an, bis jemand oben rechts die PIN eingibt|Stays on until someone enters the PIN at the top right|Reste actif jusqu’à la saisie du code PIN en haut à droite|Sigue activo hasta que alguien escriba el PIN arriba a la derecha|Resta attiva finché qualcuno inserisce il PIN in alto a destra|Blijft aan tot iemand rechtsboven de pincode invoert
+PIN festlegen oder ändern|Set or change PIN|Définir ou modifier le code PIN|Crear o cambiar el PIN|Imposta o cambia il PIN|Pincode instellen of wijzigen
+Vier Ziffern|Four digits|Quatre chiffres|Cuatro cifras|Quattro cifre|Vier cijfers
+Alle Einstellungen zurücksetzen|Reset all settings|Réinitialiser tous les réglages|Restablecer todos los ajustes|Ripristina tutte le impostazioni|Alle instellingen terugzetten
+Anmeldung und gemerkte Sprachen bleiben|Sign-in and remembered languages stay|La connexion et les langues mémorisées restent|El acceso y los idiomas recordados se mantienen|L’accesso e le lingue memorizzate restano|Aanmelding en onthouden talen blijven
+Abmelden|Sign out|Se déconnecter|Cerrar sesión|Esci|Afmelden
+Die App vergisst deinen Zugang zum Server|The app forgets your access to the server|L’application oublie votre accès au serveur|La aplicación olvida tu acceso al servidor|L’app dimentica il tuo accesso al server|De app vergeet je toegang tot de server
+Stand|Progress|Avancement|Estado|Stato|Voortgang
+Aussehen|Appearance|Apparence|Apariencia|Aspetto|Uiterlijk
+Startseite|Home screen|Accueil|Inicio|Home|Startscherm
+Leiste|Top bar|Barre|Barra|Barra|Balk
+Bibliothek|Library|Bibliothèque|Biblioteca|Libreria|Bibliotheek
+Wiedergabe|Playback|Lecture|Reproducción|Riproduzione|Afspelen
+Überspringen|Skipping|Sauts|Omitir|Salti|Overslaan
+Ton|Audio|Audio|Audio|Audio|Audio
+Kinder|Kids|Enfants|Niños|Bambini|Kinderen
+Server und App|Server and app|Serveur et app|Servidor y app|Server e app|Server en app
+Farben und Hintergrund|Colors and background|Couleurs et fond|Colores y fondo|Colori e sfondo|Kleuren en achtergrond
+Karten|Cards|Vignettes|Tarjetas|Schede|Kaarten
+Bewegung|Motion|Mouvement|Movimiento|Movimento|Beweging
+Reihen und ihre Plätze|Rows and their positions|Rangées et positions|Filas y sus posiciones|Righe e posizioni|Rijen en hun plek
+Verhalten|Behavior|Comportement|Comportamiento|Comportamento|Gedrag
+Bereiche in der Leiste oben|Sections in the top bar|Sections de la barre du haut|Secciones de la barra superior|Sezioni nella barra in alto|Onderdelen in de balk bovenaan
+Öffnen und Verlassen|Opening and leaving|Ouverture et fermeture|Abrir y salir|Apertura e chiusura|Openen en verlaten
+Listen|Lists|Listes|Listas|Elenchi|Lijsten
+Auf der Seite eines Titels|On a title’s page|Sur la fiche d’un titre|En la ficha de un título|Nella scheda di un titolo|Op de pagina van een titel
+Aktuell bleiben|Staying up to date|Rester à jour|Mantenerse al día|Restare aggiornati|Bijblijven
+Abspielen|Play|Lire|Reproducir|Riproduci|Afspelen
+Springen|Skipping back and forward|Avance et retour|Saltos|Avanti e indietro|Springen
+Anzeige im Film|Display during movies|Affichage pendant le film|Pantalla durante la película|Schermata durante il film|Weergave tijdens de film
+Kamera im Film|Camera during movies|Caméra pendant le film|Cámara durante la película|Telecamera durante il film|Camera tijdens de film
+Wenn der Server die Stellen kennt|If the server knows the segments|Si le serveur connaît les passages|Si el servidor conoce los segmentos|Se il server conosce i segmenti|Als de server de stukken kent
+Auswahl|Selection|Choix|Selección|Selezione|Keuze
+Aussehen von Text-Untertiteln|Appearance of text subtitles|Apparence des sous-titres texte|Aspecto de los subtítulos de texto|Aspetto dei sottotitoli di testo|Uiterlijk van tekstondertitels
+Alle Untertitel|All subtitles|Tous les sous-titres|Todos los subtítulos|Tutti i sottotitoli|Alle ondertitels
+Szenensuche|Scene search|Recherche de scènes|Búsqueda de escenas|Ricerca scene|Scènes zoeken
+Dienste in deinem Netz|Services in your network|Services de votre réseau|Servicios en tu red|Servizi nella tua rete|Diensten in je netwerk
+Reihen|Rows|Rangées|Filas|Righe|Rijen
+Kindermodus|Kids mode|Mode enfants|Modo infantil|Modalità bambini|Kindermodus
+Was Kinder sehen|What kids see|Ce que voient les enfants|Lo que ven los niños|Cosa vedono i bambini|Wat kinderen zien
+Verbindung|Connection|Connexion|Conexión|Connessione|Verbinding
+Handy und andere Geräte|Phone and other devices|Téléphone et autres appareils|Móvil y otros dispositivos|Telefono e altri dispositivi|Telefoon en andere apparaten
+Aufräumen|Clean up|Nettoyage|Limpieza|Pulizia|Opruimen
+Fernbedienung|Remote control|Télécommande|Mando a distancia|Telecomando|Afstandsbediening
+OK lange halten|Hold OK|Maintenir OK|Mantener OK|Tieni premuto OK|OK ingedrukt houden
+Menü zu einem Titel|Menu for a title|Menu d’un titre|Menú de un título|Menu di un titolo|Menu van een titel
+Gelbe Taste im Film|Yellow key during a movie|Touche jaune pendant le film|Tecla amarilla en la película|Tasto giallo durante il film|Gele toets tijdens de film
+Szene merken|Save scene|Garder la scène|Guardar escena|Salva scena|Scène bewaren
+Links von „Start“|Left of “Home”|À gauche de « Accueil »|A la izquierda de «Inicio»|A sinistra di “Home”|Links van “Start”
+Suche, noch einmal links Einstellungen|Search, left again for settings|Recherche, encore à gauche les réglages|Buscar, otra vez izquierda para ajustes|Cerca, ancora a sinistra le impostazioni|Zoeken, nog eens links voor instellingen
+Hoch im Film|Up during a movie|Haut pendant le film|Arriba en la película|Su durante il film|Omhoog tijdens de film
+Zeitleiste und Optionen ein und aus|Timeline and options on and off|Affiche ou masque barre et options|Muestra u oculta barra y opciones|Mostra o nasconde barra e opzioni|Tijdlijn en opties aan en uit
+Zurück im Film|Back during a movie|Retour pendant le film|Atrás en la película|Indietro durante il film|Terug tijdens de film
+Einmal: beenden, zweimal: klein weiterschauen|Once: end, twice: keep watching small|Une fois : fin, deux fois : en petit|Una vez: salir, dos: ver en pequeño|Una volta: fine, due: in piccolo|Eén keer: stoppen, twee keer: klein
+Blaue Taste|Blue key|Touche bleue|Tecla azul|Tasto blu|Blauwe toets
+Film klein oder groß|Movie small or large|Film en petit ou en grand|Película pequeña o grande|Film piccolo o grande|Film klein of groot
+Zeiger am Bildrand|Pointer at the screen edge|Pointeur au bord de l’écran|Puntero en el borde|Puntatore sul bordo|Aanwijzer aan de rand
+Reihen und Seiten laufen weiter|Rows and pages keep scrolling|Les rangées et pages défilent|Las filas y páginas avanzan|Righe e pagine scorrono|Rijen en pagina’s schuiven door
+Design|Design|Design|Diseño|Design|Ontwerp
+Klassisch|Classic|Classique|Clásico|Classico|Klassiek
+Liquid Glass|Liquid Glass|Liquid Glass|Liquid Glass|Liquid Glass|Liquid Glass
+Leiste, Knöpfe und Fenster wie aus Glas, das den Hintergrund durchscheinen lässt|Bar, buttons and windows like glass that lets the background shine through|Barre, boutons et fenêtres comme du verre qui laisse transparaître l’arrière-plan|Barra, botones y ventanas como de cristal que deja ver el fondo|Barra, pulsanti e finestre come vetro che lascia trasparire lo sfondo|Balk, knoppen en vensters als van glas waar de achtergrond doorheen schijnt

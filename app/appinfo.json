@@ -1,0 +1,17 @@
+{
+  "id": "org.cherryfin.nativetv",
+  "version": "0.9.1",
+  "vendor": "Cherryfin",
+  "type": "native",
+  "main": "cherryfin-native",
+  "title": "Cherryfin Native",
+  "appDescription": "Native Jellyfin client",
+  "icon": "icon-6.png",
+  "largeIcon": "largeIcon-6.png",
+  "iconColor": "#120a0e",
+  "bgColor": "#0a0a0c",
+  "nativeLifeCycleInterfaceVersion": 2,
+  "handlesRelaunch": true,
+  "transparent": true,
+  "requiredMemory": 200
+}

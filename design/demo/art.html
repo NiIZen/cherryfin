@@ -1,0 +1,5 @@
+<!doctype html><title>art</title><body style="background:#111"><canvas id=c></canvas><script type=module>
+import * as A from './art.js';const D=await(await fetch('data.json')).json();window.D=D;window.A=A;const put=(n,b)=>fetch('/'+n,{method:'PUT',body:b});const jpg=async(c,n,q=.9)=>put(n,await c.convertToBlob({type:'image/jpeg',quality:q}));
+window.sheet=async(which)=>{const all=[...D.movies,...D.shows];const cv=new OffscreenCanvas(10*200,Math.ceil(all.length/10)*300+200),c=cv.getContext('2d');for(let i=0;i<all.length;i++){window.at=i+' '+all[i].title;c.drawImage(A.poster(all[i],D.people),i%10*200,(i/10|0)*300,196,294);await new Promise(r=>setTimeout(r))}D.people.forEach((_,i)=>c.drawImage(A.face(i),0,60,400,400,i*83,Math.ceil(all.length/10)*300+10,80,80));await jpg(cv,'sheet-art.jpg',.88)};
+window.all=async()=>{for(const x of[...D.movies,...D.shows]){await jpg(A.poster(x,D.people),`P-${x.id}.jpg`);await jpg(A.backdrop(x),`B-${x.id}.jpg`,.9);await put(`L-${x.id}.png`,await A.logo(x).convertToBlob({type:'image/png'}))}for(let i=0;i<D.people.length;i++)await jpg(A.face(i),`P-p${i}.jpg`);return 'ok'}
+window.ready=1</script>

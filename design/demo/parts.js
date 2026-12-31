@@ -1,0 +1,23 @@
+export const rows=[['Direct play','4K, HDR and Dolby Atmos as far as the TV supports it'],['Two subtitles at once','Text and PGS, search online, adjust size and timing'],['Quote search','Type a line and start right at that moment'],['Skip intro, next episode','Preloaded for a fast start'],['Watch together','SyncPlay with other Jellyfin clients'],['Phone as remote','Type, browse and control from the sofa'],['Requests and calendar','Optional: Seerr, Sonarr, Radarr'],['Six languages','English, German, French, Spanish, Italian, Dutch']];
+export const PARTS=[
+ {card:'open',n:75},
+ {d:'na',a:22,b:176,s:1.15,t:'Sign in your way',u:'Phone, Quick Connect or the remote'},
+ {d:'nb',a:38,b:186,s:1.1,t:'Everything at a glance',u:'Continue watching, next up and new titles'},
+ {d:'nb',a:186,b:392,s:1.3,t:'Just point at a tab',u:'No click needed'},
+ {d:'nb',a:404,b:532,t:'Glide through the alphabet',u:'Hold the letter bar and move'},
+ {d:'nc',a:8,b:140,s:1.1,t:'Search that forgives typos',u:'You can also type on your phone'},
+ {d:'nc',a:150,b:258,t:'All about a movie',u:'Ratings, cast and similar titles'},
+ {d:'nc',a:262,b:418,s:1.25,t:'Movie map',u:'Who else played where?'},
+ {d:'nd',a:16,b:259,s:1.4,t:'Surprise me',u:'A few questions, one suggestion'},
+ {d:'nd',a:266,b:452,up:1,t:'A player made for the Magic Remote',u:'With preview pictures while you skip'},
+ {d:'nd',a:452,b:546,t:'Save your favorite scenes',u:'One press on the bookmark',up:168},
+ {d:'nd',a:546,b:668,s:1.15,up:0},
+ {d:'nd',a:668,b:851,s:1.15,t:'Keep watching while you browse',u:'The movie moves to the corner',up:1},
+ {d:'nd',a:853,b:930,t:'Saved scenes',u:'Waiting under Favorites'},
+ {d:'ne',a:14,b:150,s:1.1,t:'New: Liquid Glass',u:'One switch in the settings'},
+ {d:'ne',a:160,b:352,s:1.25,t:'Liquid Glass',u:'Bars, buttons and menus let the background shine through'},
+ {d:'ne',a:470,b:570,s:1.15,t:'Liquid Glass',u:'Bars, buttons and menus let the background shine through'},
+ {d:'ne',a:573,b:760,s:1.15,t:'Liquid Glass',u:'Bars, buttons and menus let the background shine through',up:1},
+ {d:'nf',a:6,b:264,s:1.4,t:'Your year in review',u:'Hours, months, shows and genres'},
+ {d:'ng',a:6,b:111,t:'Kids mode',u:'Only what fits their age, locked with a PIN'},
+ {card:'close',n:190,rows}];

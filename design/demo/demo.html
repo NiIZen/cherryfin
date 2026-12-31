@@ -1,0 +1,24 @@
+<!doctype html><title>demo</title><script type=module>
+import * as C from './cut.js';
+// Every part: folder, first and last picture, caption, line below. s: speed.
+export const PARTS=()=>window.PARTS;
+window.C=C;
+window.plan=async(P)=>{const s=await C.setup();window.S=s;const L=[];
+ for(const p of P){if(p.card){for(let i=0;i<p.n;i++)L.push({p,i,n:p.n});continue}const h=await C.frames(s,p.d);const n=Math.floor((p.b-p.a)/(p.s||1));for(let i=0;i<n;i++)L.push({p,h:h[Math.min(h.length-1,p.a+Math.floor(i*(p.s||1)))],i,n})}
+ return L};
+const X=9; // pictures of overlap at a cut
+const buf=new OffscreenCanvas(C.W,C.H),bx=buf.getContext('2d');
+window.paint=async(c,e,caps=true)=>{const p=e.p,s=window.S;if(p.card){const k=e.i/e.n;p.card==='open'?C.opening(s,c,k):C.closing(s,c,k,p.rows);return}
+ const im=await C.pic(p.d,e.h);C.shot(s,c,e.h,im);im.close();if(e.h.pointer&&!p.nomouse)C.pointer(c,e.h.cur[0],e.h.cur[1]);
+ if(caps&&p.t){const k=Math.min((e.ci??e.i)/9,((e.cn??e.n)-1-(e.ci??e.i))/7,1);C.caption(c,p.t,p.u,k,p.up)}};
+window.make=async(name,P,rate,from=0,to=1e9)=>{const L=await plan(P);
+ // the same caption over several parts goes on without blinking
+ for(let i=0;i<L.length;){let j=i;while(j<L.length&&L[j].p.t===L[i].p.t&&!L[i].p.card)j++;if(j===i)j=i+1;for(let k=i;k<j;k++){L[k].ci=k-i;L[k].cn=j-i}i=j}
+ const cut=[];for(let i=1;i<L.length;i++)if(L[i].p!==L[i-1].p&&!L[i].p.hard)cut.push(i);
+ to=Math.min(to,L.length);const mark=new Map();cut.forEach(i=>{for(let k=0;k<X;k++)mark.set(i+k,[L[i-1],(k+1)/(X+1)])});
+ let old=null,oldOf=null;const draw=async(c,n)=>{const i=n+from;await paint(c,L[i]);const m=mark.get(i);if(m){if(oldOf!==m[0]){bx.setTransform(1,0,0,1,0,0);await paint(bx,m[0]);oldOf=m[0]}c.globalAlpha=1-C.ease(m[1]);c.drawImage(buf,0,0);c.globalAlpha=1}
+  if(i<8){c.fillStyle=`rgba(0,0,0,${1-i/8})`;c.fillRect(0,0,C.W,C.H)}const z=L.length-1-i;if(z<12){c.fillStyle=`rgba(0,0,0,${1-z/12})`;c.fillRect(0,0,C.W,C.H)}};
+ const t=performance.now();const size=await C.encode(name,to-from,draw,rate);return{pictures:to-from,seconds:(to-from)/30,size,took:(performance.now()-t)/1000}};
+window.still=async(name,d,n,o={})=>{const s=window.S||(window.S=await C.setup());const h=(await C.frames(s,d))[n];const cv=document.createElement('canvas');cv.width=C.W;cv.height=C.H;await paint(cv.getContext('2d'),{p:{d,nomouse:o.nomouse},h,i:0,n:1},false);const b=await new Promise(r=>cv.toBlob(r,'image/png'));await C.put(name,b);return b.size};
+window.proof=async(name,P,step)=>{const L=await plan(P);const k=[];for(let i=0;i<L.length;i+=step)k.push(i);const o=new OffscreenCanvas(4*480,Math.ceil(k.length/4)*270),x=o.getContext('2d');const cv=new OffscreenCanvas(C.W,C.H),c=cv.getContext('2d');for(let j=0;j<k.length;j++){c.globalAlpha=1;await paint(c,L[k[j]]);x.drawImage(cv,j%4*480,(j>>2)*270,480,270);x.fillStyle='#ff0';x.font='14px sans-serif';x.fillText(k[j],j%4*480+5,(j>>2)*270+264)}await C.put(name,await o.convertToBlob({type:'image/jpeg',quality:.85}));return[L.length,L.length/30]};
+window.ready=1</script>

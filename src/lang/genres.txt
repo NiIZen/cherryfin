@@ -1,0 +1,25 @@
+# Genres as film databases name them, in the order de|en|fr|es|it|nl. Looked up from any of the languages.
+Action|Action|Action|Acción|Azione|Actie
+Abenteuer|Adventure|Aventure|Aventura|Avventura|Avontuur
+Animation|Animation|Animation|Animación|Animazione|Animatie
+Komödie|Comedy|Comédie|Comedia|Commedia|Komedie
+Krimi|Crime|Crime|Crimen|Crime|Misdaad
+Dokumentarfilm|Documentary|Documentaire|Documental|Documentario|Documentaire
+Drama|Drama|Drame|Drama|Dramma|Drama
+Familie|Family|Familial|Familia|Famiglia|Familie
+Fantasy|Fantasy|Fantastique|Fantasía|Fantasy|Fantasie
+Historie|History|Histoire|Historia|Storia|Historisch
+Horror|Horror|Horreur|Terror|Horror|Horror
+Musik|Music|Musique|Música|Musica|Muziek
+Mystery|Mystery|Mystère|Misterio|Mistero|Mysterie
+Liebesfilm|Romance|Romance|Romance|Romance|Romantiek
+Science Fiction|Science Fiction|Science-Fiction|Ciencia ficción|Fantascienza|Sciencefiction
+TV-Film|TV Movie|Téléfilm|Película de TV|Film TV|TV-film
+Thriller|Thriller|Thriller|Suspense|Thriller|Thriller
+Kriegsfilm|War|Guerre|Bélica|Guerra|Oorlog
+Western|Western|Western|Western|Western|Western
+Action & Adventure|Action & Adventure|Action & Aventure|Acción y aventura|Azione e avventura|Actie en avontuur
+Sci-Fi & Fantasy|Sci-Fi & Fantasy|Science-Fiction & Fantastique|Ciencia ficción y fantasía|Fantascienza e fantasy|Sciencefiction en fantasie
+War & Politics|War & Politics|Guerre & Politique|Guerra y política|Guerra e politica|Oorlog en politiek
+Kinder|Kids|Enfants|Infantil|Bambini|Kinderen
+Nachrichten|News|Actualités|Noticias|Notizie|Nieuws

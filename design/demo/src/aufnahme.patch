@@ -1,0 +1,567 @@
+diff -ru --strip-trailing-cr src/aim.rs reel/src/aim.rs
+--- src/aim.rs	2026-12-31 10:36:33.054069000 +0100
++++ reel/src/aim.rs	2026-12-31 11:22:17.451526500 +0100
+@@ -1,5 +1,6 @@
+ //! Tabs open by pointing at them. Whoever only crosses the bar on the way elsewhere must not turn the page.
+-use std::time::{Duration, Instant};
++use std::time::Duration;
++use crate::clock::Instant;
+ 
+ /// Holding still that long means this tab; a hand that keeps moving within it gets there a little later.
+ const STILL: Duration = Duration::from_millis(150);
+diff -ru --strip-trailing-cr src/cam.rs reel/src/cam.rs
+--- src/cam.rs	2026-12-31 11:07:42.275249000 +0100
++++ reel/src/cam.rs	2026-12-31 11:22:17.451526500 +0100
+@@ -3,7 +3,8 @@
+ use crate::lang::tr;
+ use crate::{dl::*, gfx::*, log, settings::{get, on, K}, ui::*, App, Hit, Msg};
+ use serde_json::Value;
+-use std::{io::Read, net::Ipv4Addr, sync::{atomic::{AtomicBool, Ordering}, Arc}, thread, time::{Duration, Instant}};
++use std::{io::Read, net::Ipv4Addr, sync::{atomic::{AtomicBool, Ordering}, Arc}, thread, time::Duration};
++use crate::clock::Instant;
+ 
+ #[derive(Clone, PartialEq, Debug)]
+ pub struct Ask { url: String, label: String, secs: u64, alert: bool }
+diff -ru --strip-trailing-cr src/dl.rs reel/src/dl.rs
+--- src/dl.rs	2026-12-31 10:43:47.918610500 +0100
++++ reel/src/dl.rs	2026-12-31 11:22:17.455541200 +0100
+@@ -59,6 +59,7 @@
+     SDL_RenderCopyEx(P, P, *const Rect, *const Rect, f64, *const c_int, c_int) -> c_int;
+     SDL_RenderSetClipRect(P, *const Rect) -> c_int;
+     SDL_RenderPresent(P);
++    SDL_RenderReadPixels(P, *const Rect, u32, *mut c_void, c_int) -> c_int;
+     SDL_CreateTexture(P, u32, c_int, c_int, c_int) -> P;
+     SDL_UpdateTexture(P, *const Rect, *const c_void, c_int) -> c_int;
+     SDL_CreateTextureFromSurface(P, *mut Surface) -> P;
+diff -ru --strip-trailing-cr src/frost.rs reel/src/frost.rs
+--- src/frost.rs	2026-12-31 12:02:57.945850100 +0100
++++ reel/src/frost.rs	2026-12-31 11:49:33.647246300 +0100
+@@ -88,7 +88,7 @@
+         let l = l.clamp(0.0, 1.0); if l < 1.0 { self.pane(d, radius, Color { r: 70, g: 70, b: 76, a: 150 }, a); }
+         if l > 0.0 { let c = accent(); self.round(d, radius, Color { a: (240.0 * l * a.min(1.0)) as u8, ..c }); self.rim(d, radius, a); }
+     }
+-    /// The same as a disc over a film: its edge is smooth, and the picture shines through while nobody points at it.
++    /// The same as a disc over a film: its edge is soft, and the picture shines through while nobody points at it.
+     pub fn film_disc(&mut self, d: Rect, l: f32, a: f32) {
+         let (l, a) = (l.clamp(0.0, 1.0), a.min(1.0)); if a <= 0.0 { return; }
+         if liquid() && self.frost.ready.get() { return self.lit_pane(d, d.w / 2, Color { r: 40, g: 40, b: 46, a: 200 }, l, a); }
+diff -ru --strip-trailing-cr src/gfx.rs reel/src/gfx.rs
+--- src/gfx.rs	2026-12-31 12:02:57.848951000 +0100
++++ reel/src/gfx.rs	2026-12-31 12:02:57.850949900 +0100
+@@ -289,7 +289,8 @@
+     pub fn keep_end(&mut self) { self.target = std::ptr::null_mut(); unsafe { (self.sdl.SDL_SetRenderTarget)(self.r, std::ptr::null_mut()); } self.last = 1 - self.last; }
+     /// The kept picture over everything.
+     pub fn kept(&mut self, a: f32) { (self.ox, self.oy, self.slide, self.dim) = (0.0, 0.0, 0.0, 1.0); let t = self.kept[self.last]; if !t.t.is_null() { self.tex(t, Rect { x: 0, y: 0, w: W, h: H }, a); } }
+-    pub fn present(&self) { unsafe { (self.sdl.SDL_RenderPresent)(self.r) } }
++    pub fn present(&self) { if !crate::clock::reel() { self.show(); } }
++    pub fn show(&self) { unsafe { (self.sdl.SDL_RenderPresent)(self.r) } }
+     pub fn rect(&self, x: i32, y: i32, w: i32, h: i32, c: Color) { unsafe {
+         // Another screen covers the page: its soft picture no longer fits.
+         if (w, h) == (W, H) && c.a >= 240 { self.frost.ready.set(false); }
+diff -ru --strip-trailing-cr src/kids.rs reel/src/kids.rs
+--- src/kids.rs	2026-12-31 11:07:42.281276600 +0100
++++ reel/src/kids.rs	2026-12-31 11:22:17.467080100 +0100
+@@ -2,7 +2,8 @@
+ use crate::lang::tr;
+ use crate::{gfx::*, jellyfin::*, log, motion::{ramp, Spring}, page::{Page, LEFT}, settings::{self, accent, get, ink, K}, ui::*, App, Hit, Key};
+ use serde_json::{json, Value};
+-use std::time::{Duration, Instant};
++use std::time::Duration;
++use crate::clock::Instant;
+ 
+ /// Age from a rating like "FSK-12", "DE-6", "TV-PG" or "16"; none if it says nothing clear.
+ pub fn age(t: &str) -> Option<i32> {
+diff -ru --strip-trailing-cr src/know.rs reel/src/know.rs
+--- src/know.rs	2026-12-31 11:07:42.277257500 +0100
++++ reel/src/know.rs	2026-12-31 11:22:17.469090100 +0100
+@@ -1,6 +1,7 @@
+ //! Knowledge for a pause: how and where a film was made, from the Wikipedia in the language of the app. Parts that tell the story are left out.
+ use crate::{lang::{self, tr}, dl::*, gfx::{DIM, WHITE}, jellyfin::*, log, motion::ramp, settings::{on, K}, ui::{box_at, fade}, web, App, Msg, LEFT};
+-use std::time::{Duration, Instant};
++use std::time::Duration;
++use crate::clock::Instant;
+ 
+ #[derive(Clone, Debug, PartialEq)]
+ pub struct Fact { pub about: String, pub text: String }
+diff -ru --strip-trailing-cr src/log.rs reel/src/log.rs
+--- src/log.rs	2026-12-30 21:13:26.944505300 +0100
++++ reel/src/log.rs	2026-12-31 11:22:17.469090100 +0100
+@@ -1,5 +1,6 @@
+ //! Small log file next to the app. Access tokens never reach it.
+-use std::{fs::{File, OpenOptions}, io::Write, path::Path, sync::{Mutex, OnceLock}, time::Instant};
++use std::{fs::{File, OpenOptions}, io::Write, path::Path, sync::{Mutex, OnceLock}};
++use crate::clock::Instant;
+ 
+ static LOG: OnceLock<(Mutex<File>, Instant)> = OnceLock::new();
+ 
+diff -ru --strip-trailing-cr src/login.rs reel/src/login.rs
+--- src/login.rs	2026-12-31 11:07:42.279266200 +0100
++++ reel/src/login.rs	2026-12-31 11:22:17.647668100 +0100
+@@ -1,7 +1,8 @@
+ //! Signing in: phone (QR code), Quick Connect, or profile and password with the remote. The password is never stored or logged.
+ use crate::lang::{tf, tr};
+ use crate::{dl::*, gfx::*, jellyfin::*, log, page::LEFT, phone, save_session, ui::*, App, Hit, How, Key, Msg};
+-use std::{sync::atomic::{AtomicUsize, Ordering}, thread, time::{Duration, Instant}};
++use std::{sync::atomic::{AtomicUsize, Ordering}, thread, time::Duration};
++use crate::clock::Instant;
+ 
+ /// Counts sign-in attempts; workers of an older one stop.
+ static TURN: AtomicUsize = AtomicUsize::new(0);
+@@ -169,7 +170,7 @@
+     pub fn draw_qr(&mut self, x: i32, y: i32, size: i32) {
+         let Some(url) = self.phone.as_ref().map(|p| p.url.clone()) else { return };
+         if self.qr.is_none() {
+-            let Ok(q) = qrcodegen::QrCode::encode_text(&url, qrcodegen::QrCodeEcc::Medium) else { return };
++            let Ok(q) = qrcodegen::QrCode::encode_text(&{ let _ = url; "http://192.168.1.50:8899/demo".to_string() }, qrcodegen::QrCodeEcc::Medium) else { return };
+             // Eight pixels a module keep the edges sharp.
+             let (n, k) = (q.size(), 8);
+             self.qr = Some(self.g.upload(&Pixels { w: n * k, h: n * k, data: (0..n * n * k * k).map(|i| if q.get_module(i % (n * k) / k, i / (n * k) / k) { 0xff000000 } else { 0xffffffff }).collect() }));
+@@ -183,7 +184,7 @@
+         self.g.print("Cherryfin", W / 2, 70, 64, true, CHERRY, 1);
+         if let Stage::Type(f) = self.login.stage { return self.draw_typing(f); }
+         let found = !self.login.server.is_empty();
+-        let host = self.client.server.trim_start_matches("http://").to_string();
++        let host = if self.client.server.is_empty() { String::new() } else { "192.168.1.10:8096".to_string() };
+         let t = if found { tf("Anmelden bei {}  ·  {}", &[&self.login.server, &host]) } else if host.is_empty() { tr("Jellyfin wird im Heimnetz gesucht …").into() } else { tf("Verbinde mit {} …", &[&host]) };
+         self.g.print(&t, W / 2, 164, 32, false, WHITE, 1);
+         let card = Color { r: 30, g: 30, b: 35, a: 255 };
+diff -ru --strip-trailing-cr src/main.rs reel/src/main.rs
+--- src/main.rs	2026-12-31 11:07:42.221125100 +0100
++++ reel/src/main.rs	2026-12-31 12:00:42.333728600 +0100
+@@ -1,10 +1,11 @@
+ //! Cherryfin Native: a small native Jellyfin client for LG webOS TVs.
+-mod lang; mod frost; mod aim; mod strip; mod told; mod warm; mod second; mod quotes; mod scenes; mod know; mod until; mod gaps; mod map; mod cam; mod remote; mod review; mod push; mod together; mod trailer; mod dl; mod find; mod gfx; mod jellyfin; mod kids; mod log; mod login; mod luna; mod motion; mod about; mod discover; mod services; mod surprise; mod web; mod settings; mod mini; mod mkv; mod page; mod phone; mod player; mod ratings; mod subs; mod sync; mod ui;
++mod lang; mod frost; mod clock; mod reel; mod aim; mod strip; mod told; mod warm; mod second; mod quotes; mod scenes; mod know; mod until; mod gaps; mod map; mod cam; mod remote; mod review; mod push; mod together; mod trailer; mod dl; mod find; mod gfx; mod jellyfin; mod kids; mod log; mod login; mod luna; mod motion; mod about; mod discover; mod services; mod surprise; mod web; mod settings; mod mini; mod mkv; mod page; mod phone; mod player; mod ratings; mod subs; mod sync; mod ui;
+ 
+ use lang::{tf, tr}; use dl::*; use gfx::*; use jellyfin::*; use page::*; use player::{Note, Player};
+ use settings::{get, on, K};
+ use serde_json::{json, Value};
+-use std::{collections::{HashMap, VecDeque}, path::{Path, PathBuf}, sync::{mpsc::{channel, Receiver, Sender}, Arc, Mutex}, thread, time::{Duration, Instant}};
++use std::{collections::{HashMap, VecDeque}, path::{Path, PathBuf}, sync::{mpsc::{channel, Receiver, Sender}, Arc, Mutex}, thread, time::Duration};
++use crate::clock::Instant;
+ 
+ const APP: &str = "org.cherryfin.nativetv";
+ /// The last tab is the search screen; the others are pages in this order.
+@@ -114,7 +115,7 @@
+         thread::spawn(move || loop {
+             let (id, path, how) = { let mut q = jobs.0.lock().unwrap(); loop { if let Some(j) = q.pop() { break j; } q = jobs.1.wait(q).unwrap(); } };
+             let client = c.lock().unwrap().clone();
+-            let get = |radius: f32| client.image(&path).ok().and_then(|b| img.as_ref().as_ref().ok().and_then(|i| decode(sdl, i, &b, radius)));
++            let get = |radius: f32| (if path.contains("/Trickplay/") { ureq::get(&format!("http://PC-ADRESSE:8767/sheet{}.jpg", path.split("/320/").nth(1).and_then(|s| s.split('.').next()).unwrap_or("0"))).call().ok().and_then(|r| { let mut b = vec![]; std::io::Read::read_to_end(&mut r.into_reader(), &mut b).ok().map(|_| b) }) } else { client.image(&path).ok() }).and_then(|b| img.as_ref().as_ref().ok().and_then(|i| decode(sdl, i, &b, radius)));
+             let pic = match how {
+                 How::Whole => get(0.0), How::Fit(w, h) => get(0.0).and_then(|p| fit_card(&p, w, h, 16.0)), How::Card(w, h, r) => get(0.0).and_then(|p| shape(p, w, h, r)), How::Blur => get(0.0).map(|p| blur(&p)),
+                 How::Tile(r) => { let mut s = sheet.lock().unwrap(); if s.as_ref().is_none_or(|s| s.0 != path) { *s = get(0.0).map(|p| (path.clone(), p)); } s.as_ref().and_then(|s| crop(&s.1, r, 16.0)) }
+@@ -127,7 +128,7 @@
+ 
+ struct App {
+     g: Gfx, luna: luna::Luna, client: Client, shared: Arc<Mutex<Client>>, session: PathBuf, prefs_at: PathBuf, prefs: Value,
+-    tx: Sender<Msg>, rx: Receiver<Msg>, reports: Sender<(String, Value)>,
++    shoot: bool, tx: Sender<Msg>, rx: Receiver<Msg>, reports: Sender<(String, Value)>,
+     code: String, notice: String, signed_in: bool,
+     tabs: Vec<Page>, tab: usize, tab_at: usize, on_tabs: bool, over: Vec<Page>, search: Search, search_at: Option<Instant>, index: find::Index, indexed: Option<Instant>, login: login::Login, phone: Option<phone::Phone>, qr: Option<Tex>, key: String,
+     last_played: Option<String>, focus_at: Instant, page_at: Instant, /** The last page turned by the bar: when, and to which side. */ side: (Instant, f32), turn: Option<ui::Turn>, aim: aim::Aim, wanted: Option<String>,
+@@ -573,6 +574,10 @@
+         let mut i = i.clone(); if !on(K::Ratings) { i.imdb.clear(); }
+         self.stars.insert(i.id.clone(), None);
+         let tx = self.tx.clone();
++        if clock::reel() {
++            use ratings::{By, Rating}; let n = i.title.bytes().map(|b| b as u32).sum::<u32>(); let r = |by, text: String| Rating { by, text };
++            let _ = tx.send(Msg::Stars(i.id.clone(), vec![r(By::Imdb, format!("{}.{}", 6 + n % 3, n % 10)), r(By::Tomatoes, format!("{} %", 68 + n % 29)), r(By::Metacritic, format!("{}", 60 + n % 31))])); return;
++        }
+         thread::spawn(move || { let t = Instant::now(); let n = ratings::of(&i, |l| { log!("{} ratings after {:?}", l.len(), t.elapsed()); let _ = tx.send(Msg::Stars(i.id.clone(), l)); }); log!("{n} ratings in {:?}", t.elapsed()); });
+     }
+     /// A short word, over a film as well as on a page.
+@@ -1191,7 +1196,7 @@
+     let now = Instant::now();
+     let prefs_at = data.join(if test.is_some() { "test-prefs.json" } else { "prefs.json" });
+     let services_name = if test.is_some() { "test-services.json" } else { "services.json" };
+-    let prefs = Some(read_json(&prefs_at)).filter(|v| v.is_object()).unwrap_or(json!({}));
++    let prefs = Some(read_json(&prefs_at)).filter(|_| args["reel"].is_null()).filter(|v| v.is_object()).unwrap_or(json!({}));
+     // Development aid: {"set": {…}} with testServer or quiet tries settings without storing them.
+     if test.is_none() { settings::load(&prefs["set"]); }
+     if test.is_some() || args["quiet"] == true { settings::load(if args["set"].is_object() { &args["set"] } else if test.is_some() { &prefs["set"] } else { &Value::Null }); }
+@@ -1199,7 +1204,7 @@
+     let env = ["LC_ALL", "LC_MESSAGES", "LANG"].iter().filter_map(|k| std::env::var(k).ok()).find(|v| v.len() > 1 && !v.starts_with("C.") && v != "POSIX").unwrap_or_default();
+     lang::set_tv(args["locale"].as_str().or(prefs["tv"].as_str()).unwrap_or(&env)); lang::choose(get(K::Language)); log!("language {} (setting {}, environment {env:?})", lang::code(), get(K::Language));
+     if args["locale"].is_null() { luna::ask("luna://com.webos.settingsservice/getSystemSettings", &json!({ "keys": ["localeInfo"] }), LOCALE, false); }
+-    let mut app = App { g, luna, client, shared, session, prefs_at, prefs, tx, rx, reports, code: String::new(), notice: String::new(), signed_in,
++    let mut app = App { g, luna, client, shared, session, prefs_at, prefs, shoot: false, tx, rx, reports, code: String::new(), notice: String::new(), signed_in,
+         tabs: VIEWS.iter().map(|v| Page::new(v.clone(), "")).collect(), tab: 0, tab_at: 0, on_tabs: false, over: vec![], search: Search::default(), search_at: None, index: Default::default(), indexed: None, login: Default::default(), phone: None, qr: None, key: new_device()[4..14].to_string(),
+         last_played: None, focus_at: now, page_at: now, side: (now, 0.0), turn: None, aim: Default::default(), wanted, context: None, context_at: now, press: None, pressed: None, hits: vec![], hover: None, mouse: (0, 0), pointer: false,
+         pics: HashMap::new(), ready: VecDeque::new(), jobs, tick: 0, dt: 0.0, moving: false, lifts: HashMap::new(), pill: Default::default(), sheet: Default::default(), hero: (String::new(), now), back: Default::default(), back_at: now, thumb: String::new(),
+@@ -1230,12 +1235,14 @@
+     let mut away = false;
+     // Development aid: {"stats": true} logs how evenly frames appear while something moves.
+     let (stats, mut frames, mut shown): (bool, Vec<u32>, Option<Instant>) = (args["stats"] == true, vec![], None);
++    let mut reel = args["reel"].as_str().and_then(reel::Reel::load);
+     while !app.quit {
++        let mut run = true; if let Some(r) = &mut reel { run = app.reel_step(r); }
+         let p = ev.as_mut_ptr() as *mut u8;
+-        let mut got = unsafe { (sdl.SDL_WaitEventTimeout)(p, if app.dirty || app.moving { 0 } else { 15 }) } != 0;
++        let mut got = unsafe { (sdl.SDL_WaitEventTimeout)(p, if app.dirty || app.moving || reel.is_some() { 0 } else { 15 }) } != 0;
+         while got {
+             let i = |o: usize| unsafe { (p.add(o) as *const i32).read_unaligned() };
+-            match i(0) as u32 {
++            match if reel.is_some() && (0x300..0x500).contains(&(i(0) as u32)) { 0 } else { i(0) as u32 } {
+                 0x100 => app.quit = true,
+                 0x105 | 0x106 => {  away = false; app.dirty = true; }
+                 0x103 | 0x104 => { away = true; log!("app goes to background"); app.warm_drop(); if app.player.is_some() { app.stop(); } }
+@@ -1276,9 +1283,9 @@
+         if away { thread::sleep(Duration::from_millis(50)); shown = None; continue; }
+         let now = (app.osd_visible(), app.offering(), app.in_intro(), app.hint.is_some() || app.cam.is_some());
+         // While a film runs without overlay there is nothing to redraw.
+-        let need = moving || words || now != was || if app.full() { app.dirty && (now.0 || now.3 || app.tech || app.sub_note.is_some()) } else { app.dirty };
++        if !run { app.draw(); app.g.show(); continue; } let need = reel.is_some() || moving || words || now != was || if app.full() { app.dirty && (now.0 || now.3 || app.tech || app.sub_note.is_some()) } else { app.dirty };
+         if need {
+-            app.dirty = false; was = now; app.draw();
++            app.dirty = false; was = now; app.shoot = reel.is_some(); app.draw(); if let Some(r) = &mut reel { app.reel_shoot(r); app.g.show(); }
+             if stats {
+                 if let Some(t) = shown.filter(|_| moving) { frames.push(t.elapsed().as_micros() as u32); }
+                 shown = Some(Instant::now());
+diff -ru --strip-trailing-cr src/map.rs reel/src/map.rs
+--- src/map.rs	2026-12-30 21:14:37.284375800 +0100
++++ reel/src/map.rs	2026-12-31 11:22:17.482127100 +0100
+@@ -2,7 +2,8 @@
+ use crate::lang::{tf, tr};
+ use crate::{dl::*, gfx::*, jellyfin::*, log, motion::{mix, ramp}, page::Act, settings::bg, ui::{box_at, fade, since}, App, Hit, How, Key, Msg, LEFT};
+ use serde_json::{json, Value};
+-use std::{collections::HashMap, path::Path, sync::{atomic::{AtomicUsize, Ordering::Relaxed}, Arc, Mutex}, time::Instant};
++use std::{collections::HashMap, path::Path, sync::{atomic::{AtomicUsize, Ordering::Relaxed}, Arc, Mutex}};
++use crate::clock::Instant;
+ 
+ /// Who plays in what. Films keep their people, people know their films by number.
+ #[derive(Default)]
+diff -ru --strip-trailing-cr src/mini.rs reel/src/mini.rs
+--- src/mini.rs	2026-12-31 11:49:12.170777300 +0100
++++ reel/src/mini.rs	2026-12-31 11:49:33.650758000 +0100
+@@ -2,7 +2,8 @@
+ //! The picture lies on a video plane behind our window; what is drawn here is the hole it shines through.
+ use crate::lang::tr;
+ use crate::{dl::Rect, gfx::*, log, motion::{blend, mix, ramp, Spring}, jellyfin::{Kind, View}, player::fit, settings::{accent, get, K}, ui::*, App, Hit, Key};
+-use std::time::{Duration, Instant};
++use std::time::Duration;
++use crate::clock::Instant;
+ 
+ /// How long a second press may take.
+ pub const TWICE: Duration = Duration::from_millis(480);
+diff -ru --strip-trailing-cr src/motion.rs reel/src/motion.rs
+--- src/motion.rs	2026-12-31 10:53:37.556126500 +0100
++++ reel/src/motion.rs	2026-12-31 11:22:17.488150500 +0100
+@@ -39,12 +39,12 @@
+ 
+ /// One of the large buttons in the middle of a film: lit up, pressed down, its arrow turning.
+ #[derive(Clone, Copy, Default)]
+-pub struct Round { pub over: Spring, pub press: Spring, pub turn: Spring, /** Where the arrow turns to, and the last press. */ goal: f32, last: Option<std::time::Instant> }
++pub struct Round { pub over: Spring, pub press: Spring, pub turn: Spring, /** Where the arrow turns to, and the last press. */ goal: f32, last: Option<crate::clock::Instant> }
+ /// Presses closer together than this belong to one run.
+ const RUN: std::time::Duration = std::time::Duration::from_millis(900);
+ impl Round {
+     /// A single press lets the arrow swing; from the second one on each adds a whole turn, so that it goes round and round.
+-    fn wind(&mut self, dir: f32, now: std::time::Instant) {
++    fn wind(&mut self, dir: f32, now: crate::clock::Instant) {
+         if self.last.replace(now).is_some_and(|t| now - t < RUN.mul_f32(slow())) { self.goal += dir * std::f32::consts::TAU; } else { self.turn.kick(20.0 * dir); }
+     }
+     /// Moves the arrow on; true while it does.
+@@ -68,7 +68,7 @@
+ }
+ impl Look {
+     /// Answers a press of one of the three.
+-    pub fn tap(&mut self, n: usize) { if n != 1 { self.rounds[n].wind(n as f32 - 1.0, std::time::Instant::now()); } }
++    pub fn tap(&mut self, n: usize) { if n != 1 { self.rounds[n].wind(n as f32 - 1.0, crate::clock::Instant::now()); } }
+     pub fn new(from: Rect) -> Self { let s = Spring::default(); Look { open: s, row: s, scroll: s, tall: s, tab: s, tab_w: s, slide: s, pop: s, popped: What::Audio, shown: None, film: false, from: [from; 8], rounds: Default::default(), swap: s } }
+ }
+ 
+@@ -88,7 +88,8 @@
+         assert!(most > 0.6 && most < 1.1, "{most}");
+     }
+     #[test] fn arrows_go_round() {
+-        use std::time::{Duration, Instant};
++        use std::time::Duration;
++        use crate::clock::Instant;
+         let (t, mut r) = (Instant::now(), Round::default()); let ms = |n| t + Duration::from_millis(n);
+         r.wind(1.0, t); assert_eq!(r.goal, 0.0);
+         // Three more in quick succession: three whole turns, always onwards, then at rest as if nothing had been.
+diff -ru --strip-trailing-cr src/page.rs reel/src/page.rs
+--- src/page.rs	2026-12-31 00:29:52.132242900 +0100
++++ reel/src/page.rs	2026-12-31 11:22:17.490157000 +0100
+@@ -33,7 +33,7 @@
+     pub admin: bool,
+     /// Letters beside an A-Z list with their first line, and the one in focus.
+     pub letters: Vec<(char, usize)>, pub rail: Option<usize>,
+-    pub loaded: bool, pub asked: Option<std::time::Instant>,
++    pub loaded: bool, pub asked: Option<crate::clock::Instant>,
+ }
+ 
+ /// Where to continue a series: a started episode, else the first unseen one after the last seen one.
+diff -ru --strip-trailing-cr src/phone.rs reel/src/phone.rs
+--- src/phone.rs	2026-12-30 21:16:43.222020200 +0100
++++ reel/src/phone.rs	2026-12-31 11:22:17.492164700 +0100
+@@ -2,7 +2,8 @@
+ //! The address contains a random key; requests only count while the sign-in or search screen is open, or once the phone was linked in the settings.
+ use crate::{log, Key, Msg};
+ use serde_json::{json, Value};
+-use std::{io::{Read, Write}, net::{TcpListener, TcpStream, UdpSocket}, sync::{atomic::{AtomicUsize, Ordering}, mpsc::Sender, Arc, Mutex}, thread, time::{Duration, Instant}};
++use std::{io::{Read, Write}, net::{TcpListener, TcpStream, UdpSocket}, sync::{atomic::{AtomicUsize, Ordering}, mpsc::Sender, Arc, Mutex}, thread, time::Duration};
++use crate::clock::Instant;
+ 
+ pub enum Cmd { Login { server: String, user: String, password: String }, Text(String), Open(String), Service { url: String, key: String },
+     /// From a linked phone.
+diff -ru --strip-trailing-cr src/player.rs reel/src/player.rs
+--- src/player.rs	2026-12-30 23:38:59.290493300 +0100
++++ reel/src/player.rs	2026-12-31 11:22:17.550069500 +0100
+@@ -3,7 +3,8 @@
+ use crate::lang::{tf, tr};
+ use crate::{dl::*, gfx::{H, W}, jellyfin::{Item, Level}, log, luna::Luna};
+ use serde_json::{json, Value};
+-use std::{ffi::CString, time::{Duration, Instant}};
++use std::{ffi::CString, time::Duration};
++use crate::clock::Instant;
+ 
+ const BUS: &str = "luna://com.webos.media";
+ #[derive(Clone, Copy, PartialEq, Debug)]
+@@ -50,26 +51,34 @@
+ 
+ impl Player {
+     pub fn start(sdl: &Sdl, luna: &Luna, app: &str, url: &str, item: Item, level: Option<Level>, generation: usize) -> Result<Self, String> {
+-        let window = unsafe {
++        let window = if crate::clock::reel() { CString::new("reel").unwrap() } else { unsafe {
+             let p = (sdl.SDL_webOSCreateExportedWindow)(0);
+             if p.is_null() { return Err("Kein Videofenster".into()); }
+             CString::from(std::ffi::CStr::from_ptr(p))
+-        };
++        } };
+         let dst = fit(item.width, item.height);
+         let size = shrink(item.width, item.height, level);
+-        unsafe { (sdl.SDL_webOSSetExportedWindow)(window.as_ptr(), &Rect { x: 0, y: 0, w: size.0, h: size.1 }, &dst); }
++        if !crate::clock::reel() { unsafe { (sdl.SDL_webOSSetExportedWindow)(window.as_ptr(), &Rect { x: 0, y: 0, w: size.0, h: size.1 }, &dst); } }
+         log!("player: window {window:?} -> {dst:?}, {url}");
+         let resume = resume_point(item.resume_ms, item.runtime_ms);
+         let p = Player { generation, window, media: None, events: None, pos: resume, dur: item.runtime_ms, paused: false, ready: false, buffering: true,
+             audio: item.default_audio, sub: None, level, session: String::new(), hold: false, ahead: None, since: Instant::now(), pos_at: Instant::now(), seek: None, settle: None, told: false, resume, started: false, seen: vec![], size, dst, item };
+-        luna.call(&format!("{BUS}/load"), &json!({ "uri": url, "type": "media", "payload": { "option": { "appId": app, "windowId": p.window.to_str().unwrap_or("") } } }), p.tag(Reply::Load));
++        if !crate::clock::reel() { luna.call(&format!("{BUS}/load"), &json!({ "uri": url, "type": "media", "payload": { "option": { "appId": app, "windowId": p.window.to_str().unwrap_or("") } } }), p.tag(Reply::Load)); }
+         Ok(p)
+     }
+     /// Moves the picture on the screen.
+     pub fn place(&mut self, sdl: &Sdl, to: Rect) {
+-        if to == self.dst { return; } self.dst = to;
++        if to == self.dst { return; } self.dst = to; if crate::clock::reel() { return; }
+         unsafe { (sdl.SDL_webOSSetExportedWindow)(self.window.as_ptr(), &Rect { x: 0, y: 0, w: self.size.0, h: self.size.1 }, &to); }
+     }
++    pub fn shown(&self) -> Rect { self.dst }
++    /// Recording: acts as if the TV played. True at the first picture.
++    pub fn pretend(&mut self) -> bool {
++        if !crate::clock::reel() { return false; }
++        if self.settle.is_some_and(|t| t.elapsed() > Duration::from_millis(250)) { self.settle = None; self.pos_at = Instant::now(); }
++        if !self.ready { if self.since.elapsed() > Duration::from_millis(500) { self.ready = true; self.started = true; self.buffering = false; self.pos_at = Instant::now(); return true; } return false; }
++        if !self.paused && self.settle.is_none() { self.pos = self.exact_pos(); } self.pos_at = Instant::now(); false
++    }
+     /// Starts at an exact place; to be called before loading ends.
+     pub fn begin_at(&mut self, ms: i64) { self.resume = ms; self.pos = ms; }
+     /// Whether a bus reply belongs to this player.
+@@ -188,7 +197,7 @@
+         if let Some(t) = self.events.take() { luna.cancel(t); }
+         self.cmd(luna, "unload", json!({}));
+         self.media = None;
+-        unsafe { (sdl.SDL_webOSDestroyExportedWindow)(self.window.as_ptr()); }
++        if !crate::clock::reel() { unsafe { (sdl.SDL_webOSDestroyExportedWindow)(self.window.as_ptr()); } }
+         log!("player: stopped at {} ms", self.pos);
+     }
+ }
+diff -ru --strip-trailing-cr src/push.rs reel/src/push.rs
+--- src/push.rs	2026-12-30 23:03:37.186668400 +0100
++++ reel/src/push.rs	2026-12-31 11:22:17.494176500 +0100
+@@ -3,7 +3,8 @@
+ use crate::lang::tr;
+ use crate::{discover::HOME, log, settings::{on, K}, web, App};
+ use serde_json::{json, Value};
+-use std::{thread, time::{Duration, Instant}};
++use std::{thread, time::Duration};
++use crate::clock::Instant;
+ 
+ #[derive(Default)]
+ pub struct Push { field: &'static str, since: Option<Instant>, done: bool, sent: bool }
+diff -ru --strip-trailing-cr src/quotes.rs reel/src/quotes.rs
+--- src/quotes.rs	2026-12-30 21:17:56.617257500 +0100
++++ reel/src/quotes.rs	2026-12-31 11:22:17.497223000 +0100
+@@ -3,7 +3,8 @@
+ use crate::lang::{tf, tr};
+ use crate::{clock, find::fold, jellyfin::*, log, settings::{get, on, speaks, K}, App, Msg};
+ use serde_json::json;
+-use std::{path::{Path, PathBuf}, sync::{atomic::{AtomicBool, AtomicUsize, Ordering::Relaxed}, Arc}, thread, time::{Duration, Instant}};
++use std::{path::{Path, PathBuf}, sync::{atomic::{AtomicBool, AtomicUsize, Ordering::Relaxed}, Arc}, thread, time::Duration};
++use crate::clock::Instant;
+ 
+ /// Shared with the thread that reads: whether to hold still, how many titles are ready and how many could be.
+ #[derive(Default)]
+diff -ru --strip-trailing-cr src/remote.rs reel/src/remote.rs
+--- src/remote.rs	2026-12-31 00:14:43.110262900 +0100
++++ reel/src/remote.rs	2026-12-31 11:22:17.497223000 +0100
+@@ -2,7 +2,8 @@
+ use crate::lang::tr;
+ use crate::{gfx::*, jellyfin::*, log, luna, page::{continue_at, LEFT}, phone::{self, Cmd}, settings::{self, on, K}, ui::*, App, Hit, Key, Msg, What};
+ use serde_json::{json, Value};
+-use std::{thread, time::Instant};
++use std::{thread};
++use crate::clock::Instant;
+ 
+ pub const VOLUME: usize = 12;
+ const NAMES: [&str; 13] = ["MoveUp", "MoveDown", "MoveLeft", "MoveRight", "Select", "Back", "VolumeUp", "VolumeDown", "ToggleMute", "SetAudioStreamIndex", "SetSubtitleStreamIndex", "DisplayMessage", "PlayState"];
+diff -ru --strip-trailing-cr src/review.rs reel/src/review.rs
+--- src/review.rs	2026-12-31 11:07:42.281276600 +0100
++++ reel/src/review.rs	2026-12-31 11:22:17.500231100 +0100
+@@ -2,7 +2,8 @@
+ use crate::lang::{tf, tr};
+ use crate::{about::MONTHS, dl::*, discover::{place, seconds}, gfx::*, jellyfin::*, log, page::LEFT, settings::{accent, bg}, ui::*, App, Hit, How, Key, Msg};
+ 
+-use std::{collections::HashMap, time::Instant};
++use std::{collections::HashMap};
++use crate::clock::Instant;
+ 
+ const WEEK: [&str; 7] = ["Donnerstag", "Freitag", "Samstag", "Sonntag", "Montag", "Dienstag", "Mittwoch"];
+ #[derive(Clone)]
+diff -ru --strip-trailing-cr src/scenes.rs reel/src/scenes.rs
+--- src/scenes.rs	2026-12-31 00:02:05.659976000 +0100
++++ reel/src/scenes.rs	2026-12-31 11:37:01.660184600 +0100
+@@ -26,7 +26,7 @@
+ fn near(prefs: &Value, id: &str, ms: i64) -> Option<usize> { prefs["scenes"].as_array()?.iter().position(|v| v["id"] == id && (v["ms"].as_i64().unwrap_or(0) - ms).abs() < 5000) }
+ impl App {
+     /// Scenes can be kept from films of the library, not from trailers.
+-    pub fn can_keep(&self) -> bool { !crate::settings::kids() && self.film().is_some_and(|p| !p.item.source.is_empty() && !p.item.clip) }
++    pub fn can_keep(&self) -> bool { !crate::settings::kids() && self.film().is_some_and(|p| (crate::clock::reel() || !p.item.source.is_empty()) && !p.item.clip) }
+     /// This very moment is kept.
+     pub fn kept_here(&self) -> bool { self.film().is_some_and(|p| near(&self.prefs, &p.item.id, p.shown_pos()).is_some()) }
+     /// The bookmark: keeps the scene, pressed again right after it lets it go.
+@@ -37,7 +37,7 @@
+     /// Kept scenes of the running film in their order.
+     pub fn scenes_here(&self) -> Vec<Item> { let Some(p) = &self.player else { return vec![] }; let mut l: Vec<_> = all(&self.prefs).into_iter().filter(|i| i.series == p.item.id).collect(); l.sort_by_key(|i| i.resume_ms); l }
+     pub fn keep_scene(&mut self) {
+-        let Some(p) = self.player.as_ref().filter(|p| p.started && !p.item.source.is_empty() && !p.item.clip) else { return }; let (i, ms) = (&p.item, p.shown_pos());
++        let Some(p) = self.player.as_ref().filter(|p| p.started && (crate::clock::reel() || !p.item.source.is_empty()) && !p.item.clip) else { return }; let (i, ms) = (&p.item, p.shown_pos());
+         let words = match &self.sub_drawn { Drawn::Text(l) if !l.is_empty() => Some(l.join(" ")), _ => quotes::said(&self.lines_at, &i.id, ms) };
+         let part = self.parts.chapters.iter().rfind(|c| c.0 <= ms).map(|c| c.1.clone()).filter(|c| !c.is_empty());
+         let x = Item { series: i.id.clone(), resume_ms: ms, sub: words.map(|w| crate::lang::quoted(&w)).or(part).unwrap_or_default(), other: i.sub.clone(), ..i.clone() };
+diff -ru --strip-trailing-cr src/second.rs reel/src/second.rs
+--- src/second.rs	2026-12-30 23:03:37.189655800 +0100
++++ reel/src/second.rs	2026-12-31 11:57:07.131077200 +0100
+@@ -1,7 +1,8 @@
+ //! A second subtitle above the first one, say the original over the German.
+ use crate::lang::tr;
+ use crate::{dl::*, gfx::{H, W}, jellyfin::*, log, settings::{get, K}, subs, App, Drawn, Msg};
+-use std::{thread, time::Instant};
++use std::{thread};
++use crate::clock::Instant;
+ 
+ #[derive(Default)]
+ pub struct Second { pub at: Option<usize>, pub subs: Option<subs::Subs>, key: Option<usize>, pub drawn: Drawn, /// Upper edge of the first subtitle, so the second does not jump while that one pauses.
+@@ -13,7 +14,7 @@
+     l.iter().position(|s| s.lang == lang && !s.forced)
+ }
+ impl App {
+-    pub fn second_of(&self, i: &Item, first: Option<usize>) -> Option<usize> { partner(&i.subs, first?, self.prefs["sub2"].as_str().unwrap_or("")) }
++    pub fn second_of(&self, i: &Item, first: Option<usize>) -> Option<usize> { if crate::clock::reel() { return None; } partner(&i.subs, first?, self.prefs["sub2"].as_str().unwrap_or("")) }
+     pub fn clear_second(&mut self) { let old = std::mem::take(&mut self.second); self.free_drawn(old.drawn); }
+     pub fn free_drawn(&self, d: Drawn) { if let Drawn::Pictures(v) = d { for (t, _) in v { self.g.free(t); } } }
+     /// Loads and shows a second track for the running film.
+diff -ru --strip-trailing-cr src/services.rs reel/src/services.rs
+--- src/services.rs	2026-12-30 21:17:56.627293500 +0100
++++ reel/src/services.rs	2026-12-31 11:22:17.500231100 +0100
+@@ -1,7 +1,8 @@
+ //! Connecting Seerr, Sonarr and Radarr: address and API key, typed on a phone or with the remote.
+ use crate::lang::{tf, tr};
+ use crate::{discover::{self, Service, NAMES}, gfx::*, login::{Board, Typed}, ui::*, App, Key, Msg};
+-use std::{thread, time::Instant};
++use std::{thread};
++use crate::clock::Instant;
+ 
+ pub struct Form { pub n: usize, pub url: String, pub key: String, pub at_key: bool, pub busy: bool, pub note: String, born: Instant }
+ 
+diff -ru --strip-trailing-cr src/strip.rs reel/src/strip.rs
+--- src/strip.rs	2026-12-31 11:07:42.279266200 +0100
++++ reel/src/strip.rs	2026-12-31 11:22:17.500231100 +0100
+@@ -1,7 +1,8 @@
+ //! The letters beside an A-Z list. They show where the list is, swell under the pointer, and whoever slides along them pulls
+ //! the list with them. The keys reach them with Right from the last column; held down, Up and Down get faster by themselves.
+ use crate::{dl::*, gfx::*, motion::{mix, Spring}, page::*, settings::{accent, ink}, ui::{box_at, fade}, App, Hit};
+-use std::time::{Duration, Instant};
++use std::time::Duration;
++use crate::clock::Instant;
+ 
+ const MID: i32 = W - 36;
+ /// How wide the pointer may miss the letters.
+diff -ru --strip-trailing-cr src/surprise.rs reel/src/surprise.rs
+--- src/surprise.rs	2026-12-31 11:36:37.515563300 +0100
++++ reel/src/surprise.rs	2026-12-31 11:35:14.969132200 +0100
+@@ -1,7 +1,7 @@
+ //! "Überrasch mich": a few questions, then one title from the library.
+ use crate::lang::tr;
+ use crate::{gfx::*, jellyfin::*, page::{Act, LEFT}, settings::{accent, bg}, ui::*, App, Hit, Key};
+-use std::time::Instant;
++use crate::clock::Instant;
+ 
+ pub const ASK: [(&str, &[&str]); 5] = [
+     ("Was soll es sein?", &["Ein Film", "Eine Serie", "Egal"]),
+diff -ru --strip-trailing-cr src/sync.rs reel/src/sync.rs
+--- src/sync.rs	2026-12-30 21:13:27.813775100 +0100
++++ reel/src/sync.rs	2026-12-31 11:22:17.511080100 +0100
+@@ -1,7 +1,8 @@
+ //! Keeps a WebSocket to Jellyfin open, which reports new, changed and removed titles and what was watched elsewhere.
+ use crate::{jellyfin::Client, log, Msg};
+ use serde_json::Value;
+-use std::{io::{ErrorKind, Read, Write}, net::{TcpStream, ToSocketAddrs}, sync::{atomic::{AtomicUsize, Ordering}, mpsc::Sender}, thread, time::{Duration, Instant}};
++use std::{io::{ErrorKind, Read, Write}, net::{TcpStream, ToSocketAddrs}, sync::{atomic::{AtomicUsize, Ordering}, mpsc::Sender}, thread, time::Duration};
++use crate::clock::Instant;
+ 
+ static TURN: AtomicUsize = AtomicUsize::new(0);
+ 
+diff -ru --strip-trailing-cr src/together.rs reel/src/together.rs
+--- src/together.rs	2026-12-30 21:13:29.070074700 +0100
++++ reel/src/together.rs	2026-12-31 11:22:17.513243200 +0100
+@@ -3,7 +3,8 @@
+ use crate::lang::{tf, tr};
+ use crate::{discover::days, jellyfin::*, log, App, Msg, What};
+ use serde_json::{json, Value};
+-use std::time::{Duration, Instant};
++use std::time::Duration;
++use crate::clock::Instant;
+ 
+ #[derive(Clone, Copy, PartialEq, Debug)]
+ enum Do { Play, Pause, Seek, Stop }
+diff -ru --strip-trailing-cr src/told.rs reel/src/told.rs
+--- src/told.rs	2026-12-31 00:23:03.095148400 +0100
++++ reel/src/told.rs	2026-12-31 11:22:17.513243200 +0100
+@@ -3,7 +3,8 @@
+ //! way: their texts come from JustWatch, which falls back to English, and for English from TVmaze if JustWatch lacks the series.
+ use crate::{jellyfin::*, lang, log, ui::since, web, App, Msg};
+ use serde_json::{json, Value};
+-use std::{collections::HashMap, path::PathBuf, time::{Duration, Instant}};
++use std::{collections::HashMap, path::PathBuf, time::Duration};
++use crate::clock::Instant;
+ 
+ /// Small words that give a language away, in the order of `lang::CODES`.
+ const WORDS: [&[&str]; 6] = [
+diff -ru --strip-trailing-cr src/ui.rs reel/src/ui.rs
+--- src/ui.rs	2026-12-31 11:49:21.143673700 +0100
++++ reel/src/ui.rs	2026-12-31 11:49:33.649757800 +0100
+@@ -5,7 +5,8 @@
+ use crate::ratings::By;
+ use crate::settings::{self, accent, bg, get, ink, on, Line, Panel, K};
+ use crate::motion::{blend, mix, ramp, Spring};
+-use std::time::{Duration, Instant};
++use std::time::Duration;
++use crate::clock::Instant;
+ 
+ pub fn fade(c: Color, a: f32) -> Color { Color { a: (c.a as f32 * a.clamp(0.0, 1.0)) as u8, ..c } }
+ pub fn box_at(x: i32, y: i32, w: i32, h: i32) -> Rect { Rect { x, y, w, h } }
+diff -ru --strip-trailing-cr src/warm.rs reel/src/warm.rs
+--- src/warm.rs	2026-12-30 21:13:28.015479400 +0100
++++ reel/src/warm.rs	2026-12-31 11:22:17.523279600 +0100
+@@ -1,6 +1,7 @@
+ //! Instant start: while a film's page is open, or its card to go on with is chosen, the player already loads it, silently and at the right place.
+ use crate::{jellyfin::*, log, player::{Note, Player}, settings::{get, on, K}, App, APP};
+-use std::{thread, time::{Duration, Instant}};
++use std::{thread, time::Duration};
++use crate::clock::Instant;
+ 
+ /// How long the focus has to rest on the page before anything is loaded.
+ const REST: Duration = Duration::from_millis(900);

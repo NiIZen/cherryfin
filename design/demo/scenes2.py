@@ -1,0 +1,13 @@
+from scenes import S
+d=S(); d.d(300,'hold',2000).d(400,'tab',6).d(600,'hold',2500).d(900,'hold',600).d(100,'on').d(700,'key','down').d(550,'open','Surprise me').d(1800,'key','ok').d(900,'key','ok').d(1300,'key','back').d(300,'off').d(200,'top').d(500,'film').d(560,'on')
+d.d(1700,'move',960,540,700).d(900,'press').d(110,'release').d(1300,'move',1150,540,350)
+for g in (520,260,260): d.d(g,'press').d(90,'release')
+d.d(1500,'move',1802,877,600).d(730,'press').d(110,'release').d(700,'key','down').d(450,'key','right').d(700,'key','right').d(700,'key','back')
+d.d(400,'move',960,540,500).d(620,'press').d(110,'release').d(700,'key','right').d(420,'key','right').d(900,'hold',300).d(900,'key','back').d(230,'key','back').d(1500,'tab',1).d(300,'hold',2000)
+for k in ('down','right','right','right','down','right'): d.d(330,'key',k)
+d.d(500,'hold',800).d(1600,'off'); d.save('sd')
+e=S(); e.d(300,'hold',2500).d(500,'tab',8).d(400,'hold',500).d(500,'on').d(500,'move',1450,414,700).d(850,'press').d(110,'release').d(700,'snap').d(500,'end'); e.save('se0')
+e=S(); e.d(300,'hold',2500).d(400,'tab',1).d(400,'hold',2000).d(400,'tab',0).d(400,'hold',800).d(300,'tab',8).d(400,'hold',500).d(700,'on').d(400,'move',1450,414,700).d(850,'press').d(110,'release').d(900,'key','down').d(700,'key','ok').d(1500,'label','x')
+e.tab('home',700).d(1500,'key','down').d(200,'key','down').k('down',gap=500).d(500,'hold',800).k('right','right','down',gap=380).d(600,'context').k('down','down',gap=500).d(700,'key','back').d(300,'label','x')
+e.tab('movies',10).d(900,'key','down').k('right','right','right','down',gap=350).d(300,'hold',600).d(700,'key','ok').d(200,'hold',2500).d(400,'hold',800).d(1700,'key','right').k('right','right',gap=300).d(800,'off').d(200,'film').d(560,'on')
+e.d(900,'move',960,540,600).d(800,'press').d(110,'release').d(900,'move',1802,877,600).d(750,'press').d(110,'release').k('down',gap=700).k('right',gap=600).d(1500,'off'); e.save('se')

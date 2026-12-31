@@ -1,0 +1,7 @@
+<!doctype html><title>look</title><body style="margin:0;background:#000"><canvas id=c style="width:100%"></canvas><script type=module>
+import {film,mood,put} from './film.js'; const c=document.getElementById('c'),x=c.getContext('2d');c.width=1920;c.height=1608;
+window.go=async()=>{const t0=performance.now(),d=film(1920,804);x.drawImage(d(1505,0),0,0);x.drawImage(d(1509,1),0,804);
+const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));await put('look.jpg',b);
+// preview pictures: 10 x 10 of 320 x 134, one every ten seconds
+const s=film(320,134);for(let k=0;k<6;k++){const q=new OffscreenCanvas(3200,1340),y=q.getContext('2d');for(let i=0;i<100;i++){const ms=(k*100+i)*1e4;y.drawImage(s(ms/1000,mood(ms)),i%10*320,(i/10|0)*134)}await put('sheet'+k+'.jpg',await q.convertToBlob({type:'image/jpeg',quality:.85}))}
+return performance.now()-t0};window.ready=1</script>
