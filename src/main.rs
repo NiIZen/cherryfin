@@ -767,7 +767,7 @@ impl App {
     fn pick_row(&mut self, n: usize) {
         let Some(Menu { what, .. }) = self.menu.take() else { return };
         if what == What::Group { return self.group_pick(n); }
-        self.look.pop = motion::Spring::at(-0.12); self.look.popped = what;
+        self.look.pop = motion::Spring::at(-0.12);
         if what == What::Rate {
             let Some((id, had)) = self.over.last().and_then(|p| p.head.as_ref()).map(|h| (h.id.clone(), ratings::stars(h.mine))) else { return };
             // A click on the star that is set takes the rating away; the keys have "none" to the left of the first star.
@@ -817,8 +817,9 @@ impl App {
         thread::spawn(move || { let t = Instant::now(); let r = c.offered_subs(&id, lang); log!("subtitle search ({lang}) took {:?}", t.elapsed()); let _ = tx.send(Msg::Offers(id, r)); });
     }
     fn open_menu(&mut self, what: What) { if settings::kids() { return; } if what == What::Group && self.menu.is_none_or(|m| m.what != what) { self.group_look(); } if let Some((on, l)) = self.choices(what) { if !l.is_empty() {
+        // The button answers the press that opens the menu, not a change of heading.
+        if self.menu.is_none() { self.look.pop = motion::Spring::at(-0.2); }
         self.menu = Some(Menu { what, at: if on < l.len() { on } else { 0 } }); if what == What::Fetch { self.menu = Some(Menu { what, at: 0 }); }
-        self.look.pop = motion::Spring::at(-0.2); self.look.popped = what;
     } } }
     fn open_context(&mut self) {
         let i = if self.searching() { self.search.hit.and_then(|h| self.search.hits.get(h)).cloned() } else { self.page_mut().and_then(|p| p.current().cloned()) };

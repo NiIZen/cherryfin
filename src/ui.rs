@@ -736,7 +736,8 @@ impl App {
     /// The menu unfolds from its button, its parts glide instead of jumping, and it folds back up.
     fn draw_menu(&mut self) {
         const PITCH: f32 = 72.0;
-        let film = self.full(); let most: usize = if film { 6 } else { 9 };
+        // On the page of a film the menu hangs on its button like it does in the film.
+        let film = self.full(); let page = !film && self.over.last().is_some_and(|p| p.options()); let most: usize = if film || page { 6 } else { 9 };
         if self.look.film != film { self.look.film = film; self.look.shown = None; self.look.open = Spring::default(); }
         let was = self.look.shown.as_ref().map(|s| s.0.what);
         let now = self.menu.and_then(|m| Some((m, self.choices(m.what)?)));
@@ -755,9 +756,10 @@ impl App {
         let first = m.at.saturating_sub(most / 2).min(names.len() - shown) as f32;
         let tall_of = |n: usize| 112.0 + n as f32 * PITCH; let h = if rate { 292.0 } else { tall_of(shown) };
         // The headings stay where they are, however long the lists are: the pointer may be on one of them.
-        // In a film they are at the bottom, right above the button, and the lists grow upwards from there.
+        // Above a button they are at the bottom, and the lists grow upwards from there.
         let longest = if rate { h } else { all.iter().filter_map(|x| self.choices(x.0)).map(|c| tall_of(c.1.len().min(most))).fold(0.0, f32::max) } as i32;
-        let feet = film && !rate;
+        let from = self.look.from[button(m.what)];
+        let foot = if rate { None } else if film { Some(H - 270) } else if page { Some(from.y - 24).filter(|f| f - longest >= 30 && *f < H) } else { None }; let feet = foot.is_some();
         let mut tabs = vec![]; let mut tx = 40;
         for (what, title) in all.iter().copied() { let tw = self.g.label(title, 32, true, 0).map_or(0, |t| t.w); tabs.push((what, title, tx, tw)); tx += tw + 44; }
         let w = if rate { 640 } else { tx.max(760) };
@@ -768,11 +770,11 @@ impl App {
         if let Some(x) = was.filter(|x| *x != m.what) { l.slide = Spring::at(if tab(m.what) > tab(x) { 90.0 } else { -90.0 }); l.row = Spring::at(m.at as f32); l.scroll = Spring::at(first); }
         let mut moving = if open { l.open.go(1.0, dt, 21.0, 0.8) } else { l.open.go(0.0, dt, 27.0, 1.0) };
         moving |= l.row.go(m.at as f32, dt, 30.0, 0.86) | l.scroll.go(first, dt, 24.0, 1.0) | l.tall.go(h, dt, 23.0, 0.88) | l.tab.go(goal_x, dt, 25.0, 0.86) | l.tab_w.go(goal_w, dt, 25.0, 1.0) | l.slide.go(0.0, dt, 24.0, 1.0);
-        let (e, row, scroll, tall, tab_x, tab_w, slide, from) = (l.open.x, l.row.x, l.scroll.x, l.tall.x as i32, l.tab.x as i32, l.tab_w.x as i32, l.slide.x, l.from[button(m.what)]);
+        let (e, row, scroll, tall, tab_x, tab_w, slide, from) = (l.open.x, l.row.x, l.scroll.x, l.tall.x as i32, l.tab.x as i32, l.tab_w.x as i32, l.slide.x, from);
         if moving { self.moving = true; }
         if !open && e < 0.01 { self.look.shown = None; self.look.open = Spring::default(); self.moving = true; return; }
-        if !film { self.g.rect(0, 0, W, H, fade(bg(), 0.6 * e)); }
-        let full = box_at(if film { W - w - LEFT } else { (W - w) / 2 }, menu_top(film, longest, tall), w, tall);
+        if !feet { self.g.rect(0, 0, W, H, fade(bg(), 0.6 * e)); }
+        let full = box_at(if film { W - w - LEFT } else if feet { (from.x + from.w / 2 - w / 2).clamp(LEFT, W - LEFT - w) } else { (W - w) / 2 }, menu_top(foot, longest, tall), w, tall);
         let d = blend(from, full, e);
         let solid = ramp(e, 0.0, 0.18);
         self.g.shadow(d, 0.7 * ramp(e, 0.1, 0.8));
@@ -985,8 +987,8 @@ impl App {
     }
 }
 
-/// Top edge of the menu: right above the button in a film, else where the longest list is centred.
-fn menu_top(film: bool, longest: i32, tall: i32) -> i32 { if film { H - 270 - tall } else { ((H - longest) / 2).min(H - 30 - tall) } }
+/// Top edge of the menu: standing on `foot` right above its button, else where the longest list is centred.
+fn menu_top(foot: Option<i32>, longest: i32, tall: i32) -> i32 { if let Some(f) = foot { f - tall } else { ((H - longest) / 2).min(H - 30 - tall) } }
 /// Headings and first row, measured from the top edge of a menu that is `tall` right now.
 fn menu_parts(feet: bool, tall: i32, rows: i32) -> (i32, i32) { if feet { (tall - 76, tall - 88 - rows * 72) } else { (20, 88) } }
 
@@ -995,14 +997,14 @@ mod menu_tests {
     use super::{menu_parts, menu_top, H};
     #[test]
     fn headings_hold_still_above_the_button() {
-        let at = |rows: i32| { let tall = 112 + rows * 72; let top = menu_top(true, 0, tall); let (head, list) = menu_parts(true, tall, rows); (top, top + head, top + list, top + tall) };
+        let at = |rows: i32| { let tall = 112 + rows * 72; let top = menu_top(Some(H - 270), 0, tall); let (head, list) = menu_parts(true, tall, rows); (top, top + head, top + list, top + tall) };
         for rows in 1..=6 {
             let (top, head, list, end) = at(rows);
             assert_eq!((head, end), (H - 346, H - 270)); // The same for every list.
             assert!(top > 0 && list == top + 24 && list + rows * 72 <= head);
         }
         // Halfway through growing, the rows are already where they end up.
-        let half = menu_top(true, 0, 300) + menu_parts(true, 300, 6).1; assert_eq!(half, at(6).2);
-        assert_eq!(menu_parts(false, 400, 4), (20, 88));
+        let half = menu_top(Some(H - 270), 0, 300) + menu_parts(true, 300, 6).1; assert_eq!(half, at(6).2);
+        assert_eq!((menu_parts(false, 400, 4), menu_top(None, 760, 400)), ((20, 88), (H - 760) / 2));
     }
 }

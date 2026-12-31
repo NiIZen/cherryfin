@@ -1,5 +1,5 @@
 //! Springs for things that should feel physical, and what the menu needs to unfold from its button.
-use crate::{dl::Rect, settings::{get, K}, Menu, What};
+use crate::{dl::Rect, settings::{get, K}, Menu};
 
 #[derive(Clone, Copy, Default, Debug)]
 pub struct Spring { pub x: f32, v: f32 }
@@ -59,7 +59,7 @@ impl Round {
 pub struct Look {
     pub open: Spring, pub row: Spring, pub scroll: Spring, pub tall: Spring, pub tab: Spring, pub tab_w: Spring, pub slide: Spring,
     /// The button just pressed, squeezed and swinging back.
-    pub pop: Spring, pub popped: What,
+    pub pop: Spring,
     pub shown: Option<(Menu, usize, Vec<String>)>, pub film: bool,
     /// Where the buttons are.
     pub from: [Rect; 8],
@@ -69,7 +69,7 @@ pub struct Look {
 impl Look {
     /// Answers a press of one of the three.
     pub fn tap(&mut self, n: usize) { if n != 1 { self.rounds[n].wind(n as f32 - 1.0, std::time::Instant::now()); } }
-    pub fn new(from: Rect) -> Self { let s = Spring::default(); Look { open: s, row: s, scroll: s, tall: s, tab: s, tab_w: s, slide: s, pop: s, popped: What::Audio, shown: None, film: false, from: [from; 8], rounds: Default::default(), swap: s } }
+    pub fn new(from: Rect) -> Self { let s = Spring::default(); Look { open: s, row: s, scroll: s, tall: s, tab: s, tab_w: s, slide: s, pop: s, shown: None, film: false, from: [from; 8], rounds: Default::default(), swap: s } }
 }
 
 #[cfg(test)]
