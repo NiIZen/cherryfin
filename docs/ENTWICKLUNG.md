@@ -163,6 +163,11 @@ DVD-Untertitel (VobSub), ASS-Gestaltung, HTTPS zum Jellyfin-Server.
 - Genre-Namen stehen in `src/lang/genres.txt` und werden nur für die Anzeige übersetzt
 - `python tests/lang_check.py` findet fehlende Übersetzungen und liegen gebliebene deutsche Texte
 
+## Veröffentlichen
+
+Version in `Cargo.toml` und `app/appinfo.json` erhöhen, `bash build.sh --public`, Release `v<Version>` mit den drei Dateien aus `release/public/` anlegen,
+dann `homebrew.json` einchecken. Diese Liste liest der Homebrew Channel; sie muss zur Prüfsumme des hochgeladenen Pakets passen, also danach nicht neu bauen.
+
 ## Demo-Video
 
 `docs/demo.mp4` (720p) und `docs/screens/` entstehen aus einer erfundenen Sammlung, siehe `design/demo/LIESMICH.md`.

@@ -7,6 +7,10 @@ Independent project, not affiliated with LG, Apple or the Jellyfin project.
 
 The app was written entirely by Claude Code.
 
+> [!IMPORTANT]
+> **Tested on one TV only:** LG OLED C3 (2023, OLED77C39LC), rooted, webOS 26 (11.2.0), firmware 43.21.71.
+> Other models, other webOS versions and TVs without root have not been tried yet. It may work there, but nobody has checked. Please report how it goes under [Issues](../../issues), with model and webOS version.
+
 [![Demo video](docs/demo.webp)](docs/demo.mp4)
 
 *Click the preview for the full video. All movies, shows, people and ratings in it are invented; the artwork was drawn for this demo.*
@@ -31,9 +35,7 @@ It is built to work without root. The app is a normal webOS package, runs inside
 | Installing | from a computer | from a computer or on the TV |
 | Expiry | LG removes the app when the Developer Mode session runs out, so renew it in time | none |
 
-**Tested so far:** one TV, an LG OLED C3 (2023), which is rooted. Installing on a TV without root and other models have not been tried yet. Reports are welcome under [Issues](../../issues).
-
-- webOS 5 (2020 models) is the minimum by design; the app relies on a video window function of webOS 5 and newer.
+- webOS 5 (2020 models) is the minimum by design, not by test; the app relies on a video window function of webOS 5 and newer.
 - On some TVs, Developer Mode is known to block video in native apps. If the interface works but no video starts, please report the model.
 
 ## Installing without root
@@ -44,6 +46,15 @@ It is built to work without root. The app is a normal webOS package, runs inside
 4. Download `org.cherryfin.nativetv_<version>_arm.ipk` from [Releases](../../releases/latest) and install it in Dev Manager under **Apps**.
 
 Extend the session in the Developer Mode app from time to time. Once it has expired, the apps installed this way are gone, including their sign-in and settings.
+
+## Installing with the Homebrew Channel (rooted)
+
+1. Open the Homebrew Channel on the TV and go to its settings.
+2. Choose **Add repository** and enter this address. The address of the GitHub page itself does not work.
+
+       https://raw.githubusercontent.com/NiIZen/cherryfin/main/homebrew.json
+
+3. Go back to the list, open **Cherryfin Native** and install it. Later versions show up there as an update.
 
 ## First start
 
@@ -63,6 +74,8 @@ The connection to the Jellyfin server is plain **HTTP**, HTTPS is not supported 
 - “Surprise me”: a few questions, one suggestion
 - Phone as remote control, SyncPlay, kids mode with PIN, yearly review
 - Optional: requests through Seerr, calendar from Sonarr and Radarr, notifications and camera picture through Home Assistant
+
+How to connect the phone and Home Assistant, with ready-made automations: [Phone and Home Assistant](docs/PHONE-AND-HOME-ASSISTANT.md).
 
 ## What leaves the home network
 

@@ -44,3 +44,8 @@ if PUBLIC:
         'iconUri': f'{REPO}/releases/latest/download/icon160.png', 'sourceUrl': REPO, 'rootRequired': False, 'ipkUrl': os.path.basename(out),
         'ipkHash': {'sha256': hashlib.sha256(body).hexdigest()}, 'ipkSize': len(body)}, open(f'{folder}/{ID}.manifest.json', 'w', newline='\n'), indent=2)
     shutil.copy('docs/icon160.png', folder)
+    # The list the Homebrew Channel reads after "Add repository"; commit it only once the release is online.
+    m = json.load(open(f'{folder}/{ID}.manifest.json')); m['ipkUrl'] = f'{REPO}/releases/download/v{VER}/{os.path.basename(out)}'
+    m['iconUri'] = REPO.replace('github.com', 'raw.githubusercontent.com') + '/main/docs/icon160.png'
+    json.dump({'paging': {'page': 1, 'count': 1, 'maxPage': 1, 'itemsTotal': 1}, 'packages': [{'id': ID, 'title': info['title'], 'iconUri': m['iconUri'],
+        'shortDescription': info['appDescription'] + '. Tested on one TV only: LG OLED C3 (2023), webOS 26.', 'manifest': m}]}, open('homebrew.json', 'w', newline='\n'), indent=2)
