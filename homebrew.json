@@ -13,18 +13,18 @@
       "shortDescription": "Native Jellyfin client. Tested on one TV only: LG OLED C3 (2023), webOS 26.",
       "manifest": {
         "id": "org.cherryfin.nativetv",
-        "version": "0.9.3",
+        "version": "0.9.8",
         "type": "native",
         "title": "Cherryfin Native",
         "appDescription": "Native Jellyfin client",
         "iconUri": "https://raw.githubusercontent.com/NiIZen/cherryfin/main/docs/icon160.png",
         "sourceUrl": "https://github.com/NiIZen/cherryfin",
         "rootRequired": false,
-        "ipkUrl": "https://github.com/NiIZen/cherryfin/releases/download/v0.9.3/org.cherryfin.nativetv_0.9.3_arm.ipk",
+        "ipkUrl": "https://github.com/NiIZen/cherryfin/releases/download/v0.9.8/org.cherryfin.nativetv_0.9.8_arm.ipk",
         "ipkHash": {
-          "sha256": "b02fa310456e221ed2337441e3e7dbac6c9e287bd9e2b24bd28e8188ee3dc730"
+          "sha256": "a593f01cf8bf060ecbbe431c54badbef669c6435f67ab519236aed0d1517159c"
         },
-        "ipkSize": 1773126
+        "ipkSize": 1800378
       }
     }
   ]
