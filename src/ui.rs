@@ -755,8 +755,9 @@ impl App {
         let first = m.at.saturating_sub(most / 2).min(names.len() - shown) as f32;
         let tall_of = |n: usize| 112.0 + n as f32 * PITCH; let h = if rate { 292.0 } else { tall_of(shown) };
         // The headings stay where they are, however long the lists are: the pointer may be on one of them.
+        // In a film they are at the bottom, right above the button, and the lists grow upwards from there.
         let longest = if rate { h } else { all.iter().filter_map(|x| self.choices(x.0)).map(|c| tall_of(c.1.len().min(most))).fold(0.0, f32::max) } as i32;
-        let top = if film { H - 270 - longest } else { (H - longest) / 2 };
+        let feet = film && !rate;
         let mut tabs = vec![]; let mut tx = 40;
         for (what, title) in all.iter().copied() { let tw = self.g.label(title, 32, true, 0).map_or(0, |t| t.w); tabs.push((what, title, tx, tw)); tx += tw + 44; }
         let w = if rate { 640 } else { tx.max(760) };
@@ -771,7 +772,7 @@ impl App {
         if moving { self.moving = true; }
         if !open && e < 0.01 { self.look.shown = None; self.look.open = Spring::default(); self.moving = true; return; }
         if !film { self.g.rect(0, 0, W, H, fade(bg(), 0.6 * e)); }
-        let full = box_at(if film { W - w - LEFT } else { (W - w) / 2 }, top.min(H - 30 - tall), w, tall);
+        let full = box_at(if film { W - w - LEFT } else { (W - w) / 2 }, menu_top(film, longest, tall), w, tall);
         let d = blend(from, full, e);
         let solid = ramp(e, 0.0, 0.18);
         self.g.shadow(d, 0.7 * ramp(e, 0.1, 0.8));
@@ -781,12 +782,14 @@ impl App {
         let y = full.y + ((1.0 - e) * 46.0) as i32; let x = full.x;
         let a = ramp(e, 0.35, 0.85);
         if rate { self.draw_rate(&m, on, &names, full, y, a, open); return; }
-        self.g.round(box_at(x + tab_x - 20, y + 20, tab_w + 40, 56), 28, fade(glass(38), a)); self.g.rim(box_at(x + tab_x - 20, y + 20, tab_w + 40, 56), 28, a);
+        // From the panel's top to the headings and to the first row; both hold still while the panel grows.
+        let (head, list) = menu_parts(feet, tall, shown as i32); let hy = y + head;
+        self.g.round(box_at(x + tab_x - 20, hy, tab_w + 40, 56), 28, fade(glass(38), a)); self.g.rim(box_at(x + tab_x - 20, hy, tab_w + 40, 56), 28, a);
         for (what, title, tx, _) in &tabs {
             let c = if *what == tab_of(m.what) { 1.0 } else if self.hover == Some(Hit::Ctl(Ctl::Pick(*what))) { 0.85 } else { 0.45 };
-            self.g.print(title, x + tx, y + 28, 32, true, fade(WHITE, c * a), 0);
+            self.g.print(title, x + tx, hy + 8, 32, true, fade(WHITE, c * a), 0);
         }
-        let place = |n: f32| y + 88 + ((n - scroll) * PITCH) as i32;
+        let place = |n: f32| y + list + ((n - scroll) * PITCH) as i32;
         // Lists slide sideways and fade in as they arrive.
         let (dx, come) = (slide as i32, 1.0 - (slide.abs() / 90.0).min(1.0));
         self.g.round(box_at(x + 18, place(row), w - 36, 66), 20, fade(accent(), a * ramp(come, 0.0, 0.7)));
@@ -806,8 +809,8 @@ impl App {
         self.g.clip(None);
         if !open { return; }
         self.hits.clear();
-        for (what, _, tx, tw) in &tabs { self.hits.push((box_at(full.x + tx - 20, full.y + 16, tw + 40, 62), Hit::Ctl(Ctl::Pick(*what)))); }
-        for r in 0..shown { self.hits.push((box_at(full.x + 18, full.y + 88 + r as i32 * 72, w - 36, 72), Hit::Row(first as usize + r))); }
+        for (what, _, tx, tw) in &tabs { self.hits.push((box_at(full.x + tx - 20, full.y + head - 4, tw + 40, 62), Hit::Ctl(Ctl::Pick(*what)))); }
+        for r in 0..shown { self.hits.push((box_at(full.x + 18, full.y + list + r as i32 * 72, w - 36, 72), Hit::Row(first as usize + r))); }
     }
     /// Five stars side by side instead of a list.
     #[allow(clippy::too_many_arguments)]
@@ -979,5 +982,27 @@ impl App {
         }
         let x = x.clamp(LEFT + 70, W - LEFT - 70);
         self.g.pane(box_at(x - 70, top - 62, 140, 50), 25, Color { r: 40, g: 40, b: 46, a: 235 }, a); self.g.print(&clock(t), x, top - 53, 27, true, fade(WHITE, a), 1);
+    }
+}
+
+/// Top edge of the menu: right above the button in a film, else where the longest list is centred.
+fn menu_top(film: bool, longest: i32, tall: i32) -> i32 { if film { H - 270 - tall } else { ((H - longest) / 2).min(H - 30 - tall) } }
+/// Headings and first row, measured from the top edge of a menu that is `tall` right now.
+fn menu_parts(feet: bool, tall: i32, rows: i32) -> (i32, i32) { if feet { (tall - 76, tall - 88 - rows * 72) } else { (20, 88) } }
+
+#[cfg(test)]
+mod menu_tests {
+    use super::{menu_parts, menu_top, H};
+    #[test]
+    fn headings_hold_still_above_the_button() {
+        let at = |rows: i32| { let tall = 112 + rows * 72; let top = menu_top(true, 0, tall); let (head, list) = menu_parts(true, tall, rows); (top, top + head, top + list, top + tall) };
+        for rows in 1..=6 {
+            let (top, head, list, end) = at(rows);
+            assert_eq!((head, end), (H - 346, H - 270)); // The same for every list.
+            assert!(top > 0 && list == top + 24 && list + rows * 72 <= head);
+        }
+        // Halfway through growing, the rows are already where they end up.
+        let half = menu_top(true, 0, 300) + menu_parts(true, 300, 6).1; assert_eq!(half, at(6).2);
+        assert_eq!(menu_parts(false, 400, 4), (20, 88));
     }
 }
