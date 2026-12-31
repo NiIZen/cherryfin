@@ -104,7 +104,7 @@ pub fn doors() -> Vec<Row> {
     let door = |(id, title): (&str, &str)| Item { id: id.into(), title: title.into(), kind: Kind::Door, ..Item::default() };
     let mut own: Vec<_> = [(K::TabGenres, "genres", tr("Genres")), (K::TabCollections, "collections", tr("Sammlungen")), (K::TabFavorites, "favorites", tr("Favoriten"))].into_iter().filter(|x| !on(x.0)).map(|x| (x.1, x.2)).collect();
     own.extend([("gaps", tr("Filmreihen ergänzen")), ("review", tr("Dein Jahr"))]);
-    let now = [("surprise", tr("Überrasch mich")), ("until", tr("Muss aus sein um …")), ("map", tr("Filmkarte")), ("together", tr("Gemeinsam schauen")), ("wishes", tr("Titel anfragen")), ("calendar", tr("Kalender"))];
+    let now = [("surprise", tr("Überrasch mich")), ("until", tr("Muss aus sein um …")), ("map", tr("Filmkarte")), ("wishes", tr("Titel anfragen")), ("together", tr("Gemeinsam schauen")), ("calendar", tr("Kalender"))];
     [(tr("Deine Bibliothek"), own), (tr("Was schauen wir?"), now.to_vec())].into_iter().map(|(t, l)| Row { title: t.into(), items: l.into_iter().map(door).collect(), shape: Shape::Tile, ..Row::default() }).collect()
 }
 /// The page "Entdecken".
@@ -140,11 +140,13 @@ fn requests(x: &Service) -> Result<Vec<Item>, String> {
     for r in v["results"].as_array().into_iter().flatten().filter(|r| r["status"] != 3) { let id = (r["type"] == "tv", number(&r["media"]["tmdbId"]), state(&r["media"])); if !id.1.is_empty() && !ids.iter().any(|o| o.0 == id.0 && o.1 == id.1) { ids.push(id); } }
     Ok(thread::scope(|t| ids.iter().map(|(tv, id, st)| t.spawn(move || x.get(&format!("/api/v1/{}/{id}?language={}", if *tv { "tv" } else { "movie" }, crate::lang::code())).ok().map(|v| { let mut i = from_seerr(&v, *tv); i.asked = *st; i }))).collect::<Vec<_>>().into_iter().filter_map(|h| h.join().ok().flatten()).collect()))
 }
-/// Titles for a search text that Jellyfin does not have.
-pub fn find(sv: &Services, text: &str) -> Vec<Item> {
+/// What `asked` says of a title that Seerr knows to be in Jellyfin.
+pub const HERE: i32 = 9;
+/// Titles for a search text; those that Jellyfin has come only with `all`, marked as `HERE`.
+pub fn find(sv: &Services, text: &str, all: bool) -> Vec<Item> {
     let Some(x) = &sv.0[SEERR] else { return vec![] };
     match x.get(&format!("/api/v1/search?query={}&page=1&language={}", encode(text.trim()), crate::lang::code())) {
-        Ok(v) => v["results"].as_array().into_iter().flatten().filter(|r| (r["mediaType"] == "movie" || r["mediaType"] == "tv") && r["mediaInfo"]["jellyfinMediaId"].as_str().unwrap_or("").is_empty()).map(|r| from_seerr(r, r["mediaType"] == "tv")).filter(|i| !i.title.is_empty()).collect(),
+        Ok(v) => v["results"].as_array().into_iter().flatten().filter(|r| r["mediaType"] == "movie" || r["mediaType"] == "tv").map(|r| { let mut i = from_seerr(r, r["mediaType"] == "tv"); if !r["mediaInfo"]["jellyfinMediaId"].as_str().unwrap_or("").is_empty() { i.asked = HERE; } i }).filter(|i| all || i.asked != HERE).filter(|i| !i.title.is_empty()).collect(),
         Err(e) => { log!("Seerr: {e}"); vec![] }
     }
 }

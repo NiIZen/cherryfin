@@ -47,7 +47,7 @@ def watched():
 FLAGS = {}  # (kind, id) -> bool, set by the marking requests
 PEOPLE = [{'Id': f'p{n}', 'Name': a, 'Role': b, 'Type': t, 'PrimaryImageTag': 'x' if n % 3 else None} for n, (a, b, t) in enumerate([('Mara Lindholm', 'Ida', 'Actor'), ('Jonas Petersen', 'Der Leuchtturmwärter', 'Actor'), ('Şule Łukasik', 'Kommissarin', 'Actor'), ('Henrik Aalto', 'Onkel Per', 'Actor'), ('Clara Voss', '', 'Director'), ('Tom Berger', '', 'Writer')] * 2)]
 
-CHAPTERS = [{'StartPositionTicks': t * 10**7, 'Name': n} for t, n in ((0, 'Chapter 1'), (20, 'Die Überfahrt'), (45, ''), (70, 'Ein ungebetener Gast'), (95, 'Chapter 5'))]
+CHAPTERS = [{'StartPositionTicks': t * 10**7 * int(os.environ.get('SPREAD', 1)), 'Name': n} for t, n in ((0, 'Chapter 1'), (20, 'Die Überfahrt'), (45, ''), (70, 'Ein ungebetener Gast'), (95, 'Chapter 5'))]
 FETCHED = {}  # id -> names of subtitles loaded through the server
 ASKED = []
 def service(path, q, key):
@@ -58,9 +58,9 @@ def service(path, q, key):
     if p == 'api/v1/auth/me': return {'id': 1}
     if p == 'api/v3/system/status': return {'appName': name.title()}
     m = lambda i, st=0: {'id': 5000 + i, 'mediaType': 'tv' if i % 3 == 2 else 'movie', 'title': f'Wunschfilm {i}', 'name': f'Wunschserie {i}', 'overview': 'Ein Titel, den es hier noch nicht gibt.', 'releaseDate': '2025-03-01', 'firstAirDate': '2024-01-01', **({'mediaInfo': {'status': st}} if st else {})}
-    if p == 'api/v1/search': return {'results': [m(i, 2 if i == 1 else 0) for i in range(6)]}
+    if p == 'api/v1/search': return {'results': [m(i, 2 if i == 1 else 0) for i in range(6)] + [{**m(6), 'mediaInfo': {'status': 5, 'jellyfinMediaId': 'x'}}]}
     if p == 'api/v1/request': return {'results': [{'type': 'movie', 'status': 2, 'media': {'tmdbId': 5000 + i, 'status': 3}} for i in (3, 4)]}
-    if p.startswith('api/v1/collection/'): return {'name': 'Der lange Weg Filmreihe', 'parts': [{'id': 700 + i, 'mediaType': 'movie', 'title': f'Der lange Weg {i + 1}', 'releaseDate': f'{y}-05-01' if y else ''} for i, y in enumerate((1990, 1991, 2004, 2031, 0))]}
+    if p.startswith('api/v1/collection/'): return {'name': 'Der lange Weg Filmreihe', 'parts': [{'id': 700 + i, 'mediaType': 'movie', 'title': f'Der lange Weg {i + 1}', 'releaseDate': f'{y}-05-01' if y else ''} for i, y in enumerate((1990, 1991, 2004, 2031, 0))] + [{'id': 7900 + y, 'mediaType': 'movie', 'title': f'Der lange Weg: {n}', 'releaseDate': f'{y}-05-01'} for y, n in ((2008, 'Heimkehr'), (2012, 'Nordwind'))] * bool(os.environ.get('GAPS'))}
     if p.startswith(('api/v1/movie/', 'api/v1/tv/')): return m(int(p.rsplit('/', 1)[1]) - 5000)
     if name == 'sonarr': return [{'title': f'Folge {d}', 'seasonNumber': 2, 'episodeNumber': d + 3, 'airDateUtc': now(d, 18 + k), 'hasFile': d < 0, 'overview': 'Es wird spannend.', 'series': {'title': ['Leuchtfeuer', 'Andere Serie'][k], 'tmdbId': [901, 902][k], 'overview': 'Serie'}} for d in (-1, 0, 1, 4) for k in (0, 1)]
     return [{'title': 'Kommender Film', 'tmdbId': 77, 'digitalRelease': now(1, 0), 'overview': 'Bald.'}]

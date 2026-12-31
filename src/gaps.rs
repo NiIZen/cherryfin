@@ -57,6 +57,10 @@ fn load(v: &Value) -> Vec<Set> { let t = |v: &Value| v.as_str().unwrap_or("").to
 
 /// The series that lack a part which is already out.
 fn lacking(mut l: Vec<Row>) -> Vec<Row> { l.retain(|r| !r.title.ends_with(tr("vollständig"))); l }
+/// The missing parts themselves, those that are out and not yet requested; each says which series it completes.
+fn missing(l: &[Row], year: i64) -> Vec<Item> {
+    l.iter().flat_map(|r| r.items.iter().filter(|i| i.kind == Kind::Wish && i.asked == 0 && i.sub.parse().is_ok_and(|y: i64| y <= year)).map(|i| Item { sub: format!("{}  ·  {}", i.sub, r.title), ..i.clone() })).take(60).collect()
+}
 /// One row per series; own films and missing ones in their order.
 pub fn rows(sets: &[Set], library: &[Item], year: i64) -> Vec<Row> {
     let mut own: HashMap<&str, &Item> = HashMap::new(); for i in library.iter().filter(|i| i.kind == Kind::Movie) { for k in [&i.tmdb_id, &i.imdb] { if !k.is_empty() { own.insert(k, i); } } }
@@ -102,6 +106,13 @@ pub fn page(library: &[Item], sv: &Services, at: &Path, tell: &dyn Fn(Vec<Row>))
 }
 fn view(own: bool) -> View { if own { View::Collections } else { View::Gaps } }
 impl App {
+    /// What "Titel anfragen" offers at once; good for ten minutes.
+    pub fn lack_load(&mut self) {
+        if self.search.lack_at.is_some_and(|t| t.elapsed() < Duration::from_secs(600)) { return; }
+        self.search.lack_at = Some(std::time::Instant::now());
+        let (have, sv, at, tx) = (self.index.items.clone(), self.services.clone(), self.lines_at.with_file_name(file()), self.tx.clone());
+        thread::spawn(move || { let r = page(&have, &sv, &at, &|r| { let _ = tx.send(Msg::Lack(missing(&r, year()))); }); match r { Ok(r) => { let _ = tx.send(Msg::Lack(missing(&r, year()))); } Err(e) => log!("gaps: {e}") } });
+    }
     /// The page of missing parts, or the own series when the server knows no collections.
     pub fn gaps_load(&self, own: bool) -> impl FnOnce(&Client) -> Result<Msg, String> + Send + 'static {
         let (have, sv, at, tx) = (self.index.items.clone(), self.services.clone(), self.lines_at.with_file_name(file()), self.tx.clone());
@@ -116,6 +127,7 @@ mod tests {
         let lib = [Item { id: "x".into(), tmdb_id: "1".into(), title: "Eins".into(), ..Item::default() }, Item { id: "y".into(), imdb: "tt9".into(), ..Item::default() }];
         let sets = [Set { name: "A".into(), parts: vec![p("2", 2001), p("1", 1999), p("3", 2030), p("4", 0)] }, Set { name: "Voll".into(), parts: vec![Part { imdb: "tt9".into(), ..p("7", 2000) }, p("8", 2031)] }, Set { name: "Fremd".into(), parts: vec![p("70", 2000)] }];
         assert_eq!(rows(&sets, &lib, 2026).len(), 2); let r = lacking(rows(&sets, &lib, 2026)); assert_eq!(r.len(), 1); assert!(owned(r.clone()).is_empty()); assert_eq!(r[0].title, "A  ·  1 Teil fehlt"); assert_eq!(r[0].items.iter().map(|i| (i.kind == Kind::Wish, i.tag.as_str())).collect::<Vec<_>>(), [(false, ""), (true, "2001"), (true, "Kommt 2030"), (true, "Angekündigt")]);
+        assert_eq!(missing(&r, 2026).iter().map(|i| (i.title.as_str(), i.sub.as_str())).collect::<Vec<_>>(), [("2", "2001  ·  A  ·  1 Teil fehlt")]);
         assert_eq!(load(&save(&sets)), sets);
     }
     #[test] fn sensible_series() {

@@ -675,28 +675,50 @@ impl App {
         let x = LEFT + 6 * 84 - 8;
         self.g.round(box_at(LEFT, 146, x - LEFT, 76), 22, glass(28)); self.g.rim(box_at(LEFT, 146, x - LEFT, 76), 22, 1.0);
         self.g.icon(Icon::Search, LEFT + 40, 184, 32, DIM);
-        let shown = if s.text.is_empty() { tr("Titel, Person, Zitat").to_string() } else { s.text.chars().rev().take(22).collect::<Vec<_>>().into_iter().rev().collect() };
+        let shown = if s.text.is_empty() { if s.wish.is_some() { tr("Was fehlt dir?") } else { tr("Titel, Person, Zitat") }.to_string() } else { s.text.chars().rev().take(19).collect::<Vec<_>>().into_iter().rev().collect() };
         let w = self.g.print(&shown, LEFT + 74, 163, 32, true, if s.text.is_empty() { DIM } else { WHITE }, 0);
-        if !s.text.is_empty() { self.g.rect(LEFT + 78 + w, 166, 3, 36, WHITE); }
+        if !s.text.is_empty() {
+            self.g.rect(LEFT + 78 + w, 166, 3, 36, WHITE);
+            let l = self.lift((level, 0, CLEAR), here && s.hit.is_none() && s.key == CLEAR); let base = box_at(x - 64, 158, 52, 52); let d = grow(base, 1.0 + 0.1 * l);
+            self.g.round(d, 26, if l > 0.0 { lit(l) } else { glass(46) }); self.g.icon(Icon::Close, base.x + 26, base.y + 26, 22, ink_on(l)); self.hits.push((base, Hit::Key(CLEAR)));
+        }
+        // Lit keys lead to a title of the library; if there is nothing to tell apart, all look the same.
+        let some = s.useful.iter().any(|u| *u) && s.useful.contains(&false);
         let small = if crate::lang::now() == 0 { 24 } else { 19 };
         for (n, c) in keys().chars().enumerate() {
             let on = here && s.hit.is_none() && n == s.key;
             let base = box_at(LEFT + (n % KEY_COLS) as i32 * 84, 246 + (n / KEY_COLS) as i32 * 84, 76, 76);
             let l = self.lift((level, 0, n), on); let d = grow(base, 1.0 + 0.1 * l);
             if l > 0.0 { self.g.shadow(d, 0.5 * l); }
-            // Keys that lead nowhere step back.
-            let dead = !s.useful.get(n).copied().unwrap_or(true);
-            let f = accent(); let m = |v: u8| mix(255.0, v as f32, l) as u8; self.g.round(d, 18, Color { r: m(f.r), g: m(f.g), b: m(f.b), a: ((if dead { 10.0 } else { 34.0 }) * (1.0 - l) + 255.0 * l) as u8 }); self.g.rim(d, 18, if dead { 0.25 } else { 0.8 });
+            let plain = !s.useful.get(n).copied().unwrap_or(true) || c == '<' && s.text.is_empty();
+            let f = accent(); let m = |v: u8| mix(255.0, v as f32, l) as u8; self.g.round(d, 18, Color { r: m(f.r), g: m(f.g), b: m(f.b), a: ((if plain { 22.0 } else if some { 64.0 } else { 40.0 }) * (1.0 - l) + 255.0 * l) as u8 }); self.g.rim(d, 18, if plain { 0.5 } else { 0.9 });
             let (t, size) = match c { ' ' => (tr("Leer").to_string(), small), '<' => (tr("Entf").to_string(), small), 'ß' => ("ß".into(), 34), c => (c.to_uppercase().collect(), 34) };
-            self.g.print(&t, base.x + 38, base.y + 38 - size * 3 / 5, size, true, if l > 0.5 { ink() } else if dead { fade(WHITE, 0.22) } else { WHITE }, 1);
+            self.g.print(&t, base.x + 38, base.y + 38 - size * 3 / 5, size, true, if l > 0.5 { ink() } else if plain { fade(WHITE, 0.55) } else { WHITE }, 1);
             self.hits.push((base, Hit::Key(n)));
         }
-        if self.phone.is_some() { self.draw_qr(LEFT, 850, 180); self.g.print(tr("Am Handy tippen"), LEFT + 206, 894, 28, true, WHITE, 0); self.g.print(tr("Code mit der Kamera scannen"), LEFT + 206, 934, 24, false, DIM, 0); }
+        if some && !s.text.is_empty() { self.g.print(tr("Hell: führt zu einem Titel. Alle Tasten gehen."), LEFT, 836, 24, false, fade(WHITE, 0.6), 0); }
+        if self.phone.is_some() { self.draw_qr(LEFT, 880, 170); self.g.print(tr("Am Handy tippen"), LEFT + 206, 920, 28, true, WHITE, 0); self.g.print(tr("Code mit der Kamera scannen"), LEFT + 206, 960, 24, false, DIM, 0); }
+        if s.wish.is_some() { self.draw_wishing(&s, item.is_none()); self.search = s; return; }
         if s.text.is_empty() && item.is_none() && !s.hits.is_empty() { self.g.print(tr("Zuletzt gesucht und neu"), 684, 172, 30, true, fade(WHITE, 0.8), 0); }
         let note = if !self.notice.is_empty() { crate::lang::l(&self.notice) } else if s.searched && s.hits.is_empty() { tr("Keine Treffer").into() } else { String::new() };
-        self.g.print(&note, 1254, 500, 34, false, DIM, 1);
+        // Never across the covers.
+        if s.hits.is_empty() { self.g.print(&note, 1254, 500, 34, false, DIM, 1); } else if !note.is_empty() { self.toast_at(&note, H - 120, 1.0); }
         if let Some(i) = item { let t = match i.kind { Kind::Series => tr("Serie").to_string(), Kind::Episode => i.sub.clone(), Kind::Collection => tr("Sammlung").into(), Kind::Person => tr("Person").into(), Kind::Scene => format!("{}  ·  {}", i.sub, i.tag), _ => i.badges.clone() }; let t = self.g.cut(&t, 26, false, 1140); self.g.print(&t, 684, 176, 26, false, if s.scroll > 1.0 { fade(DIM, 0.0) } else { DIM }, 0); }
         self.search = s;
+    }
+
+    /// What stands beside the keys when only missing titles are wanted.
+    fn draw_wishing(&mut self, s: &Search, free: bool) {
+        if s.scroll <= 1.0 {
+            if let Some(i) = s.hit.and_then(|h| s.hits.get(h)) { let t = [i.badges.as_str(), i.sub.as_str(), if s.text.trim().is_empty() && i.asked == 0 { "" } else { crate::discover::state_name(i.asked) }].into_iter().filter(|t| !t.is_empty()).collect::<Vec<_>>().join("  ·  "); self.g.print(&t, 684, 176, 26, false, DIM, 0); }
+            if free { self.g.print(tr("Titel anfragen"), 684, 160, 34, true, WHITE, 0); }
+            if free && s.text.trim().is_empty() && !s.hits.is_empty() { self.g.print(tr("Das fehlt in deinen Filmreihen. Tippe, um etwas anderes zu suchen."), 684, 210, 24, false, fade(WHITE, 0.7), 0); }
+            if free && !s.have.is_empty() { let t = tf("Schon in deiner Bibliothek: {}", &[&s.have.join(", ")]); let t = self.g.cut(&t, 24, false, 1140); self.g.print(&t, 684, 210, 24, false, fade(WHITE, 0.7), 0); }
+        }
+        if !s.hits.is_empty() { if !self.notice.is_empty() { let t = crate::lang::l(&self.notice); self.toast_at(&t, H - 120, 1.0); } return; }
+        let (head, text) = if !self.notice.is_empty() { (crate::lang::l(&self.notice), "") } else if s.text.trim().is_empty() { (tr("Welcher Film oder welche Serie fehlt dir?").into(), tr("Hier erscheint nur, was du noch nicht hast. OK auf einem Titel fragt ihn bei Seerr an.")) }
+            else if !s.searched { (tr("Wird gesucht …").into(), "") } else if s.have.is_empty() { (tr("Keine Treffer").into(), "") } else { (tr("Das hast du schon").into(), "") };
+        self.g.print(&head, 1254, 470, 36, true, WHITE, 1); self.g.print(text, 1254, 526, 26, false, DIM, 1);
     }
 
     /// Menu after a long press on a card.
@@ -759,7 +781,7 @@ impl App {
         // Above a button they are at the bottom, and the lists grow upwards from there.
         let longest = if rate { h } else { all.iter().filter_map(|x| self.choices(x.0)).map(|c| tall_of(c.1.len().min(most))).fold(0.0, f32::max) } as i32;
         let from = self.look.from[button(m.what)];
-        let foot = if rate { None } else if film { Some(H - 270) } else if page { Some(from.y - 24).filter(|f| f - longest >= 30 && *f < H) } else { None }; let feet = foot.is_some();
+        let foot = if rate { None } else if film { Some(H - 270) } else if page { Some(from.y - 24).filter(|f| f - longest >= 30 && *f < H) } else { None }; let feet = foot.is_some(); self.look.feet = feet;
         let mut tabs = vec![]; let mut tx = 40;
         for (what, title) in all.iter().copied() { let tw = self.g.label(title, 32, true, 0).map_or(0, |t| t.w); tabs.push((what, title, tx, tw)); tx += tw + 44; }
         let w = if rate { 640 } else { tx.max(760) };
@@ -791,7 +813,7 @@ impl App {
             let c = if *what == tab_of(m.what) { 1.0 } else if self.hover == Some(Hit::Ctl(Ctl::Pick(*what))) { 0.85 } else { 0.45 };
             self.g.print(title, x + tx, hy + 8, 32, true, fade(WHITE, c * a), 0);
         }
-        let place = |n: f32| y + list + ((n - scroll) * PITCH) as i32;
+        let place = |n: f32| y + list + (menu_slot(feet, shown, n - scroll) * PITCH) as i32;
         // Lists slide sideways and fade in as they arrive.
         let (dx, come) = (slide as i32, 1.0 - (slide.abs() / 90.0).min(1.0));
         self.g.round(box_at(x + 18, place(row), w - 36, 66), 20, fade(accent(), a * ramp(come, 0.0, 0.7)));
@@ -812,7 +834,7 @@ impl App {
         if !open { return; }
         self.hits.clear();
         for (what, _, tx, tw) in &tabs { self.hits.push((box_at(full.x + tx - 20, full.y + head - 4, tw + 40, 62), Hit::Ctl(Ctl::Pick(*what)))); }
-        for r in 0..shown { self.hits.push((box_at(full.x + 18, full.y + list + r as i32 * 72, w - 36, 72), Hit::Row(first as usize + r))); }
+        for r in 0..shown { self.hits.push((box_at(full.x + 18, full.y + list + menu_slot(feet, shown, r as f32) as i32 * 72, w - 36, 72), Hit::Row(first as usize + r))); }
     }
     /// Five stars side by side instead of a list.
     #[allow(clippy::too_many_arguments)]
@@ -877,26 +899,27 @@ impl App {
         let (pos, dur, paused, busy, scrub) = (p.shown_pos(), p.dur, p.paused, p.busy(), p.scrubbing());
         let mut i = p.item.clone(); let hold = p.hold && p.ready;
         let converted = p.level.is_some(); let with = self.group_line(); if !with.is_empty() { i.sub = if i.sub.is_empty() { with } else { format!("{}  ·  {with}", i.sub) }; }
-        self.g.fade_down(H - 520, 520, a);
         let (y, w) = (H - 124, W - 2 * LEFT);
         let bar_on = self.hover == Some(Hit::Ctl(Ctl::Bar)) && self.pointer;
-        let look = if scrub { Some(pos) } else if bar_on && dur > 0 { Some(((self.mouse.0 - LEFT).clamp(0, w) as i64) * dur / w as i64) } else { None };
+        let held = self.fine.held();
+        let look = if held.is_some() { held } else if scrub { Some(pos) } else if bar_on && dur > 0 { Some(((self.mouse.0 - LEFT).clamp(0, w) as i64) * dur / w as i64) } else { None };
         let line = self.bar == Some(Bar::Line) && !self.pointer; let thick = self.lift((3, 3, 0), line);
-        let h = if look.is_some() { 14 } else { 10 + (4.0 * thick) as i32 };
+        let flat = if scrub { 14 } else { 10 + (4.0 * thick) as i32 }; let come = self.lift((3, 13, 0), bar_on || held.is_some());
         let place = |t: i64| if dur > 0 { (w as i64 * t.clamp(0, dur) / dur) as i32 } else { 0 };
-        self.g.round(box_at(LEFT, y - h / 2, w, h), h / 2, fade(glass(80), a));
-        self.g.round(box_at(LEFT, y - h / 2, place(pos).max(h), h), h / 2, fade(accent(), a));
-        for c in self.parts.chapters.iter().filter(|c| c.0 > 1000 && c.0 < dur) { self.g.rect(LEFT + place(c.0) - 1, y - h / 2, 3, h, fade(BLACK, 0.55 * a)); }
+        self.draw_line(y, flat, come, look.map(|t| LEFT + place(t)), pos, dur, a);
         self.hits.push((box_at(LEFT, y - 34, w, 68), Hit::Ctl(Ctl::Bar)));
-        self.g.print(&clock(pos), LEFT, y + 24, 26, true, fade(WHITE, a), 0);
+        let tall = mix(flat as f32, crate::fine::TALL as f32, come) as i32; let under = y + 24 + (tall - 14).max(0) / 3;
+        let gone = self.draw_way_back(y, tall, dur, a);
+        self.g.print_over(&clock(pos), LEFT, under, 26, true, fade(WHITE, a), 0);
         let end = match get(K::Time) { 1 if dur > 0 => tf("Endet um {}", &[&(local(dur - pos).0)]), 2 => clock(dur), _ => format!("-{}", clock(dur - pos)) };
-        self.g.print(&end, W - LEFT, y + 24, 26, true, fade(DIM, a), 2);
-        self.g.print(if hold { tr("Warte auf die anderen …") } else if busy && converted { tr("Server rechnet um …") } else if busy { tr("Lädt …") } else if paused { tr("Pause") } else { "" }, W / 2, y + 24, 26, true, fade(WHITE, a), 1);
+        self.g.print_over(&end, W - LEFT, under, 26, true, fade(WHITE, a), 2);
+        if gone.is_none_or(|g| g.1 < W / 2 - 260 || g.0 > W / 2 + 260) { self.g.print_over(if (bar_on || held.is_some()) && self.fine.hint() { tr("OK halten und hochziehen: genauer") } else if hold { tr("Warte auf die anderen …") } else if busy && converted { tr("Server rechnet um …") } else if busy { tr("Lädt …") } else if paused { tr("Pause") } else { "" }, W / 2, under, 26, true, fade(WHITE, a), 1); }
         if let Some(t) = look {
             let x = LEFT + place(t);
-            self.g.round(box_at(x - 4, y - 20, 8, 40), 4, fade(WHITE, a));
-            self.draw_thumb(&i, t, x, y - 44, a);
+            let (h, up) = ((tall + 6).max(40), self.fine.risen()); self.g.round(box_at(x - 4, y - h / 2 - up, 8, h + up), 4, fade(WHITE, a));
+            self.draw_thumb(&i, t, x, y - 48 - up, a); self.draw_dots();
         } else {
+            self.draw_dots();
             if thick > 0.0 { let r = (15.0 * thick) as i32; self.g.round(box_at(LEFT + place(pos) - r, y - r, 2 * r, 2 * r), r, fade(WHITE, a * thick)); }
             let mut x = W - LEFT;
             // The button comes with the bar or the pointer: what is on screen can be reached.
@@ -908,9 +931,9 @@ impl App {
                 if self.can_keep() { x -= 76; self.round_button(Icon::Mark, Ctl::Keep, x, y - 116 + sink, a * come); x -= 22; }
             }
             let room = x - LEFT - 30;
-            if !i.sub.is_empty() { let t = self.g.cut(&i.sub, 28, false, room); self.g.print(&t, LEFT, y - 134, 28, false, fade(DIM, a), 0); }
+            if !i.sub.is_empty() { let t = self.g.cut(&i.sub, 28, false, room); self.g.print_over(&t, LEFT, y - 134, 28, false, fade(WHITE, 0.85 * a), 0); }
             if paused && self.menu.is_none() && self.draw_fact(y - 160, a) {} else if paused && on(K::PauseText) && self.menu.is_none() { let (text, come) = self.told(&i); for (d, c) in [(2, BLACK), (0, WHITE)] { self.g.paragraph(&text, LEFT + d, y - 288 + d, 27, 1050, 3 * 36 + 6, fade(c, 0.9 * a * come)); } }
-            let t = self.g.cut(&i.title, 46, true, room); self.g.print(&t, LEFT, y - 96, 46, true, fade(WHITE, a), 0);
+            let t = self.g.cut(&i.title, 46, true, room); self.g.print_over(&t, LEFT, y - 96, 46, true, fade(WHITE, a), 0);
         }
         // Large buttons in the middle: for the pointer, and always for children.
         self.draw_rounds(paused, a);
@@ -918,7 +941,7 @@ impl App {
     }
     /// Back, pause and on. They light up softly, give way under a press and swing back; the arrows turn with the jump.
     fn draw_rounds(&mut self, paused: bool, a: f32) {
-        let kids = settings::kids(); let come = self.lift((3, 6, 0), self.pointer || kids);
+        let kids = settings::kids(); let come = self.lift((3, 6, 0), (self.pointer || kids) && self.fine.open() < 0.3);
         let sign = if paused { 0.0 } else { 1.0 };
         if come <= 0.0 { self.look.rounds = Default::default(); self.look.swap = Spring::at(sign); return; }
         let a = a * come.min(1.0); let dt = self.dt; let far = if kids { 260 } else { 190 };
@@ -982,8 +1005,13 @@ impl App {
                 top = d.y;
             }
         }
-        let x = x.clamp(LEFT + 70, W - LEFT - 70);
-        self.g.pane(box_at(x - 70, top - 62, 140, 50), 25, Color { r: 40, g: 40, b: 46, a: 235 }, a); self.g.print(&clock(t), x, top - 53, 27, true, fade(WHITE, a), 1);
+        // The time, and the chapter it lies in; the pill changes its width softly from one name to the next.
+        let name = crate::fine::chapter(&self.parts.chapters, t).map(|n| self.parts.chapters[n].1.clone()).unwrap_or_default(); let name = self.g.cut(&name, 25, false, 380);
+        let time = clock(t); let wide = self.g.label(&time, 27, true, 0).map_or(0, |t| t.w); let more = if name.is_empty() { 0 } else { self.g.label(&name, 25, false, 0).map_or(0, |t| t.w) + 20 } as f32;
+        let tag = &mut self.fine.tag; if tag.x != more && tag.go(more, self.dt, 20.0, 1.0) { self.moving = true; }
+        let room = tag.x.max(0.0); let all = wide + room as i32; let w = (all + 56).max(140); let x = x.clamp(LEFT + w / 2, W - LEFT - w / 2);
+        self.g.pane(box_at(x - w / 2, top - 62, w, 50), 25, Color { r: 40, g: 40, b: 46, a: 235 }, a); self.g.print(&time, x - all / 2, top - 53, 27, true, fade(WHITE, a), 0);
+        let near = 1.0 - ((room - more).abs() / 60.0).min(1.0); if !name.is_empty() { self.g.print(&name, x - all / 2 + wide + 20, top - 51, 25, false, fade(WHITE, 0.72 * a * near), 0); }
     }
 }
 
@@ -992,9 +1020,20 @@ fn menu_top(foot: Option<i32>, longest: i32, tall: i32) -> i32 { if let Some(f) 
 /// Headings and first row, measured from the top edge of a menu that is `tall` right now.
 fn menu_parts(feet: bool, tall: i32, rows: i32) -> (i32, i32) { if feet { (tall - 76, tall - 88 - rows * 72) } else { (20, 88) } }
 
+/// Which place from the top the entry `at` has, of `shown` in view: on a button the first one is the lowest.
+fn menu_slot(feet: bool, shown: usize, at: f32) -> f32 { if feet { shown as f32 - 1.0 - at } else { at } }
+
 #[cfg(test)]
 mod menu_tests {
-    use super::{menu_parts, menu_top, H};
+    use super::{menu_parts, menu_slot, menu_top, H};
+    #[test]
+    fn the_first_entry_is_next_to_the_headings() {
+        for shown in 1..=6 {
+            let (head, list) = menu_parts(true, 112 + shown as i32 * 72, shown as i32);
+            assert_eq!(list + (menu_slot(true, shown, 0.0) as i32 + 1) * 72, head - 12);
+            assert_eq!(menu_slot(true, shown, shown as f32 - 1.0), 0.0); assert_eq!(menu_slot(false, shown, 0.0), 0.0);
+        }
+    }
     #[test]
     fn headings_hold_still_above_the_button() {
         let at = |rows: i32| { let tall = 112 + rows * 72; let top = menu_top(Some(H - 270), 0, tall); let (head, list) = menu_parts(true, tall, rows); (top, top + head, top + list, top + tall) };

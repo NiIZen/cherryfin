@@ -56,13 +56,11 @@ impl Index {
         l.sort(); l.truncate(60);
         l.into_iter().map(|x| self.items[x.1].clone()).collect()
     }
-    /// For every key whether typing it still leads to a title.
+    /// For every key whether typing it still leads to a title. All of them can be typed all the same: people, episodes and lines
+    /// from films are only known to the server.
     pub fn useful(&self, text: &str, keys: &str) -> Vec<bool> {
         if self.items.is_empty() { return vec![true; keys.chars().count()]; }
-        // Several words, or none of the titles: that may become a sentence from a film, and then every letter counts.
-        let quote = crate::settings::on(crate::settings::K::Quotes) && { let q = fold(text); q.trim().contains(' ') || q.len() > 2 && !(0..self.items.len()).any(|n| self.best(n, &q, false).is_some()) };
         keys.chars().map(|c| match c {
-            _ if quote => true,
             '<' => !text.is_empty(), ' ' if text.is_empty() => false,
             c => { let q = fold(&format!("{text}{c}")); let q = if c == ' ' { fold(text) + " " } else { q }; (0..self.items.len()).any(|n| self.best(n, &q, false).is_some()) }
         }).collect()
@@ -83,6 +81,8 @@ mod tests {
         assert_eq!(index().useful("con", "jax<"), [true, false, false, true]);
         assert_eq!(index().useful("", "cq <"), [true, false, false, false]);
         assert_eq!(index().useful("der", " h"), [true, false]);
-        assert_eq!(index().useful("der h", "x "), [true, true]);
+        assert_eq!(index().useful("der h", "xe "), [false, true, false]);
+        // It goes on after several words, too.
+        assert_eq!(index().useful("herr der ", "arx"), [false, true, false]); assert_eq!(index().useful("herr der ri", "nxe"), [true, false, false]); assert_eq!(index().useful("herr der ringe", " xs"), [true, false, false]);
     }
 }

@@ -1,6 +1,6 @@
 {
   "id": "org.cherryfin.nativetv",
-  "version": "0.9.3",
+  "version": "0.9.8",
   "vendor": "Cherryfin",
   "type": "native",
   "main": "cherryfin-native",

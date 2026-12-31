@@ -61,6 +61,8 @@ pub struct Look {
     /// The button just pressed, squeezed and swinging back.
     pub pop: Spring,
     pub shown: Option<(Menu, usize, Vec<String>)>, pub film: bool,
+    /// The menu stands on its button: headings below, the first entry right above them, the rest upwards.
+    pub feet: bool,
     /// Where the buttons are.
     pub from: [Rect; 8],
     /// Back, pause and on; `swap` is 0 for the play sign and 1 for the pause sign.
@@ -69,7 +71,7 @@ pub struct Look {
 impl Look {
     /// Answers a press of one of the three.
     pub fn tap(&mut self, n: usize) { if n != 1 { self.rounds[n].wind(n as f32 - 1.0, std::time::Instant::now()); } }
-    pub fn new(from: Rect) -> Self { let s = Spring::default(); Look { open: s, row: s, scroll: s, tall: s, tab: s, tab_w: s, slide: s, pop: s, shown: None, film: false, from: [from; 8], rounds: Default::default(), swap: s } }
+    pub fn new(from: Rect) -> Self { let s = Spring::default(); Look { open: s, row: s, scroll: s, tall: s, tab: s, tab_w: s, slide: s, pop: s, shown: None, film: false, feet: false, from: [from; 8], rounds: Default::default(), swap: s } }
 }
 
 #[cfg(test)]

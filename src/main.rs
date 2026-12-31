@@ -1,5 +1,5 @@
 //! Cherryfin Native: a small native Jellyfin client for LG webOS TVs.
-mod lang; mod frost; mod aim; mod strip; mod told; mod warm; mod second; mod quotes; mod scenes; mod know; mod until; mod gaps; mod map; mod cam; mod remote; mod review; mod push; mod together; mod trailer; mod dl; mod find; mod gfx; mod jellyfin; mod kids; mod log; mod login; mod luna; mod motion; mod about; mod discover; mod services; mod surprise; mod web; mod settings; mod mini; mod mkv; mod page; mod phone; mod player; mod ratings; mod subs; mod sync; mod ui;
+mod lang; mod frost; mod aim; mod strip; mod fine; mod told; mod warm; mod second; mod quotes; mod scenes; mod know; mod until; mod gaps; mod map; mod cam; mod remote; mod review; mod push; mod together; mod trailer; mod dl; mod find; mod gfx; mod jellyfin; mod kids; mod log; mod login; mod luna; mod motion; mod about; mod discover; mod services; mod surprise; mod web; mod settings; mod mini; mod mkv; mod page; mod phone; mod player; mod ratings; mod subs; mod sync; mod ui;
 
 use lang::{tf, tr}; use dl::*; use gfx::*; use jellyfin::*; use page::*; use player::{Note, Player};
 use settings::{get, on, K};
@@ -20,7 +20,7 @@ const LOCALE: usize = 11;
 const LONG: Duration = Duration::from_millis(550);
 
 enum Msg { Code(String), SignedIn(String, String), SignedOut, Failed(String), Picture(String, Option<Pixels>), Subs(usize, usize, Result<subs::Subs, String>),
-    Loaded(View, Option<Item>, Vec<Row>), Details(Item), Around(usize, Option<Item>, Parts), Hits(usize, Vec<Item>), Changed, Index(Vec<Item>),
+    Loaded(View, Option<Item>, Vec<Row>), Details(Item), Around(usize, Option<Item>, Parts), Hits(usize, Vec<Item>), Lack(Vec<Item>), Changed, Index(Vec<Item>),
     Open(String), News(sync::News), Admin(bool, String), Stars(String, Vec<ratings::Rating>), Service(usize, Result<discover::Service, String>), Asked(String, Result<(), String>), Rated, Say(String), Cam(usize, Pixels), Trailer(Result<trailer::Found, String>), Remote(Value), Groups(Vec<together::Listed>), Together(String, i64, Box<Item>), Clock(i64), Begin(Box<Item>), Review(Result<Vec<review::Play>, String>), Offers(String, Result<Vec<(String, String)>, String>), Fetched(String, Result<Item, String>), Replaced(String), Servers(Vec<(String, String)>), Server(String, Vec<(Item, bool)>), UseServer(Result<String, String>), Login(Result<(String, String, String), String>), Phone(phone::Cmd),
     Second(usize, usize, Result<subs::Subs, String>), Quotes(String, Vec<Item>), Facts(String, Vec<know::Fact>), Cast(Result<Arc<map::Cast>, String>), Told(String, Option<Vec<(String, String)>>) }
 /// How a picture is prepared: untouched, cut to a card's shape with round corners, blurred, or one tile of a sheet.
@@ -30,7 +30,7 @@ struct Pic { tex: Option<Tex>, used: u64, born: Instant, failed: bool }
 #[derive(Clone, Copy, PartialEq, Debug)]
 enum Hit { Tab(usize), Card(usize, usize), Button(usize), Edge(usize, i32), Key(usize), Found(usize), Act(usize), Row(usize), Letter(usize), Lock, Pad(usize), Pick(usize), Part(usize), Line(usize), Opt(usize), Login(usize), Board(usize, usize), Cam, Shut, Turn(bool), Node(usize), Mini(usize), Ctl(Ctl) }
 #[derive(Clone, Copy, PartialEq, Debug)]
-enum Ctl { Bar, Keep, Back, Toggle, On, Pick(What), Next, Intro }
+enum Ctl { Bar, /** Back to where it was before a jump. */ Return, Keep, Back, Toggle, On, Pick(What), Next, Intro }
 /// What can be chosen for a film, before or while it plays.
 #[derive(Clone, Copy, PartialEq, Debug)]
 enum What { Audio, Subs, Quality, Chapters, Tech, Group,
@@ -155,7 +155,7 @@ struct App {
     /// A film loaded before anybody asked for it, and when the running one was asked for.
     warm: warm::Warm, asked_at: Instant, second: second::Second,
     /// What is said in the films, and the scenes last found for the phone.
-    strip: strip::Strip, told: told::Told, reader: Arc<quotes::Reader>, lines_at: PathBuf, found: (String, Vec<Item>),
+    strip: strip::Strip, fine: fine::Fine, told: told::Told, reader: Arc<quotes::Reader>, lines_at: PathBuf, found: (String, Vec<Item>),
     know: know::Know, map: Option<map::Map>, cast: Option<Arc<map::Cast>>,
 }
 
@@ -254,7 +254,7 @@ impl App {
                 t if t.starts_with("until:") => self.until_open(t[6..].parse().ok()),
                 "calendar" => self.push(View::Calendar, tr("Kalender")), "together" => self.group_open(), "review" => self.review_open(),
                 _ if self.services.0[discover::SEERR].is_none() => self.say(tr("Dafür Seerr verbinden: Einstellungen, Entdecken")),
-                _ => { self.go_tab(SEARCH); self.on_tabs = false; self.say(tr("Tippe einen Titel. Was dir fehlt, steht hinter deinen Treffern")); }
+                _ => { let from = self.tab; self.go_tab(SEARCH); self.on_tabs = false; self.search.clear(); self.search.wish = Some(from); self.show_hits(); self.lack_load(); }
             },
             Kind::Wish => { let mut a = if i.asked == 0 { vec![Act::Wish] } else { vec![] }; if i.has_trailer() { a.push(Act::Trailer); } a.push(Act::Info); self.context = Some((i, a, 0)); self.context_at = Instant::now(); }
             Kind::Soon if !i.poster_of.is_empty() => { let t = i.title.clone(); self.push(View::Detail(i.poster_of), &t); }
@@ -366,7 +366,7 @@ impl App {
             Msg::Changed => self.reload(), Msg::Rated => log!("rated"),
             Msg::Service(n, r) => self.form_done(n, r),
             Msg::Asked(id, r) => match r {
-                Ok(()) => { log!("asked for a title"); for i in self.items_mut() { if i.id == id { i.asked = 3; } } for i in &mut self.search.hits { if i.id == id { i.asked = 3; } } self.say(tr("Angefragt. Seerr kümmert sich darum")); }
+                Ok(()) => { log!("asked for a title"); for i in self.items_mut() { if i.id == id { i.asked = 3; } } for i in self.search.hits.iter_mut().chain(&mut self.search.lack) { if i.id == id { i.asked = 3; } } self.say(tr("Angefragt. Seerr kümmert sich darum")); }
                 Err(e) => { log!("Seerr: {e}"); self.say(&e); }
             },
             Msg::Offers(id, l) => if self.subject().is_some_and(|i| i.id == id) && self.menu.is_some_and(|m| m.what == What::Fetch) {
@@ -396,13 +396,19 @@ impl App {
                 if i.source.is_empty() { self.notice = "Keine Videodatei gefunden".into(); } else { self.play(i, None, None); }
             },
             Msg::Around(g, n, p) => if g == self.generation && self.player.is_some() { log!("next episode: {}, {p:?}, previews: {:?}", n.is_some(), self.player.as_ref().and_then(|p| p.item.trick.clone())); self.next = n; self.parts = p; },
+            Msg::Lack(l) => { log!("missing parts: {}", l.len()); let new = l.len() != self.search.lack.len(); self.search.lack = l; if new && self.search.wish.is_some() && self.search.text.trim().is_empty() { self.show_hits(); } }
+            Msg::Hits(serial, h) if self.search.wish.is_some() => { log!("wishes: {} hits", h.len()); if serial == self.search.serial {
+                let (have, l): (Vec<_>, Vec<_>) = h.into_iter().partition(|i| i.asked == discover::HERE || discover::owned(&self.index.items, i).is_some());
+                self.search.results(serial, l); self.search.have = have.into_iter().map(|i| i.title).collect(); self.notice.clear();
+            } }
             Msg::Hits(serial, h) => { log!("search: {} hits", h.len()); if serial == self.search.serial {
                 let old = self.search.hit.and_then(|n| self.search.hits.get(n)).map(|i| i.id.clone());
                 // Titles first, then people, then episodes.
                 let mut l = self.search.hits.clone(); l.retain(|i| !matches!(i.kind, Kind::Episode | Kind::Person)); for i in h { if !l.iter().any(|x| x.id == i.id) && (i.kind != Kind::Wish || discover::owned(&self.index.items, &i).is_none()) { l.push(i); } } l.sort_by_key(|i| match i.kind { Kind::Scene => 1, Kind::Wish => 2, _ => 0 });
-                if !l.is_empty() {
+                let own: Vec<_> = l.iter().filter(|i| !matches!(i.kind, Kind::Wish | Kind::Scene)).cloned().collect();
+                if !own.is_empty() {
                     // Names of people and episodes keep their keys lit as well.
-                    let more = find::Index::new(l.clone()).useful(&self.search.text, keys());
+                    let more = find::Index::new(own).useful(&self.search.text, keys());
                     for (a, b) in self.search.useful.iter_mut().zip(more) { *a |= b; }
                 }
                 self.search.results(serial, l); self.search.hit = old.and_then(|id| self.search.hits.iter().position(|i| i.id == id)); self.notice.clear();
@@ -439,6 +445,11 @@ impl App {
     /// Shows what the library itself answers, at once; the server adds people and episodes a little later.
     fn show_hits(&mut self) {
         let text = self.search.text.clone();
+        if self.search.wish.is_some() {
+            // The library has no say here; what was found last stays until the answer comes.
+            self.search.useful = vec![]; self.search.have.clear(); let l = if text.trim().is_empty() { self.search.lack.iter().filter(|i| i.asked == 0).cloned().collect() } else { std::mem::take(&mut self.search.hits) };
+            let serial = self.search.serial; self.search.results(serial, l); self.search.searched = false; return;
+        }
         self.search.useful = self.index.useful(&text, keys());
         let l = if text.trim().is_empty() {
             let recent: Vec<String> = self.prefs["recent"].as_array().into_iter().flatten().filter_map(|v| v.as_str().map(String::from)).collect();
@@ -486,7 +497,7 @@ impl App {
             self.finish(); self.mini = None;
         }
         self.bar = None; self.calm = false;
-        self.asked_at = Instant::now(); self.stamp += 1; self.next = None; self.parts = Parts::default(); self.offer_hidden = false; self.cut_hidden = -1; self.context = None; self.press = None;
+        self.asked_at = Instant::now(); self.stamp += 1; self.next = None; self.parts = Parts::default(); self.fine.clear(); self.offer_hidden = false; self.cut_hidden = -1; self.context = None; self.press = None;
         let (audio, liked) = self.tracks(&item); item.default_audio = audio;
         if item.resume_ms > 0 { item.resume_ms = (item.resume_ms - get(K::Resume) as i64 * 1000).max(0); }
         let level = if url.is_none() { self.wanted_level(&item).or(self.rescued.get(&item.id).copied()).or(self.spare).or((item.doubled && on(K::Rescue) && self.signed_in).then_some(REPACK)) } else { None };
@@ -712,7 +723,7 @@ impl App {
     }
     fn finish(&mut self) {
         self.report("/Stopped");
-        self.menu = None; self.clear_subs();
+        self.menu = None; self.fine.clear(); self.clear_subs();
         if let Some(mut p) = self.player.take() {
             p.stop(self.g.sdl, &self.luna);
             if p.level.is_some() { let (c, s) = (self.client.clone(), p.session.clone()); thread::spawn(move || c.stop_converting(&s)); }
@@ -850,6 +861,8 @@ impl App {
             if k == Key::Back { return self.cam_close(true); }
             if k == Key::Ok && held && self.menu.is_none() && self.player.as_ref().is_some_and(|p| p.paused) { if let Some(c) = &mut self.cam { c.held = false; } return self.pause(false); }
         }
+        // Any key lets go of the seek bar; Back does nothing else then.
+        if self.fine.drop() && k == Key::Back { return; }
         if self.pairing.take().is_some() { return; }
         if self.pin.is_some() { return self.pin_key(k); }
         if self.review.is_some() && !self.full() { return self.review_key(k); }
@@ -880,7 +893,8 @@ impl App {
             match k {
                 Key::Left if m.what == What::Rate => self.menu = go((m.at + len - 1) % len), Key::Right if m.what == What::Rate => self.menu = go((m.at + 1) % len),
                 Key::Up | Key::Down if m.what == What::Rate => {}
-                Key::Up => self.menu = go((m.at + len - 1) % len), Key::Down => self.menu = go((m.at + 1) % len),
+                // The list may run upwards from the headings.
+                Key::Up | Key::Down => self.menu = go((m.at + if (k == Key::Down) != self.look.feet { 1 } else { len - 1 }) % len),
                 Key::Ok => self.pick_row(m.at),
                 Key::Back | Key::Left | Key::Right if matches!(m.what, What::Fetch | What::Second) => self.open_menu(What::Subs),
                 // The lists lie side by side.
@@ -920,6 +934,7 @@ impl App {
             let asked = self.leaving.is_some_and(|t| t.elapsed() < Duration::from_secs(4));
             self.notice.clear(); self.focus_at = Instant::now();
             if !self.over.is_empty() { self.keep(false); self.over.pop(); self.page_at = Instant::now(); }
+            else if let Some(from) = self.search.wish.filter(|_| self.searching()) { self.go_tab(from); self.on_tabs = false; }
             else if self.on_tabs && self.tab == 0 { if asked || !on(K::Leave) { self.quit = true; } else { self.leaving = Some(Instant::now()); self.notice = tr("Noch einmal Zurück beendet die App").into(); self.note_at = Some(Instant::now()); } }
             else if self.on_tabs { self.go_tab(0); }
             else { if let Some(p) = self.page_mut() { p.top(); } self.on_tabs = true; self.tab_at = self.tab; }
@@ -980,6 +995,7 @@ impl App {
         self.osd = Instant::now(); None
     }
     fn go_tab(&mut self, n: usize) {
+        if self.search.wish.take().is_some() { self.search.clear(); self.search.hits.clear(); self.search.have.clear(); }
         if n != self.tab {
             self.keep(true); let at = |t| ORDER.iter().position(|x| *x == t); let now = Instant::now();
             self.side = (now, if at(n) > at(self.tab) { 1.0 } else { -1.0 }); self.tab = n; self.page_at = now; self.focus_at = now; self.notice.clear();
@@ -993,6 +1009,7 @@ impl App {
     fn on_motion(&mut self, x: i32, y: i32) {
         self.mouse = (x, y); self.pointer = true; self.dirty = true;
         if self.full() { self.osd = Instant::now(); self.calm = false; }
+        if self.fine_motion() { return; }
         self.hover = self.hit();
         // Off the bar again without opening anything: the mark goes back to the open tab.
         if !matches!(self.hover, Some(Hit::Tab(_))) { self.aim.off(); if self.on_tabs { self.tab_at = self.tab; } }
@@ -1029,12 +1046,14 @@ impl App {
             // What lies under the pointer may have rolled on since it last moved.
             let (x, y) = self.mouse; self.on_motion(x, y);
             self.pressed = self.hit(); if matches!(self.pressed, Some(Hit::Letter(_))) { return self.strip_press(); }
+            if self.pressed == Some(Hit::Ctl(Ctl::Bar)) { return self.fine_press(); }
             self.press = matches!(self.pressed, Some(Hit::Card(..) | Hit::Found(_))).then(Instant::now);
             // Beside an open menu: close it.
             if self.pressed.is_none() { if self.pin.is_some() { self.pin = None; } else if self.context.is_some() { self.context = None; } else if self.sheet.on { self.sheet.on = false; } else if self.menu.is_some() { self.menu = None; } else if self.panel.pick.is_some() { self.panel.pick = None; } else if self.full() { self.osd = Instant::now(); } }
             return;
         }
         self.press = None; if std::mem::take(&mut self.strip.drag) { let (x, y) = self.mouse; self.pressed = None; return self.on_motion(x, y); }
+        if self.fine_release() { let (x, y) = self.mouse; self.pressed = None; return self.on_motion(x, y); }
         let Some(h) = self.pressed.take().filter(|h| self.hit() == Some(*h)) else { return };
         match h {
             Hit::Tab(n) => self.go_tab(n),
@@ -1051,7 +1070,8 @@ impl App {
                 Ctl::Pick(w) => self.open_menu(w), Ctl::Keep => { self.toggle_scene(); self.osd = Instant::now(); } Ctl::Next => self.play_next(), Ctl::Intro => self.skip_intro(),
                 Ctl::Back => self.on_key(Key::Left), Ctl::On => self.on_key(Key::Right),
                 Ctl::Toggle => { let k = if self.player.as_ref().is_some_and(|p| p.paused) { Key::Play } else { Key::Pause }; self.on_key(k); }
-                Ctl::Bar => if let Some(p) = &mut self.player { if p.dur > 0 { let t = (self.mouse.0 - LEFT).clamp(0, WIDE) as i64 * p.dur / WIDE as i64; p.go(t); } },
+                Ctl::Return => self.fine_back(),
+                Ctl::Bar => if let Some(dur) = self.player.as_ref().map(|p| p.dur).filter(|d| *d > 0) { self.fine_go((self.mouse.0 - LEFT).clamp(0, WIDE) as i64 * dur / WIDE as i64); },
             } }
             Hit::Lock | Hit::Node(_) | Hit::Pad(_) | Hit::Pick(_) | Hit::Card(..) | Hit::Button(_) | Hit::Key(_) | Hit::Found(_) | Hit::Act(_) | Hit::Line(_) | Hit::Opt(_) | Hit::Login(_) | Hit::Board(..) => self.on_key(Key::Ok),
         }
@@ -1131,9 +1151,11 @@ impl App {
         self.search_at = None;
         let (n, text) = (self.search.serial, self.search.text.clone());
         if text.trim().is_empty() { return; }
-        let (sv, dir) = (self.services.clone(), self.lines_at.clone()); self.fetch(move |c| thread::scope(|t| { let more = t.spawn(|| discover::find(&sv, &text)); let mut h = c.search(&text)?; h.extend(more.join().unwrap_or_default()); if on(K::Quotes) && quotes::is_quote(&text) { h.extend(quotes::find(&dir, &text)); } Ok(Msg::Hits(n, h)) }));
+        let (sv, dir) = (self.services.clone(), self.lines_at.clone());
+        if self.search.wish.is_some() { return self.fetch(move |_| Ok(Msg::Hits(n, discover::find(&sv, &text, true)))); }
+        self.fetch(move |c| thread::scope(|t| { let more = t.spawn(|| discover::find(&sv, &text, false)); let mut h = c.search(&text)?; h.extend(more.join().unwrap_or_default()); if on(K::Quotes) && quotes::is_quote(&text) { h.extend(quotes::find(&dir, &text)); } Ok(Msg::Hits(n, h)) }));
     }
-    fn osd_visible(&self) -> bool { self.film().is_some_and(|p| p.paused && !self.calm || self.bar.is_some() || p.busy() || p.scrubbing() || self.menu.is_some() || self.osd.elapsed() < Duration::from_secs(get(K::Osd) as u64)) }
+    fn osd_visible(&self) -> bool { self.film().is_some_and(|p| p.paused && !self.calm || self.bar.is_some() || p.busy() || p.scrubbing() || self.menu.is_some() || self.fine.held().is_some() || self.osd.elapsed() < Duration::from_secs(get(K::Osd) as u64)) }
 
     /// Moves scrolling toward its target; true while anything still moves.
     fn animate(&mut self) -> bool {
@@ -1206,7 +1228,7 @@ fn run() -> Result<(), String> {
         pics: HashMap::new(), ready: VecDeque::new(), jobs, tick: 0, dt: 0.0, moving: false, lifts: HashMap::new(), pill: Default::default(), sheet: Default::default(), hero: (String::new(), now), back: Default::default(), back_at: now, thumb: String::new(),
         player: None, generation: 0, osd: now, reported: now, play_session: String::new(),
         stamp: std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0), next: None, parts: Parts::default(), stars: HashMap::new(), rescued: HashMap::new(), spare: match args["rescue"].as_i64() { Some(1) => Some(REPACK), Some(2) => Some(Level { w: 1920, h: 1080, mbit: 6 }), _ => None }, hint: None, osd_tick: 0, tech: false, offers: None, offer_hidden: false, cut_hidden: -1, alone: 0, sleep: None, panel: Default::default(), view: Default::default(), me: String::new(), hz: 0, minute: 0, leaving: None,
-        bar: None, calm: false, mini: None, edge: None, strip: Default::default(), rest: false, left: None, news: None, note_at: None, added: 0, admin: false, services: discover::Services::load(&data.join(services_name)), told: told::Told::load(data.join(if test.is_some() { "test-texts.json" } else { "texts.json" })), services_at: data.join(services_name), form: None, surprise: None, pin: None, pin_wrong: 0, pin_wait: None, pin_then: false, cam: None, cam_turn: 0, pairing: None, review: None, group: None, groups: None, group_want: None, offset: 0, clock_at: None, linked: false, push: Default::default(), warm: Default::default(), asked_at: now, second: Default::default(), reader: Default::default(), lines_at: data.join(if test.is_some() { "test-lines" } else { "lines" }), found: Default::default(), know: Default::default(), map: None, cast: None, quit: false, dirty: true, menu: None, look: motion::Look::new(Rect { x: W - LEFT - 76, y: H - 240, w: 76, h: 76 }), subs: None, sub_note: None, sub_key: None, sub_drawn: Drawn::Text(vec![]), picks: HashMap::new(), quality: HashMap::new(), quiet: args["quiet"] == true };
+        bar: None, calm: false, mini: None, edge: None, strip: Default::default(), fine: Default::default(), rest: false, left: None, news: None, note_at: None, added: 0, admin: false, services: discover::Services::load(&data.join(services_name)), told: told::Told::load(data.join(if test.is_some() { "test-texts.json" } else { "texts.json" })), services_at: data.join(services_name), form: None, surprise: None, pin: None, pin_wrong: 0, pin_wait: None, pin_then: false, cam: None, cam_turn: 0, pairing: None, review: None, group: None, groups: None, group_want: None, offset: 0, clock_at: None, linked: false, push: Default::default(), warm: Default::default(), asked_at: now, second: Default::default(), reader: Default::default(), lines_at: data.join(if test.is_some() { "test-lines" } else { "lines" }), found: Default::default(), know: Default::default(), map: None, cast: None, quit: false, dirty: true, menu: None, look: motion::Look::new(Rect { x: W - LEFT - 76, y: H - 240, w: 76, h: 76 }), subs: None, sub_note: None, sub_key: None, sub_drawn: Drawn::Text(vec![]), picks: HashMap::new(), quality: HashMap::new(), quiet: args["quiet"] == true };
     let mut hz = 0; unsafe { (sdl.SDL_webOSGetRefreshRate)(&mut hz); }
     settings::set_kids(app.prefs["kids"] == true && app.prefs["pin"].is_object()); app.renew();
     app.hz = hz; app.tab = Some(match get(K::First) { 6 => SEARCH, 9 => 6, n => n as usize }).filter(|n| App::tab_shown(*n) && !settings::kids()).unwrap_or(0); app.tab_at = app.tab;

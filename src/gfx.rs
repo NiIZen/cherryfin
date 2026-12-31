@@ -309,6 +309,8 @@ impl Gfx {
         self.alpha(t, alpha);
         (self.sdl.SDL_RenderCopyF)(self.r, t.t, std::ptr::null(), &self.map(dst));
     } }
+    /// A white texture in some colour.
+    pub fn stain(&self, t: Tex, d: Rect, c: Color) { unsafe { (self.sdl.SDL_SetTextureColorMod)(t.t, c.r, c.g, c.b); } self.tex(t, d, c.a as f32 / 255.0); }
     /// Limits drawing to a box; `None` lifts it.
     pub fn clip(&self, d: Option<Rect>) { unsafe { (self.sdl.SDL_RenderSetClipRect)(self.r, d.as_ref().map_or(std::ptr::null(), |d| d)); } }
     pub fn fade_right_from(&self, x: i32, w: i32, a: f32) { self.tex(self.fade_x, Rect { x, y: 0, w, h: H }, a) }
@@ -433,6 +435,11 @@ impl Gfx {
         unsafe { (self.sdl.SDL_SetTextureColorMod)(t.t, c.r, c.g, c.b); }
         self.tex(t, Rect { x: x - t.w * align / 2, y, w: t.w, h: t.h }, c.a as f32 / 255.0);
         t.w
+    }
+    /// Text that lies on a film: a fine dark edge keeps it readable on bright pictures.
+    pub fn print_over(&mut self, s: &str, x: i32, y: i32, size: i32, bold: bool, c: Color, align: i32) -> i32 {
+        for (dx, dy, k) in [(0, 2, 5), (1, 1, 4), (-1, 1, 4)] { self.print(s, x + dx, y + dy, size, bold, shade((c.a as u32 * k / 10) as u8), align); }
+        self.print(s, x, y, size, bold, c, align)
     }
     /// Wrapped text in full; returns its height. Without a colour it only measures.
     pub fn block(&mut self, s: &str, x: i32, y: i32, size: i32, width: i32, c: Option<Color>) -> i32 {

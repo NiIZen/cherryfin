@@ -250,13 +250,28 @@ pub const HIT_COLS: usize = 5;
 pub const HIT_PITCH: i32 = 380;
 
 #[derive(Default)]
-pub struct Search { pub text: String, pub key: usize, pub hits: Vec<Item>, pub hit: Option<usize>, pub scroll: f32, speed: f32, pub serial: usize, pub searched: bool, pub useful: Vec<bool> }
+pub struct Search { pub text: String, pub key: usize, pub hits: Vec<Item>, pub hit: Option<usize>, pub scroll: f32, speed: f32, pub serial: usize, pub searched: bool, pub useful: Vec<bool>,
+    /// Only for titles to be requested: the tab to go back to, and what turned out to be in the library already.
+    pub wish: Option<usize>, pub have: Vec<String>,
+    /// Missing parts of the own film series: offered there before anything is typed.
+    pub lack: Vec<Item>, pub lack_at: Option<std::time::Instant> }
+/// The button in the search line that empties it; above the keys.
+pub const CLEAR: usize = 99;
 #[derive(PartialEq, Debug)]
 pub enum Did { Nothing, Moved, Typed, Open, Leave }
 
 impl Search {
+    pub fn clear(&mut self) { self.text.clear(); self.key = 0; self.hit = None; self.serial += 1; }
     pub fn step(&mut self, k: Key) -> Did {
         let n = keys().chars().count();
+        if self.key == CLEAR && self.text.is_empty() { self.key = 0; }
+        if self.key == CLEAR && self.hit.is_none() {
+            match k {
+                Key::Ok => { self.clear(); return Did::Typed; }
+                Key::Up => return Did::Leave, Key::Down | Key::Left => { self.key = KEY_COLS - 1; return Did::Moved; }
+                Key::Right if !self.hits.is_empty() => { self.hit = Some(0); return Did::Moved; } _ => return Did::Nothing,
+            }
+        }
         if let Some(h) = self.hit {
             match k {
                 Key::Left if h % HIT_COLS == 0 => self.hit = None,
@@ -275,6 +290,7 @@ impl Search {
             Key::Right if self.key % KEY_COLS + 1 < KEY_COLS => self.key += 1,
             Key::Right if !self.hits.is_empty() => { self.hit = Some(((self.scroll / HIT_PITCH as f32).round() as usize * HIT_COLS).min(self.hits.len() - 1)); }
             Key::Up if self.key >= KEY_COLS => self.key -= KEY_COLS,
+            Key::Up if !self.text.is_empty() => self.key = CLEAR,
             Key::Up => return Did::Leave,
             Key::Down if self.key + KEY_COLS < n => self.key += KEY_COLS,
             Key::Ok => {
@@ -373,5 +389,8 @@ mod tests {
         s.step(Key::Left); s.step(Key::Left); assert_eq!(s.hit, None);
         assert_eq!(Search::default().step(Key::Up), Did::Leave);
         s.key = 41; s.step(Key::Ok); assert_eq!(s.text, ""); assert_eq!(s.step(Key::Ok), Did::Nothing);
+        // Above the keys lies the button that empties the line, but only if there is something in it.
+        s.key = 2; s.step(Key::Ok); s.step(Key::Ok); assert_eq!(s.step(Key::Up), Did::Moved); assert_eq!((s.text.as_str(), s.key), ("cc", CLEAR));
+        s.step(Key::Down); assert_eq!(s.key, KEY_COLS - 1); s.step(Key::Up); assert_eq!(s.step(Key::Ok), Did::Typed); assert_eq!(s.text, ""); assert_eq!(s.step(Key::Up), Did::Leave);
     }
 }

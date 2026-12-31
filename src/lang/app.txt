@@ -257,7 +257,6 @@ Szenen|Scenes|Scènes|Escenas|Scene|Scènes
 Im Internet suchen …|Search the internet …|Chercher sur Internet …|Buscar en Internet …|Cerca su Internet …|Zoeken op internet …
 Zweiter Untertitel …|Second subtitle …|Deuxième sous-titre …|Segundo subtítulo …|Secondo sottotitolo …|Tweede ondertitel …
 Dafür Seerr verbinden: Einstellungen, Entdecken|Connect Seerr for this: Settings, Discover|Connectez d’abord Seerr : Réglages, Découvrir|Conecta Seerr para esto: Ajustes, Descubrir|Serve Seerr: Impostazioni, Scopri|Verbind hiervoor Seerr: Instellingen, Ontdekken
-Tippe einen Titel. Was dir fehlt, steht hinter deinen Treffern|Type a title. What you do not have follows your matches|Tapez un titre. Ce qui vous manque suit vos résultats|Escribe un título. Lo que te falta va detrás de tus resultados|Scrivi un titolo. Ciò che ti manca segue i tuoi risultati|Typ een titel. Wat je mist staat achter je resultaten
 Startet gleich bei allen …|Starting for everyone …|Démarrage pour tout le monde …|Empieza enseguida para todos …|Tra poco parte per tutti …|Start zo bij iedereen …
 Lade …|Loading …|Chargement …|Cargando …|Caricamento …|Laden …
 Lädt …|Loading …|Chargement …|Cargando …|Caricamento …|Laden …
@@ -531,3 +530,13 @@ Ganz unten Runter drücken: zum Film|Press Down at the very bottom: to the movie
 Anhalten|Pause|Mettre en pause|Pausar|Metti in pausa|Pauzeren
 Ton, Untertitel, Qualität|Audio, subtitles, quality|Audio, sous-titres, qualité|Audio, subtítulos, calidad|Audio, sottotitoli, qualità|Audio, ondertitels, kwaliteit
 Klick entfernt die Bewertung|Click to remove the rating|Cliquez pour retirer la note|Haz clic para quitar la valoración|Clic per togliere la valutazione|Klik om de beoordeling te wissen
+Zurück zu {}|Back to {}|Retour à {}|Volver a {}|Torna a {}|Terug naar {}
+OK halten und hochziehen: genauer|Hold OK and pull up: finer|Maintenez OK et tirez vers le haut : plus précis|Mantén OK y tira hacia arriba: más preciso|Tieni premuto OK e trascina in alto: più preciso|OK ingedrukt houden en omhoog trekken: nauwkeuriger
+Was fehlt dir?|What is missing?|Que vous manque-t-il ?|¿Qué te falta?|Che cosa ti manca?|Wat mis je?
+Hell: führt zu einem Titel. Alle Tasten gehen.|Bright: leads to a title. All keys work.|Clair : mène à un titre. Toutes actives.|Claro: lleva a un título. Todas funcionan.|Chiaro: porta a un titolo. Tutti attivi.|Licht: leidt naar een titel. Alles werkt.
+Schon in deiner Bibliothek: {}|Already in your library: {}|Déjà dans votre bibliothèque : {}|Ya en tu biblioteca: {}|Già nella tua libreria: {}|Al in je bibliotheek: {}
+Welcher Film oder welche Serie fehlt dir?|Which movie or series are you missing?|Quel film ou quelle série vous manque ?|¿Qué película o serie te falta?|Quale film o serie ti manca?|Welke film of serie mis je?
+Hier erscheint nur, was du noch nicht hast. OK auf einem Titel fragt ihn bei Seerr an.|Only what you do not have yet shows up here. OK on a title requests it on Seerr.|Seul ce que vous n’avez pas encore apparaît ici. OK sur un titre le demande sur Seerr.|Aquí solo aparece lo que aún no tienes. OK en un título lo pide en Seerr.|Qui appare solo ciò che non hai ancora. OK su un titolo lo richiede su Seerr.|Hier verschijnt alleen wat je nog niet hebt. OK op een titel vraagt hem aan bij Seerr.
+Wird gesucht …|Searching …|Recherche …|Buscando …|Ricerca …|Zoeken …
+Das hast du schon|You already have that|Vous l’avez déjà|Ya lo tienes|Ce l’hai già|Dat heb je al
+Das fehlt in deinen Filmreihen. Tippe, um etwas anderes zu suchen.|Missing from your film series. Type to search for something else.|Il manque ceci à vos sagas. Tapez pour chercher autre chose.|Falta en tus sagas. Escribe para buscar otra cosa.|Manca nelle tue saghe. Scrivi per cercare altro.|Dit ontbreekt in je filmreeksen. Typ om iets anders te zoeken.
