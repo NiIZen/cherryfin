@@ -3,6 +3,8 @@ use std::{ops::{Add, AddAssign, Sub, SubAssign}, sync::atomic::{AtomicBool, Atom
 static AT: AtomicU64 = AtomicU64::new(1_000_000_000_000);
 pub static REEL: AtomicBool = AtomicBool::new(false);
 pub fn reel() -> bool { REEL.load(Relaxed) }
+/// A camera picture is wanted: no more recording, the clock runs by itself from now on.
+pub fn free() { if REEL.swap(false, Relaxed) { std::thread::spawn(|| { let (from, t) = (AT.load(Relaxed), std::time::Instant::now()); loop { AT.store(from + t.elapsed().as_micros() as u64, Relaxed); std::thread::sleep(Duration::from_millis(2)); } }); } }
 pub fn step(us: u64) { AT.fetch_add(us, Relaxed); }
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug, Hash)]
 pub struct Instant(u64);

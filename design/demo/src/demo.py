@@ -19,8 +19,8 @@ def ids(x): return {'ProviderIds': {'Tmdb': str(5000 + int(x['id'][1:])), **({'T
 def seerr(p, q):
     f = lambda w: {'id': 8000 + int(w['id'][2:]), 'mediaType': 'movie', 'title': w['title'], 'overview': w['text'], 'releaseDate': f"{w['year']}-05-01", 'posterPath': f"/P-{w['id']}.jpg"}
     if p.endswith('/auth/me'): return {'id': 1}
-    here = 5 if time.time() - BORN > READY else 3
-    if p.endswith('/request'): return {'results': [{'type': 'movie', 'status': 2, 'media': {'tmdbId': 8005, 'status': here}}]}
+    here = 5 if HERE_NOW or time.time() - BORN > READY else 3
+    if p.endswith('/request'): return {'results': [] if READY > 1e8 and not ASKED else [{'type': 'movie', 'status': 2, 'media': {'tmdbId': 8005, 'status': here}}]}
     if p.endswith('/movie/8005'): return f(WISH[5]) | {'mediaInfo': {'status': here}}
     if '/collection/' in p: k = WISH[int(p.rsplit('/', 1)[1]) - 100]; o = MAP[k['of']]; return {'name': o['title'] + ' Collection', 'parts': [{'id': 5000 + int(o['id'][1:]), 'mediaType': 'movie', 'title': o['title'], 'releaseDate': f"{o['year']}-05-01"}, f(k)]}
     if p.endswith('/search'):
@@ -70,6 +70,10 @@ def tvmaze(p):
     if p.endswith('/seasons'): return [{'number': n, 'premiereDate': ON(START) if n == 3 else '2024-01-01'} for n in (1, 2, 3)]
     return [{'season': 3, 'number': n, 'name': t, 'airdate': ON(START + 7 * (n - 1)), 'image': {'medium': f'{ME}/poster/still{n}.jpg'}, 'summary': TEXT[n % 4]} for n, t in enumerate(('Back to the Pier', 'The Third Signal', 'High Water', 'A Light in the Fog', 'The Keeper'), 1)]
 ME = os.environ.get('ME', ''); BORN, READY, QUICK = time.time(), float(os.environ.get('READY', 1e9)), []  # READY: seconds until the requested film has arrived
+ASKED, HERE_NOW = [], []  # without READY: something was requested, and GET /arrive lets it come
+# What the others are in the middle of: title and share seen
+OWN = {'u2': [('m9', 40), ('m30', 70), ('x7', 30), ('m19', 55), ('m42', 20)], 'u3': [('m47', 35), ('x13', 60), ('m15', 25), ('m8', 80), ('m27', 45)]}
+def resume(i, k): o = movie(MAP[i]) if i[0] == 'm' else episode(i, 1, 4); return o | {'UserData': {'PlaybackPositionTicks': int(MAP[i]['mins'] * MIN * k / 100), 'PlayedPercentage': k, 'Played': False}}
 def image(path, q):
     if path in CACHE: return CACHE[path]
     _, _, i, _, kind = path.split('/')[:5]; w, h = int(q.get('fillWidth', ['400'])[0]), int(q.get('fillHeight', ['600'])[0])
@@ -102,6 +106,9 @@ class H(http.server.BaseHTTPRequestHandler):
         if path == '/System/Info/Public': return self.out({'ServerName': 'Living Room', 'Version': '10.11.0'})
         if path == '/Users/Public': return self.out([user(i) for i in USERS])
         if path == '/Users/Me': return self.out(user(next((i for i in USERS if f'token-{i}' in (self.headers.get('Authorization') or '')), 'u1')) | {'Policy': {'IsAdministrator': True}})
+        who = next((i for i in USERS if f'token-{i}' in (self.headers.get('Authorization') or '')), 'u1')
+        if path == '/arrive': HERE_NOW.append(1); return self.out({})
+        if path == '/UserItems/Resume' and who in OWN: return L([resume(*x) for x in OWN[who]])
         if path == '/UserItems/Resume': return L([movie(MAP['m1']), episode('x0', 1, 4), movie(MAP['m28']), episode('x5', 2, 1), movie(MAP['m38']), movie(MAP['m23'])])
         if path == '/Shows/NextUp': return L([episode('x1', 1, 4), episode('x2', 1, 4), episode('x13', 1, 4), episode('x4', 1, 4), episode('x7', 1, 4)])
         if path.startswith('/Shows/') and path.endswith('/Episodes'):
@@ -145,6 +152,7 @@ class H(http.server.BaseHTTPRequestHandler):
         b = self.rfile.read(int(self.headers.get('Content-Length') or 0))
         if self.path == '/QuickConnect/Initiate': return self.out({'Code': '482915', 'Secret': 'mock'})
         if 'Authenticate' in self.path: i = next((i for i in USERS if b and USERS[i][0] == json.loads(b).get('Username')), 'u1'); return self.out({'AccessToken': f'token-{i}', 'User': {'Id': i, 'Name': USERS[i][0]}})
+        if self.path.endswith('/request'): ASKED.append(1)
         if self.path.startswith(('/UserPlayedItems', '/UserFavoriteItems')): return self.mark(True)
         self.out([] if 'RemoteSearch' in self.path else {})
     def log_message(self, *a): pass

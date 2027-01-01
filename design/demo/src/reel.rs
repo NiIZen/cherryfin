@@ -46,7 +46,7 @@ impl App {
                 "press" => self.on_click(true), "release" => self.on_click(false),
                 "wheel" => self.on_wheel(a[2].as_i64().unwrap_or(-1) as i32),
                 "tab" => { self.over.clear(); self.go_tab(a[2].as_u64().unwrap_or(0) as usize); self.on_tabs = false; }
-                "set" => settings::load(&a[2]),
+                "set" => settings::load(&a[2]), "id" => self.on_msg(crate::Msg::Open(s)), "arrive" => { let _ = ureq::get(&format!("{}/arrive", self.client.server)).call(); self.ready_soon(); }
                 "film" => self.reel_film(), "context" => self.open_context(), "close" => { self.surprise = None; self.review = None; self.map = None; self.over.clear(); } "review" => self.review_open(), "kids" => { settings::set_kids(true); self.over.clear(); self.tab = 0; self.tab_at = 0; self.renew(); self.show_tab(); self.on_tabs = false; } "top" => { if let Some(p) = self.page_mut() { p.top(); } }
                 "open" => { let i = self.items_mut().find(|i| i.title == s).cloned(); match i { Some(i) => self.open(i, false), None => log!("reel: no {s}") } }
                 "map" => { let i = self.over.last().and_then(|p| p.head.clone()); self.map_open(i); }

@@ -13,7 +13,7 @@ The app was written entirely by Claude Code.
 
 [![Demo video](docs/demo.webp)](docs/demo.mp4)
 
-*Click the preview for the full video (recorded with 0.9.8). All movies, shows, people and ratings in it and in the pictures are invented; the artwork was drawn for this demo.*
+*Click the preview for the full video. All movies, shows, people and ratings in it and in the pictures are invented; the artwork was drawn for this demo.*
 
 ## Special features
 

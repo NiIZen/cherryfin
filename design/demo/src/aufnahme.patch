@@ -8,7 +8,7 @@
  
 --- a/src/cam.rs
 +++ b/src/cam.rs
-@@ -5,3 +5,4 @@ use crate::{dl::*, gfx::*, log, settings::{get, on, K}, ui::*, App, Hit, Msg};
+@@ -5,3 +5,4 @@
  use serde_json::Value;
 -use std::{io::Read, net::Ipv4Addr, sync::{atomic::{AtomicBool, Ordering}, Arc}, thread, time::{Duration, Instant}};
 +use std::{io::Read, net::Ipv4Addr, sync::{atomic::{AtomicBool, Ordering}, Arc}, thread, time::Duration};
@@ -16,14 +16,14 @@
  
 --- a/src/discover.rs
 +++ b/src/discover.rs
-@@ -131,3 +131,3 @@ pub fn from_seerr(v: &Value, tv: bool) -> Item {
+@@ -131,3 +131,3 @@
      let date = if tv { s(v, "firstAirDate") } else { s(v, "releaseDate") };
 -    let p = v["posterPath"].as_str().map(|p| format!("http://image.tmdb.org/t/p/w342{p}")).unwrap_or_default();
 +    let p = v["posterPath"].as_str().map(|p| format!("http://PC-ADRESSE:8769/poster{p}")).unwrap_or_default();
      let title = v[if tv { "name" } else { "title" }].as_str().unwrap_or("").to_string();
 --- a/src/dl.rs
 +++ b/src/dl.rs
-@@ -61,2 +61,3 @@ dylib!(Sdl, ["libSDL2-2.0.so.0"];
+@@ -62,2 +62,3 @@
      SDL_RenderPresent(P);
 +    SDL_RenderReadPixels(P, *const Rect, u32, *mut c_void, c_int) -> c_int;
      SDL_CreateTexture(P, u32, c_int, c_int, c_int) -> P;
@@ -35,23 +35,34 @@
 +use std::time::Duration;
 +use crate::clock::Instant;
  
+--- a/src/fresh.rs
++++ b/src/fresh.rs
+@@ -5,5 +5,6 @@
+ use serde_json::Value;
+-use std::{collections::HashMap, time::{Duration, Instant}};
++use std::{collections::HashMap, time::Duration};
++use crate::clock::Instant;
+ 
+-const AT: &str = "https://api.tvmaze.com";
++const AT: &str = "http://PC-ADRESSE:8769/tvmaze";
+ /// What was found for a series, and when it was asked for.
 --- a/src/frost.rs
 +++ b/src/frost.rs
-@@ -90,3 +90,3 @@ impl Gfx {
+@@ -90,3 +90,3 @@
      }
 -    /// The same as a disc over a film: its edge is smooth, and the picture shines through while nobody points at it.
 +    /// The same as a disc over a film: its edge is soft, and the picture shines through while nobody points at it.
      pub fn film_disc(&mut self, d: Rect, l: f32, a: f32) {
 --- a/src/gaps.rs
 +++ b/src/gaps.rs
-@@ -111,3 +111,3 @@ impl App {
+@@ -111,3 +111,3 @@
          if self.search.lack_at.is_some_and(|t| t.elapsed() < Duration::from_secs(600)) { return; }
 -        self.search.lack_at = Some(std::time::Instant::now());
 +        self.search.lack_at = Some(crate::clock::Instant::now());
          let (have, sv, at, tx) = (self.index.items.clone(), self.services.clone(), self.lines_at.with_file_name(file()), self.tx.clone());
 --- a/src/gfx.rs
 +++ b/src/gfx.rs
-@@ -291,3 +291,4 @@ impl Gfx {
+@@ -291,3 +291,4 @@
      pub fn kept(&mut self, a: f32) { (self.ox, self.oy, self.slide, self.dim) = (0.0, 0.0, 0.0, 1.0); let t = self.kept[self.last]; if !t.t.is_null() { self.tex(t, Rect { x: 0, y: 0, w: W, h: H }, a); } }
 -    pub fn present(&self) { unsafe { (self.sdl.SDL_RenderPresent)(self.r) } }
 +    pub fn present(&self) { if !crate::clock::reel() { self.show(); } }
@@ -59,7 +70,7 @@
      pub fn rect(&self, x: i32, y: i32, w: i32, h: i32, c: Color) { unsafe {
 --- a/src/kids.rs
 +++ b/src/kids.rs
-@@ -4,3 +4,4 @@ use crate::{gfx::*, jellyfin::*, log, motion::{ramp, Spring}, page::{Page, LEFT}
+@@ -4,3 +4,4 @@
  use serde_json::{json, Value};
 -use std::time::{Duration, Instant};
 +use std::time::Duration;
@@ -83,18 +94,18 @@
  
 --- a/src/login.rs
 +++ b/src/login.rs
-@@ -3,3 +3,4 @@ use crate::lang::{tf, tr};
- use crate::{dl::*, gfx::*, jellyfin::*, log, page::LEFT, phone, save_session, ui::*, App, Hit, How, Key, Msg};
+@@ -3,3 +3,4 @@
+ use crate::{dl::*, gfx::*, jellyfin::*, log, page::LEFT, phone, ui::*, App, Hit, How, Key, Msg};
 -use std::{sync::atomic::{AtomicUsize, Ordering}, thread, time::{Duration, Instant}};
 +use std::{sync::atomic::{AtomicUsize, Ordering}, thread, time::Duration};
 +use crate::clock::Instant;
  
-@@ -171,3 +172,3 @@ impl App {
+@@ -171,3 +172,3 @@
          if self.qr.is_none() {
 -            let Ok(q) = qrcodegen::QrCode::encode_text(&url, qrcodegen::QrCodeEcc::Medium) else { return };
 +            let Ok(q) = qrcodegen::QrCode::encode_text(&{ let _ = url; "http://192.168.1.50:8899/demo".to_string() }, qrcodegen::QrCodeEcc::Medium) else { return };
              // Eight pixels a module keep the edges sharp.
-@@ -185,3 +186,3 @@ impl App {
+@@ -185,3 +186,3 @@
          let found = !self.login.server.is_empty();
 -        let host = self.client.server.trim_start_matches("http://").to_string();
 +        let host = if self.client.server.is_empty() { String::new() } else { "192.168.1.10:8096".to_string() };
@@ -103,47 +114,52 @@
 +++ b/src/main.rs
 @@ -1,3 +1,3 @@
  //! Cherryfin Native: a small native Jellyfin client for LG webOS TVs.
--mod lang; mod frost; mod aim; mod strip; mod fine; mod told; mod warm; mod second; mod quotes; mod scenes; mod know; mod until; mod gaps; mod map; mod cam; mod remote; mod review; mod push; mod together; mod trailer; mod dl; mod find; mod gfx; mod jellyfin; mod kids; mod log; mod login; mod luna; mod motion; mod about; mod discover; mod services; mod surprise; mod web; mod settings; mod mini; mod mkv; mod page; mod phone; mod player; mod ratings; mod subs; mod sync; mod ui;
-+mod lang; mod frost; mod clock; mod reel; mod aim; mod strip; mod fine; mod told; mod warm; mod second; mod quotes; mod scenes; mod know; mod until; mod gaps; mod map; mod cam; mod remote; mod review; mod push; mod together; mod trailer; mod dl; mod find; mod gfx; mod jellyfin; mod kids; mod log; mod login; mod luna; mod motion; mod about; mod discover; mod services; mod surprise; mod web; mod settings; mod mini; mod mkv; mod page; mod phone; mod player; mod ratings; mod subs; mod sync; mod ui;
+-mod lang; mod frost; mod aim; mod strip; mod fine; mod told; mod warm; mod second; mod quotes; mod scenes; mod know; mod until; mod gaps; mod fresh; mod who; mod ready; mod map; mod cam; mod remote; mod review; mod push; mod together; mod trailer; mod dl; mod find; mod gfx; mod jellyfin; mod kids; mod log; mod login; mod luna; mod motion; mod about; mod discover; mod services; mod surprise; mod web; mod settings; mod mini; mod mkv; mod page; mod phone; mod player; mod ratings; mod subs; mod sync; mod ui;
++mod lang; mod clock; mod reel; mod frost; mod aim; mod strip; mod fine; mod told; mod warm; mod second; mod quotes; mod scenes; mod know; mod until; mod gaps; mod fresh; mod who; mod ready; mod map; mod cam; mod remote; mod review; mod push; mod together; mod trailer; mod dl; mod find; mod gfx; mod jellyfin; mod kids; mod log; mod login; mod luna; mod motion; mod about; mod discover; mod services; mod surprise; mod web; mod settings; mod mini; mod mkv; mod page; mod phone; mod player; mod ratings; mod subs; mod sync; mod ui;
  
-@@ -6,3 +6,4 @@ use settings::{get, on, K};
+@@ -6,3 +6,4 @@
  use serde_json::{json, Value};
 -use std::{collections::{HashMap, VecDeque}, path::{Path, PathBuf}, sync::{mpsc::{channel, Receiver, Sender}, Arc, Mutex}, thread, time::{Duration, Instant}};
 +use std::{collections::{HashMap, VecDeque}, path::{Path, PathBuf}, sync::{mpsc::{channel, Receiver, Sender}, Arc, Mutex}, thread, time::Duration};
 +use crate::clock::Instant;
  
-@@ -116,3 +117,3 @@ fn picture_workers(sdl: &'static Sdl, c: Arc<Mutex<Client>>, tx: Sender<Msg>) ->
+@@ -116,3 +117,3 @@
              let client = c.lock().unwrap().clone();
 -            let get = |radius: f32| client.image(&path).ok().and_then(|b| img.as_ref().as_ref().ok().and_then(|i| decode(sdl, i, &b, radius)));
 +            let get = |radius: f32| (if path.contains("/Trickplay/") { ureq::get(&format!("http://PC-ADRESSE:8767/sheet{}.jpg", path.split("/320/").nth(1).and_then(|s| s.split('.').next()).unwrap_or("0"))).call().ok().and_then(|r| { let mut b = vec![]; std::io::Read::read_to_end(&mut r.into_reader(), &mut b).ok().map(|_| b) }) } else { client.image(&path).ok() }).and_then(|b| img.as_ref().as_ref().ok().and_then(|i| decode(sdl, i, &b, radius)));
              let pic = match how {
-@@ -129,3 +130,3 @@ struct App {
+@@ -129,3 +130,3 @@
      g: Gfx, luna: luna::Luna, client: Client, shared: Arc<Mutex<Client>>, session: PathBuf, prefs_at: PathBuf, prefs: Value,
 -    tx: Sender<Msg>, rx: Receiver<Msg>, reports: Sender<(String, Value)>,
 +    shoot: bool, tx: Sender<Msg>, rx: Receiver<Msg>, reports: Sender<(String, Value)>,
      code: String, notice: String, signed_in: bool,
-@@ -586,2 +587,6 @@ impl App {
+@@ -591,2 +592,6 @@
          let tx = self.tx.clone();
 +        if clock::reel() {
 +            use ratings::{By, Rating}; let n = i.title.bytes().map(|b| b as u32).sum::<u32>(); let r = |by, text: String| Rating { by, text };
 +            let _ = tx.send(Msg::Stars(i.id.clone(), vec![r(By::Imdb, format!("{}.{}", 6 + n % 3, n % 10)), r(By::Tomatoes, format!("{} %", 68 + n % 29)), r(By::Metacritic, format!("{}", 60 + n % 31))])); return;
 +        }
          thread::spawn(move || { let t = Instant::now(); let n = ratings::of(&i, |l| { log!("{} ratings after {:?}", l.len(), t.elapsed()); let _ = tx.send(Msg::Stars(i.id.clone(), l)); }); log!("{n} ratings in {:?}", t.elapsed()); });
-@@ -1216,3 +1221,3 @@ fn run() -> Result<(), String> {
+@@ -750,3 +755,3 @@
+     fn asked(&mut self, v: &Value) {
+-        if let Some(a) = cam::parse(&v["camera"]) { self.cam_open(a); }
++        if let Some(a) = cam::parse(&v["camera"]) { clock::free(); self.cam_open(a); }
+         if let Some(id) = v["itemId"].as_str().and_then(|i| phone::title_id(&format!("/open/{i}"))) { self.on_msg(Msg::Open(id)); }
+@@ -1227,3 +1232,3 @@
      let services_name = if test.is_some() { "test-services.json" } else { "services.json" };
 -    let prefs = Some(read_json(&prefs_at)).filter(|v| v.is_object()).unwrap_or(json!({}));
 +    let prefs = Some(read_json(&prefs_at)).filter(|_| args["reel"].is_null()).filter(|v| v.is_object()).unwrap_or(json!({}));
      // Development aid: {"set": {…}} with testServer or quiet tries settings without storing them.
-@@ -1224,3 +1229,3 @@ fn run() -> Result<(), String> {
+@@ -1235,3 +1240,3 @@
      if args["locale"].is_null() { luna::ask("luna://com.webos.settingsservice/getSystemSettings", &json!({ "keys": ["localeInfo"] }), LOCALE, false); }
 -    let mut app = App { g, luna, client, shared, session, prefs_at, prefs, tx, rx, reports, code: String::new(), notice: String::new(), signed_in,
 +    let mut app = App { g, luna, client, shared, session, prefs_at, prefs, shoot: false, tx, rx, reports, code: String::new(), notice: String::new(), signed_in,
          tabs: VIEWS.iter().map(|v| Page::new(v.clone(), "")).collect(), tab: 0, tab_at: 0, on_tabs: false, over: vec![], search: Search::default(), search_at: None, index: Default::default(), indexed: None, login: Default::default(), phone: None, qr: None, key: new_device()[4..14].to_string(),
-@@ -1255,8 +1260,10 @@ fn run() -> Result<(), String> {
+@@ -1266,8 +1271,10 @@
      let (stats, mut frames, mut shown): (bool, Vec<u32>, Option<Instant>) = (args["stats"] == true, vec![], None);
 +    let mut reel = args["reel"].as_str().and_then(reel::Reel::load);
      while !app.quit {
-+        let mut run = true; if let Some(r) = &mut reel { run = app.reel_step(r); }
++        let mut run = true; if reel.is_some() && !clock::reel() { reel = None; log!("reel: stopped for the camera"); } if let Some(r) = &mut reel { run = app.reel_step(r); }
          let p = ev.as_mut_ptr() as *mut u8;
 -        let mut got = unsafe { (sdl.SDL_WaitEventTimeout)(p, if app.dirty || app.moving { 0 } else { 15 }) } != 0;
 +        let mut got = unsafe { (sdl.SDL_WaitEventTimeout)(p, if app.dirty || app.moving || reel.is_some() { 0 } else { 15 }) } != 0;
@@ -152,7 +168,7 @@
 -            match i(0) as u32 {
 +            match if reel.is_some() && (0x300..0x500).contains(&(i(0) as u32)) { 0 } else { i(0) as u32 } {
                  0x100 => app.quit = true,
-@@ -1301,5 +1308,5 @@ fn run() -> Result<(), String> {
+@@ -1312,5 +1319,5 @@
          // While a film runs without overlay there is nothing to redraw.
 -        let need = moving || words || now != was || if app.full() { app.dirty && (now.0 || now.3 || app.tech || app.sub_note.is_some()) } else { app.dirty };
 +        if !run { app.draw(); app.g.show(); continue; } let need = reel.is_some() || moving || words || now != was || if app.full() { app.dirty && (now.0 || now.3 || app.tech || app.sub_note.is_some()) } else { app.dirty };
@@ -162,7 +178,7 @@
              if stats {
 --- a/src/map.rs
 +++ b/src/map.rs
-@@ -4,3 +4,4 @@ use crate::{dl::*, gfx::*, jellyfin::*, log, motion::{mix, ramp}, page::Act, set
+@@ -4,3 +4,4 @@
  use serde_json::{json, Value};
 -use std::{collections::HashMap, path::Path, sync::{atomic::{AtomicUsize, Ordering::Relaxed}, Arc, Mutex}, time::Instant};
 +use std::{collections::HashMap, path::Path, sync::{atomic::{AtomicUsize, Ordering::Relaxed}, Arc, Mutex}};
@@ -170,7 +186,7 @@
  
 --- a/src/mini.rs
 +++ b/src/mini.rs
-@@ -4,3 +4,4 @@ use crate::lang::tr;
+@@ -4,3 +4,4 @@
  use crate::{dl::Rect, gfx::*, log, motion::{blend, mix, ramp, Spring}, jellyfin::{Kind, View}, player::fit, settings::{accent, get, K}, ui::*, App, Hit, Key};
 -use std::time::{Duration, Instant};
 +use std::time::Duration;
@@ -178,22 +194,22 @@
  
 --- a/src/motion.rs
 +++ b/src/motion.rs
-@@ -41,3 +41,3 @@ pub fn ramp(x: f32, from: f32, to: f32) -> f32 { let t = ((x - from) / (to - fro
+@@ -41,3 +41,3 @@
  #[derive(Clone, Copy, Default)]
 -pub struct Round { pub over: Spring, pub press: Spring, pub turn: Spring, /** Where the arrow turns to, and the last press. */ goal: f32, last: Option<std::time::Instant> }
 +pub struct Round { pub over: Spring, pub press: Spring, pub turn: Spring, /** Where the arrow turns to, and the last press. */ goal: f32, last: Option<crate::clock::Instant> }
  /// Presses closer together than this belong to one run.
-@@ -46,3 +46,3 @@ impl Round {
+@@ -46,3 +46,3 @@
      /// A single press lets the arrow swing; from the second one on each adds a whole turn, so that it goes round and round.
 -    fn wind(&mut self, dir: f32, now: std::time::Instant) {
 +    fn wind(&mut self, dir: f32, now: crate::clock::Instant) {
          if self.last.replace(now).is_some_and(|t| now - t < RUN.mul_f32(slow())) { self.goal += dir * std::f32::consts::TAU; } else { self.turn.kick(20.0 * dir); }
-@@ -72,3 +72,3 @@ impl Look {
+@@ -72,3 +72,3 @@
      /// Answers a press of one of the three.
 -    pub fn tap(&mut self, n: usize) { if n != 1 { self.rounds[n].wind(n as f32 - 1.0, std::time::Instant::now()); } }
 +    pub fn tap(&mut self, n: usize) { if n != 1 { self.rounds[n].wind(n as f32 - 1.0, crate::clock::Instant::now()); } }
      pub fn new(from: Rect) -> Self { let s = Spring::default(); Look { open: s, row: s, scroll: s, tall: s, tab: s, tab_w: s, slide: s, pop: s, shown: None, film: false, feet: false, from: [from; 8], rounds: Default::default(), swap: s } }
-@@ -92,3 +92,4 @@ mod tests {
+@@ -92,3 +92,4 @@
      #[test] fn arrows_go_round() {
 -        use std::time::{Duration, Instant};
 +        use std::time::Duration;
@@ -201,19 +217,19 @@
          let (t, mut r) = (Instant::now(), Round::default()); let ms = |n| t + Duration::from_millis(n);
 --- a/src/page.rs
 +++ b/src/page.rs
-@@ -35,3 +35,3 @@ pub struct Page {
+@@ -35,3 +35,3 @@
      pub letters: Vec<(char, usize)>, pub rail: Option<usize>,
 -    pub loaded: bool, pub asked: Option<std::time::Instant>,
 +    pub loaded: bool, pub asked: Option<crate::clock::Instant>,
  }
-@@ -256,3 +256,3 @@ pub struct Search { pub text: String, pub key: usize, pub hits: Vec<Item>, pub h
+@@ -256,3 +256,3 @@
      /// Missing parts of the own film series: offered there before anything is typed.
 -    pub lack: Vec<Item>, pub lack_at: Option<std::time::Instant> }
 +    pub lack: Vec<Item>, pub lack_at: Option<crate::clock::Instant> }
  /// The button in the search line that empties it; above the keys.
 --- a/src/phone.rs
 +++ b/src/phone.rs
-@@ -4,3 +4,4 @@ use crate::{log, Key, Msg};
+@@ -4,3 +4,4 @@
  use serde_json::{json, Value};
 -use std::{io::{Read, Write}, net::{TcpListener, TcpStream, UdpSocket}, sync::{atomic::{AtomicUsize, Ordering}, mpsc::Sender, Arc, Mutex}, thread, time::{Duration, Instant}};
 +use std::{io::{Read, Write}, net::{TcpListener, TcpStream, UdpSocket}, sync::{atomic::{AtomicUsize, Ordering}, mpsc::Sender, Arc, Mutex}, thread, time::Duration};
@@ -221,18 +237,18 @@
  
 --- a/src/player.rs
 +++ b/src/player.rs
-@@ -5,3 +5,4 @@ use crate::{dl::*, gfx::{H, W}, jellyfin::{Item, Level}, log, luna::Luna};
+@@ -5,3 +5,4 @@
  use serde_json::{json, Value};
 -use std::{ffi::CString, time::{Duration, Instant}};
 +use std::{ffi::CString, time::Duration};
 +use crate::clock::Instant;
  
-@@ -52,3 +53,3 @@ impl Player {
+@@ -52,3 +53,3 @@
      pub fn start(sdl: &Sdl, luna: &Luna, app: &str, url: &str, item: Item, level: Option<Level>, generation: usize) -> Result<Self, String> {
 -        let window = unsafe {
 +        let window = if crate::clock::reel() { CString::new("reel").unwrap() } else { unsafe {
              let p = (sdl.SDL_webOSCreateExportedWindow)(0);
-@@ -56,6 +57,6 @@ impl Player {
+@@ -56,6 +57,6 @@
              CString::from(std::ffi::CStr::from_ptr(p))
 -        };
 +        } };
@@ -241,12 +257,12 @@
 -        unsafe { (sdl.SDL_webOSSetExportedWindow)(window.as_ptr(), &Rect { x: 0, y: 0, w: size.0, h: size.1 }, &dst); }
 +        if !crate::clock::reel() { unsafe { (sdl.SDL_webOSSetExportedWindow)(window.as_ptr(), &Rect { x: 0, y: 0, w: size.0, h: size.1 }, &dst); } }
          log!("player: window {window:?} -> {dst:?}, {url}");
-@@ -64,3 +65,3 @@ impl Player {
+@@ -64,3 +65,3 @@
              audio: item.default_audio, sub: None, level, session: String::new(), hold: false, ahead: None, since: Instant::now(), pos_at: Instant::now(), seek: None, settle: None, told: false, resume, started: false, seen: vec![], size, dst, item };
 -        luna.call(&format!("{BUS}/load"), &json!({ "uri": url, "type": "media", "payload": { "option": { "appId": app, "windowId": p.window.to_str().unwrap_or("") } } }), p.tag(Reply::Load));
 +        if !crate::clock::reel() { luna.call(&format!("{BUS}/load"), &json!({ "uri": url, "type": "media", "payload": { "option": { "appId": app, "windowId": p.window.to_str().unwrap_or("") } } }), p.tag(Reply::Load)); }
          Ok(p)
-@@ -69,5 +70,13 @@ impl Player {
+@@ -69,5 +70,13 @@
      pub fn place(&mut self, sdl: &Sdl, to: Rect) {
 -        if to == self.dst { return; } self.dst = to;
 +        if to == self.dst { return; } self.dst = to; if crate::clock::reel() { return; }
@@ -261,14 +277,14 @@
 +        if !self.paused && self.settle.is_none() { self.pos = self.exact_pos(); } self.pos_at = Instant::now(); false
 +    }
      /// Starts at an exact place; to be called before loading ends.
-@@ -190,3 +199,3 @@ impl Player {
+@@ -190,3 +199,3 @@
          self.media = None;
 -        unsafe { (sdl.SDL_webOSDestroyExportedWindow)(self.window.as_ptr()); }
 +        if !crate::clock::reel() { unsafe { (sdl.SDL_webOSDestroyExportedWindow)(self.window.as_ptr()); } }
          log!("player: stopped at {} ms", self.pos);
 --- a/src/push.rs
 +++ b/src/push.rs
-@@ -5,3 +5,4 @@ use crate::{discover::HOME, log, settings::{on, K}, web, App};
+@@ -5,3 +5,4 @@
  use serde_json::{json, Value};
 -use std::{thread, time::{Duration, Instant}};
 +use std::{thread, time::Duration};
@@ -276,15 +292,28 @@
  
 --- a/src/quotes.rs
 +++ b/src/quotes.rs
-@@ -5,3 +5,4 @@ use crate::{clock, find::fold, jellyfin::*, log, settings::{get, on, speaks, K},
+@@ -5,3 +5,4 @@
  use serde_json::json;
 -use std::{path::{Path, PathBuf}, sync::{atomic::{AtomicBool, AtomicUsize, Ordering::Relaxed}, Arc}, thread, time::{Duration, Instant}};
 +use std::{path::{Path, PathBuf}, sync::{atomic::{AtomicBool, AtomicUsize, Ordering::Relaxed}, Arc}, thread, time::Duration};
 +use crate::clock::Instant;
  
+--- a/src/ready.rs
++++ b/src/ready.rs
+@@ -5,3 +5,4 @@
+ use serde_json::{json, Value};
+-use std::{collections::{BTreeMap, HashSet}, thread, time::{Duration, Instant}};
++use std::{collections::{BTreeMap, HashSet}, thread, time::Duration};
++use crate::clock::Instant;
+ 
+@@ -86,2 +87,4 @@
+     }
++    /// Recording: asks at once.
++    pub fn ready_soon(&mut self) { self.ready_for.looked = Some(Instant::now() - Duration::from_secs(60)); }
+     pub fn ready_came(&mut self, r: Result<(Waiting, Vec<(String, bool)>, bool), String>) {
 --- a/src/remote.rs
 +++ b/src/remote.rs
-@@ -4,3 +4,4 @@ use crate::{gfx::*, jellyfin::*, log, luna, page::{continue_at, LEFT}, phone::{s
+@@ -4,3 +4,4 @@
  use serde_json::{json, Value};
 -use std::{thread, time::Instant};
 +use std::{thread};
@@ -292,7 +321,7 @@
  
 --- a/src/review.rs
 +++ b/src/review.rs
-@@ -4,3 +4,4 @@ use crate::{about::MONTHS, dl::*, discover::{place, seconds}, gfx::*, jellyfin::
+@@ -4,3 +4,4 @@
  
 -use std::{collections::HashMap, time::Instant};
 +use std::{collections::HashMap};
@@ -300,32 +329,32 @@
  
 --- a/src/scenes.rs
 +++ b/src/scenes.rs
-@@ -28,3 +28,3 @@ impl App {
+@@ -28,3 +28,3 @@
      /// Scenes can be kept from films of the library, not from trailers.
 -    pub fn can_keep(&self) -> bool { !crate::settings::kids() && self.film().is_some_and(|p| !p.item.source.is_empty() && !p.item.clip) }
 +    pub fn can_keep(&self) -> bool { !crate::settings::kids() && self.film().is_some_and(|p| (crate::clock::reel() || !p.item.source.is_empty()) && !p.item.clip) }
      /// This very moment is kept.
-@@ -39,3 +39,3 @@ impl App {
+@@ -39,3 +39,3 @@
      pub fn keep_scene(&mut self) {
 -        let Some(p) = self.player.as_ref().filter(|p| p.started && !p.item.source.is_empty() && !p.item.clip) else { return }; let (i, ms) = (&p.item, p.shown_pos());
 +        let Some(p) = self.player.as_ref().filter(|p| p.started && (crate::clock::reel() || !p.item.source.is_empty()) && !p.item.clip) else { return }; let (i, ms) = (&p.item, p.shown_pos());
          let words = match &self.sub_drawn { Drawn::Text(l) if !l.is_empty() => Some(l.join(" ")), _ => quotes::said(&self.lines_at, &i.id, ms) };
 --- a/src/second.rs
 +++ b/src/second.rs
-@@ -3,3 +3,4 @@ use crate::lang::tr;
+@@ -3,3 +3,4 @@
  use crate::{dl::*, gfx::{H, W}, jellyfin::*, log, settings::{get, K}, subs, App, Drawn, Msg};
 -use std::{thread, time::Instant};
 +use std::{thread};
 +use crate::clock::Instant;
  
-@@ -15,3 +16,3 @@ pub fn partner(l: &[Sub], first: usize, lang: &str) -> Option<usize> {
+@@ -15,3 +16,3 @@
  impl App {
 -    pub fn second_of(&self, i: &Item, first: Option<usize>) -> Option<usize> { partner(&i.subs, first?, self.prefs["sub2"].as_str().unwrap_or("")) }
 +    pub fn second_of(&self, i: &Item, first: Option<usize>) -> Option<usize> { if crate::clock::reel() { return None; } partner(&i.subs, first?, self.prefs["sub2"].as_str().unwrap_or("")) }
      pub fn clear_second(&mut self) { let old = std::mem::take(&mut self.second); self.free_drawn(old.drawn); }
 --- a/src/services.rs
 +++ b/src/services.rs
-@@ -3,3 +3,4 @@ use crate::lang::{tf, tr};
+@@ -3,3 +3,4 @@
  use crate::{discover::{self, Service, NAMES}, gfx::*, login::{Board, Typed}, ui::*, App, Key, Msg};
 -use std::{thread, time::Instant};
 +use std::{thread};
@@ -341,14 +370,14 @@
  
 --- a/src/surprise.rs
 +++ b/src/surprise.rs
-@@ -3,3 +3,3 @@ use crate::lang::tr;
+@@ -3,3 +3,3 @@
  use crate::{gfx::*, jellyfin::*, page::{Act, LEFT}, settings::{accent, bg}, ui::*, App, Hit, Key};
 -use std::time::Instant;
 +use crate::clock::Instant;
  
 --- a/src/sync.rs
 +++ b/src/sync.rs
-@@ -3,3 +3,4 @@ use crate::{jellyfin::Client, log, Msg};
+@@ -3,3 +3,4 @@
  use serde_json::Value;
 -use std::{io::{ErrorKind, Read, Write}, net::{TcpStream, ToSocketAddrs}, sync::{atomic::{AtomicUsize, Ordering}, mpsc::Sender}, thread, time::{Duration, Instant}};
 +use std::{io::{ErrorKind, Read, Write}, net::{TcpStream, ToSocketAddrs}, sync::{atomic::{AtomicUsize, Ordering}, mpsc::Sender}, thread, time::Duration};
@@ -356,7 +385,7 @@
  
 --- a/src/together.rs
 +++ b/src/together.rs
-@@ -5,3 +5,4 @@ use crate::{discover::days, jellyfin::*, log, App, Msg, What};
+@@ -5,3 +5,4 @@
  use serde_json::{json, Value};
 -use std::time::{Duration, Instant};
 +use std::time::Duration;
@@ -364,7 +393,7 @@
  
 --- a/src/told.rs
 +++ b/src/told.rs
-@@ -5,3 +5,4 @@ use crate::{jellyfin::*, lang, log, ui::since, web, App, Msg};
+@@ -5,3 +5,4 @@
  use serde_json::{json, Value};
 -use std::{collections::HashMap, path::PathBuf, time::{Duration, Instant}};
 +use std::{collections::HashMap, path::PathBuf, time::Duration};
@@ -372,7 +401,7 @@
  
 --- a/src/ui.rs
 +++ b/src/ui.rs
-@@ -7,3 +7,4 @@ use crate::settings::{self, accent, bg, get, ink, on, Line, Panel, K};
+@@ -7,3 +7,4 @@
  use crate::motion::{blend, mix, ramp, Spring};
 -use std::time::{Duration, Instant};
 +use std::time::Duration;
@@ -384,5 +413,13 @@
  use crate::{jellyfin::*, log, player::{Note, Player}, settings::{get, on, K}, App, APP};
 -use std::{thread, time::{Duration, Instant}};
 +use std::{thread, time::Duration};
++use crate::clock::Instant;
+ 
+--- a/src/who.rs
++++ b/src/who.rs
+@@ -5,3 +5,4 @@
+ use serde_json::{json, Value};
+-use std::{sync::atomic::{AtomicUsize, Ordering::SeqCst}, time::Instant};
++use std::sync::atomic::{AtomicUsize, Ordering::SeqCst};
 +use crate::clock::Instant;
  
