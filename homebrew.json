@@ -1,9 +1,9 @@
 {
   "paging": {
     "page": 1,
-    "count": 1,
+    "count": 2,
     "maxPage": 1,
-    "itemsTotal": 1
+    "itemsTotal": 2
   },
   "packages": [
     {
@@ -13,18 +13,39 @@
       "shortDescription": "Native Jellyfin client. Tested on one TV only: LG OLED C3 (2023), webOS 26.",
       "manifest": {
         "id": "org.cherryfin.nativetv",
-        "version": "0.9.8",
+        "version": "0.9.9",
         "type": "native",
         "title": "Cherryfin Native",
         "appDescription": "Native Jellyfin client",
         "iconUri": "https://raw.githubusercontent.com/NiIZen/cherryfin/main/docs/icon160.png",
         "sourceUrl": "https://github.com/NiIZen/cherryfin",
         "rootRequired": false,
-        "ipkUrl": "https://github.com/NiIZen/cherryfin/releases/download/v0.9.8/org.cherryfin.nativetv_0.9.8_arm.ipk",
+        "ipkUrl": "https://github.com/NiIZen/cherryfin/releases/download/v0.9.9/org.cherryfin.nativetv_0.9.9_arm.ipk",
         "ipkHash": {
-          "sha256": "a593f01cf8bf060ecbbe431c54badbef669c6435f67ab519236aed0d1517159c"
+          "sha256": "fe3cc0d8d16911210f7ec3e98703883d36e9e0e3831f2671446e416078b2cfb2"
         },
-        "ipkSize": 1800378
+        "ipkSize": 1878234
+      }
+    },
+    {
+      "id": "org.cherryfin.nativetv.trailer",
+      "title": "Cherryfin Trailer",
+      "iconUri": "https://raw.githubusercontent.com/NiIZen/cherryfin/main/docs/icon160.png",
+      "shortDescription": "Plays YouTube trailers inside Cherryfin Native. Tested on one TV only: LG OLED C3 (2023), webOS 26.",
+      "manifest": {
+        "id": "org.cherryfin.nativetv.trailer",
+        "version": "0.9.9",
+        "type": "web",
+        "title": "Cherryfin Trailer",
+        "appDescription": "Plays YouTube trailers inside Cherryfin Native",
+        "iconUri": "https://raw.githubusercontent.com/NiIZen/cherryfin/main/docs/icon160.png",
+        "sourceUrl": "https://github.com/NiIZen/cherryfin",
+        "rootRequired": false,
+        "ipkUrl": "https://github.com/NiIZen/cherryfin/releases/download/v0.9.9/org.cherryfin.nativetv.trailer_0.9.9_all.ipk",
+        "ipkHash": {
+          "sha256": "e116325ed2960c5613759b69acce73579230ded5e564904d21cea074582efe3c"
+        },
+        "ipkSize": 6464
       }
     }
   ]
