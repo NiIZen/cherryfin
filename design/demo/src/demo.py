@@ -19,6 +19,9 @@ def ids(x): return {'ProviderIds': {'Tmdb': str(5000 + int(x['id'][1:])), **({'T
 def seerr(p, q):
     f = lambda w: {'id': 8000 + int(w['id'][2:]), 'mediaType': 'movie', 'title': w['title'], 'overview': w['text'], 'releaseDate': f"{w['year']}-05-01", 'posterPath': f"/P-{w['id']}.jpg"}
     if p.endswith('/auth/me'): return {'id': 1}
+    here = 5 if time.time() - BORN > READY else 3
+    if p.endswith('/request'): return {'results': [{'type': 'movie', 'status': 2, 'media': {'tmdbId': 8005, 'status': here}}]}
+    if p.endswith('/movie/8005'): return f(WISH[5]) | {'mediaInfo': {'status': here}}
     if '/collection/' in p: k = WISH[int(p.rsplit('/', 1)[1]) - 100]; o = MAP[k['of']]; return {'name': o['title'] + ' Collection', 'parts': [{'id': 5000 + int(o['id'][1:]), 'mediaType': 'movie', 'title': o['title'], 'releaseDate': f"{o['year']}-05-01"}, f(k)]}
     if p.endswith('/search'):
         t = q.get('query', [''])[0].lower(); own = [{'id': 5000 + int(m['id'][1:]), 'mediaType': 'movie', 'title': m['title'], 'releaseDate': f"{m['year']}-05-01", 'mediaInfo': {'status': 5, 'jellyfinMediaId': m['id']}} for m in D['movies'] if t in m['title'].lower()]
@@ -30,7 +33,7 @@ def movie(x, full=True):
     i = x['id']; o = base(x) | {'Type': 'Movie', 'RunTimeTicks': x['mins'] * MIN, 'Trickplay': {'s' + i: {'320': {'Width': 320, 'Height': 134, 'TileWidth': 10, 'TileHeight': 10, 'ThumbnailCount': 588, 'Interval': 10000}}} if i == 'm0' else {}, 'UserData': {'PlaybackPositionTicks': POS.get(i, 0) * MIN, 'PlayedPercentage': 100 * POS.get(i, 0) / x['mins'], 'Played': i in SEEN and i not in POS, 'IsFavorite': i in FAV}}
     if full: o['MediaSources'] = media(x); o['Chapters'] = [{'StartPositionTicks': t * MIN, 'Name': n} for t, n in ((0, 'The Crossing'), (22, 'An Old Signal'), (48, 'Storm Warning'), (76, 'The Last Night'))]
     return o
-def show(x): return base(x) | {'Type': 'Series', 'Status': 'Continuing', 'UserData': {'Played': False, 'UnplayedItemCount': x['seed'] % 5 + 2, 'IsFavorite': x['id'] in FAV}}
+def show(x): return base(x) | ({'ProviderIds': {'Imdb': 'tt0000001'}} if x['id'] == 'x0' else {}) | {'Type': 'Series', 'Status': 'Continuing', 'UserData': {'Played': False, 'UnplayedItemCount': x['seed'] % 5 + 2, 'IsFavorite': x['id'] in FAV}}
 NAMES = ['Arrival', 'The Second Letter', 'Storm Warning', 'Low Tide', 'Old Friends', 'The Empty House', 'Nightfall', 'What the Sea Keeps']; ORDER = [(s, n) for s in (1, 2) for n in range(1, 9)]
 TEXT = ['A stranger steps off the last ferry and asks for a house that burned down years ago.', 'A letter turns up with a stamp that has not been printed yet.', 'The harbour closes, the phones go dead and somebody is still out there.', 'What the water gives back at low tide does not belong to anyone in town.']
 def episode(k, s, n):
@@ -55,6 +58,18 @@ def flex(a, b):  # one letter may be wrong
             if any(a[i + p:] == c[i + q:] for p, q in ((1, 1), (1, 0), (0, 1))) and len(a) > 4: return True
     return False
 CACHE = {}
+# The people of the house: name, portrait, own token. Nobody has a password here.
+USERS = {'u1': ('Alex', 'p3'), 'u2': ('Mia', 'p4'), 'u3': ('Sam', 'p21'), 'u4': ('Guest', None)}
+def user(i): n, p = USERS[i]; return {'Id': i, 'Name': n, 'HasPassword': False, **({'PrimaryImageTag': 'x'} if p else {})}
+def face(i, size):
+    im = Image.open(f'{ART}/P-{USERS[i][1]}.jpg').convert('RGB').crop((40, 110, 360, 430)).resize((size, size), Image.LANCZOS); o = io.BytesIO(); im.save(o, 'PNG'); return o.getvalue()
+# A third season of 'Harbor Lights', as TVmaze would announce it
+ON = lambda d: time.strftime('%Y-%m-%d', time.localtime(time.time() + 86400 * d)); START = 12
+def tvmaze(p):
+    if 'lookup' in p: return {'id': 1}
+    if p.endswith('/seasons'): return [{'number': n, 'premiereDate': ON(START) if n == 3 else '2024-01-01'} for n in (1, 2, 3)]
+    return [{'season': 3, 'number': n, 'name': t, 'airdate': ON(START + 7 * (n - 1)), 'image': {'medium': f'{ME}/poster/still{n}.jpg'}, 'summary': TEXT[n % 4]} for n, t in enumerate(('Back to the Pier', 'The Third Signal', 'High Water', 'A Light in the Fog', 'The Keeper'), 1)]
+ME = os.environ.get('ME', ''); BORN, READY, QUICK = time.time(), float(os.environ.get('READY', 1e9)), []  # READY: seconds until the requested film has arrived
 def image(path, q):
     if path in CACHE: return CACHE[path]
     _, _, i, _, kind = path.split('/')[:5]; w, h = int(q.get('fillWidth', ['400'])[0]), int(q.get('fillHeight', ['600'])[0])
@@ -77,12 +92,16 @@ class H(http.server.BaseHTTPRequestHandler):
             try: b = image(path, q)
             except Exception as e: print('image', path, repr(e), flush=True); return self.out({}, code=404)
             return self.out(*b)
+        if path.startswith('/Users/') and path.endswith('/Images/Primary'): return self.out(face(path.split('/')[2], int(q.get('maxWidth', ['400'])[0])), 'image/png')
+        if path.startswith('/tvmaze/'): return self.out(tvmaze(path))
+        if path.startswith('/poster/still'): return self.out(*image(f'/Items/ex0_3_{path[13:-4]}/Images/Primary', {'fillWidth': ['498'], 'fillHeight': ['280']}))
+        if '/Trickplay/' in path: return self.out(open(os.path.join(HERE, '..', 'serve', 'sheet' + path.rsplit('/', 1)[1]), 'rb').read(), 'image/jpeg')
         if path.startswith('/poster/'): return self.out(open(f'{ART}/{os.path.basename(path)}', 'rb').read(), 'image/jpeg')
         if path.startswith('/seerr/'): return self.out(seerr(path, q))
-        if path == '/QuickConnect/Connect': return self.out({'Authenticated': 'manual' not in sys.argv})
+        if path == '/QuickConnect/Connect': QUICK.append(1); return self.out({'Authenticated': 'manual' not in sys.argv and len(QUICK) == 1})
         if path == '/System/Info/Public': return self.out({'ServerName': 'Living Room', 'Version': '10.11.0'})
-        if path == '/Users/Public': return self.out([{'Id': 'u1', 'Name': 'Alex', 'HasPassword': True}, {'Id': 'u2', 'Name': 'Guest', 'HasPassword': False}])
-        if path == '/Users/Me': return self.out({'Policy': {'IsAdministrator': True}})
+        if path == '/Users/Public': return self.out([user(i) for i in USERS])
+        if path == '/Users/Me': return self.out(user(next((i for i in USERS if f'token-{i}' in (self.headers.get('Authorization') or '')), 'u1')) | {'Policy': {'IsAdministrator': True}})
         if path == '/UserItems/Resume': return L([movie(MAP['m1']), episode('x0', 1, 4), movie(MAP['m28']), episode('x5', 2, 1), movie(MAP['m38']), movie(MAP['m23'])])
         if path == '/Shows/NextUp': return L([episode('x1', 1, 4), episode('x2', 1, 4), episode('x13', 1, 4), episode('x4', 1, 4), episode('x7', 1, 4)])
         if path.startswith('/Shows/') and path.endswith('/Episodes'):
@@ -125,7 +144,7 @@ class H(http.server.BaseHTTPRequestHandler):
     def do_POST(self):
         b = self.rfile.read(int(self.headers.get('Content-Length') or 0))
         if self.path == '/QuickConnect/Initiate': return self.out({'Code': '482915', 'Secret': 'mock'})
-        if 'Authenticate' in self.path: return self.out({'AccessToken': 'mocktoken', 'User': {'Id': 'u1', 'Name': 'Alex'}})
+        if 'Authenticate' in self.path: i = next((i for i in USERS if b and USERS[i][0] == json.loads(b).get('Username')), 'u1'); return self.out({'AccessToken': f'token-{i}', 'User': {'Id': i, 'Name': USERS[i][0]}})
         if self.path.startswith(('/UserPlayedItems', '/UserFavoriteItems')): return self.mark(True)
         self.out([] if 'RemoteSearch' in self.path else {})
     def log_message(self, *a): pass

@@ -8,4 +8,6 @@ Alles im Video ist erfunden: 48 Filme und 14 Serien samt Covern (`data.py`, `art
 4. Schnitt im Browser: `demo.html`, Reihenfolge und Texte in `parts.js`, `make('demo.mp4', PARTS, 2.8e6)`.
 5. `make('demo.mp4', PARTS, 2.8e6)` liefert 1080p (liegt bei der Veröffentlichung unter „Releases“), mit `0.72e6` entsteht die 720p-Fassung `docs/demo.mp4`, die unter 10 MB bleibt.
 
+**Nur Bilder** (ohne Video): `ME=http://PC-ADRESSE:8769 READY=18 python src/demo.py 8769 60` starten und die App mit `testServer` und den Einstellungen aus `reelset.json` öffnen. Die Bibliothek kennt vier Profile, `READY` lässt nach so vielen Sekunden einen angefragten Film ankommen, und `/tvmaze` liefert die nächste Staffel (dafür `fresh::AT` in der Kopie auf die PC-Adresse stellen). In der Kopie auch den QR-Code auf eine Beispieladresse stellen, sonst steht die des Fernsehers im Bild.
+
 `PC-ADRESSE` und `TV-ADRESSE` vor Gebrauch ersetzen.

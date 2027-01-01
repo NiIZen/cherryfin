@@ -1,5 +1,5 @@
 //! Cherryfin Native: a small native Jellyfin client for LG webOS TVs.
-mod lang; mod frost; mod aim; mod strip; mod fine; mod told; mod warm; mod second; mod quotes; mod scenes; mod know; mod until; mod gaps; mod map; mod cam; mod remote; mod review; mod push; mod together; mod trailer; mod dl; mod find; mod gfx; mod jellyfin; mod kids; mod log; mod login; mod luna; mod motion; mod about; mod discover; mod services; mod surprise; mod web; mod settings; mod mini; mod mkv; mod page; mod phone; mod player; mod ratings; mod subs; mod sync; mod ui;
+mod lang; mod frost; mod aim; mod strip; mod fine; mod told; mod warm; mod second; mod quotes; mod scenes; mod know; mod until; mod gaps; mod fresh; mod who; mod ready; mod map; mod cam; mod remote; mod review; mod push; mod together; mod trailer; mod dl; mod find; mod gfx; mod jellyfin; mod kids; mod log; mod login; mod luna; mod motion; mod about; mod discover; mod services; mod surprise; mod web; mod settings; mod mini; mod mkv; mod page; mod phone; mod player; mod ratings; mod subs; mod sync; mod ui;
 
 use lang::{tf, tr}; use dl::*; use gfx::*; use jellyfin::*; use page::*; use player::{Note, Player};
 use settings::{get, on, K};
@@ -21,14 +21,14 @@ const LONG: Duration = Duration::from_millis(550);
 
 enum Msg { Code(String), SignedIn(String, String), SignedOut, Failed(String), Picture(String, Option<Pixels>), Subs(usize, usize, Result<subs::Subs, String>),
     Loaded(View, Option<Item>, Vec<Row>), Details(Item), Around(usize, Option<Item>, Parts), Hits(usize, Vec<Item>), Lack(Vec<Item>), Changed, Index(Vec<Item>),
-    Open(String), News(sync::News), Admin(bool, String), Stars(String, Vec<ratings::Rating>), Service(usize, Result<discover::Service, String>), Asked(String, Result<(), String>), Rated, Say(String), Cam(usize, Pixels), Trailer(Result<trailer::Found, String>), Remote(Value), Groups(Vec<together::Listed>), Together(String, i64, Box<Item>), Clock(i64), Begin(Box<Item>), Review(Result<Vec<review::Play>, String>), Offers(String, Result<Vec<(String, String)>, String>), Fetched(String, Result<Item, String>), Replaced(String), Servers(Vec<(String, String)>), Server(String, Vec<(Item, bool)>), UseServer(Result<String, String>), Login(Result<(String, String, String), String>), Phone(phone::Cmd),
+    Open(String), News(sync::News), Admin(bool, String, bool), Stars(String, Vec<ratings::Rating>), Service(usize, Result<discover::Service, String>), Asked(String, Result<(), String>), Rated, Say(String), Cam(usize, Pixels), Fresh(String, Option<Vec<Row>>), People(Vec<(Item, bool)>), There(Result<(ready::Waiting, Vec<(String, bool)>, bool), String>), Back, Tube(String), Trailer(Result<trailer::Found, String>), Remote(Value), Groups(Vec<together::Listed>), Together(String, i64, Box<Item>), Clock(i64), Begin(Box<Item>), Review(Result<Vec<review::Play>, String>), Offers(String, Result<Vec<(String, String)>, String>), Fetched(String, Result<Item, String>), Replaced(String), Servers(Vec<(String, String)>), Server(String, Vec<(Item, bool)>), UseServer(Result<String, String>), Login(Result<(String, String, String), String>), Phone(phone::Cmd),
     Second(usize, usize, Result<subs::Subs, String>), Quotes(String, Vec<Item>), Facts(String, Vec<know::Fact>), Cast(Result<Arc<map::Cast>, String>), Told(String, Option<Vec<(String, String)>>) }
 /// How a picture is prepared: untouched, cut to a card's shape with round corners, blurred, or one tile of a sheet.
 enum How { Whole, Card(i32, i32, f32), Fit(i32, i32), Blur, Tile(Rect) }
 struct Pic { tex: Option<Tex>, used: u64, born: Instant, failed: bool }
 /// Things the pointer can hit.
 #[derive(Clone, Copy, PartialEq, Debug)]
-enum Hit { Tab(usize), Card(usize, usize), Button(usize), Edge(usize, i32), Key(usize), Found(usize), Act(usize), Row(usize), Letter(usize), Lock, Pad(usize), Pick(usize), Part(usize), Line(usize), Opt(usize), Login(usize), Board(usize, usize), Cam, Shut, Turn(bool), Node(usize), Mini(usize), Ctl(Ctl) }
+enum Hit { Tab(usize), Card(usize, usize), Button(usize), Edge(usize, i32), Key(usize), Found(usize), Act(usize), Row(usize), Letter(usize), Lock, Me, Face(usize), Pad(usize), Pick(usize), Part(usize), Line(usize), Opt(usize), Login(usize), Board(usize, usize), Cam, Shut, Turn(bool), Node(usize), Mini(usize), Ctl(Ctl) }
 #[derive(Clone, Copy, PartialEq, Debug)]
 enum Ctl { Bar, /** Back to where it was before a jump. */ Return, Keep, Back, Toggle, On, Pick(What), Next, Intro }
 /// What can be chosen for a film, before or while it plays.
@@ -90,9 +90,9 @@ fn choose(i: &Item, prefs: &Value) -> (usize, Option<usize>) {
 fn credits_at(dur: i64, outro: Option<i64>) -> i64 { outro.filter(|o| *o > dur / 2 && *o < dur).unwrap_or(dur - 30_000).max(0) }
 
 fn read_json(p: &Path) -> Value { std::fs::read_to_string(p).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or(Value::Null) }
-fn save_session(p: &Path, c: &Client) {
+fn save_session(p: &Path, v: &Value) {
     use std::os::unix::fs::PermissionsExt;
-    let ok = std::fs::write(p, json!({ "server": c.server, "device": c.device, "token": c.token, "user": c.user }).to_string());
+    let ok = std::fs::write(p, v.to_string());
     let _ = std::fs::set_permissions(p, std::fs::Permissions::from_mode(0o600));
     if let Err(e) = ok { log!("session not saved: {e}"); }
 }
@@ -155,6 +155,10 @@ struct App {
     /// A film loaded before anybody asked for it, and when the running one was asked for.
     warm: warm::Warm, asked_at: Instant, second: second::Second,
     /// What is said in the films, and the scenes last found for the phone.
+    /// Everybody signed in on this TV, the choice between them, and whether the focus is on the own picture in the bar.
+    profiles: Vec<who::Profile>, who: Option<who::Who>, face: bool, /** What was asked for and is not there yet. */ ready_for: ready::Ready, wishes_at: PathBuf, testing: bool,
+    /// The own window, and the trailer the second app was asked to show.
+    window: P, /** Where this TV's own programs reach the app. */ port: u16, tube: Option<String>, fresh: fresh::Found,
     strip: strip::Strip, fine: fine::Fine, told: told::Told, reader: Arc<quotes::Reader>, lines_at: PathBuf, found: (String, Vec<Item>),
     know: know::Know, map: Option<map::Map>, cast: Option<Arc<map::Cast>>,
 }
@@ -182,8 +186,8 @@ impl App {
     }
     /// Runs a request in the background; failures end up as a notice.
     fn fetch(&self, f: impl FnOnce(&Client) -> Result<Msg, String> + Send + 'static) {
-        let (c, tx) = (self.client.clone(), self.tx.clone());
-        thread::spawn(move || { let _ = tx.send(f(&c).unwrap_or_else(|e| if e == "HTTP 401" { Msg::SignedOut } else { log!("fetch: {e}"); Msg::Failed(e) })); });
+        let (c, tx, turn) = (self.client.clone(), self.tx.clone(), who::TURN.load(std::sync::atomic::Ordering::SeqCst));
+        thread::spawn(move || { let m = f(&c); if who::TURN.load(std::sync::atomic::Ordering::SeqCst) != turn { return; } let _ = tx.send(m.unwrap_or_else(|e| if e == "HTTP 401" { Msg::SignedOut } else { log!("fetch: {e}"); Msg::Failed(e) })); });
     }
     fn page_mut(&mut self) -> Option<&mut Page> { let t = self.tab; match self.over.last_mut() { Some(p) => Some(p), None => self.tabs.get_mut(t) } }
     fn searching(&self) -> bool { self.over.is_empty() && self.tab == SEARCH }
@@ -257,6 +261,7 @@ impl App {
                 _ => { let from = self.tab; self.go_tab(SEARCH); self.on_tabs = false; self.search.clear(); self.search.wish = Some(from); self.show_hits(); self.lack_load(); }
             },
             Kind::Wish => { let mut a = if i.asked == 0 { vec![Act::Wish] } else { vec![] }; if i.has_trailer() { a.push(Act::Trailer); } a.push(Act::Info); self.context = Some((i, a, 0)); self.context_at = Instant::now(); }
+            Kind::Soon if fresh::known(&i) => if fresh::can_ask(&i, &self.services) { self.context = Some((i, vec![Act::Wish, Act::Info], 0)); self.context_at = Instant::now(); } else { self.act(Act::Info, i); },
             Kind::Soon if !i.poster_of.is_empty() => { let t = i.title.clone(); self.push(View::Detail(i.poster_of), &t); }
             Kind::Soon if i.has_trailer() => { self.context = Some((i, vec![Act::Trailer, Act::Info], 0)); self.context_at = Instant::now(); }
             Kind::Soon => self.act(Act::Info, i),
@@ -326,7 +331,7 @@ impl App {
         match m {
             Msg::Code(c) => { self.code = c; self.notice.clear(); }
             Msg::SignedIn(t, u) => self.signed_in(t, u),
-            Msg::Login(r) => { self.login.busy = false; match r { Ok((server, t, u)) => { self.set_server(server); self.signed_in(t, u); } Err(e) => { log!("sign-in: {e}"); self.notice = e; } } }
+            Msg::Login(r) => if !self.signed_in { self.login.busy = false; match r { Ok((server, t, u)) => { self.set_server(server); self.signed_in(t, u); } Err(e) => { log!("sign-in: {e}"); self.notice = e; } } }
             Msg::Servers(l) => if !self.signed_in {
                 log!("{} servers found", l.len());
                 self.login.servers = l;
@@ -347,12 +352,12 @@ impl App {
             Msg::Review(r) => if let Some(x) = &mut self.review { x.fill(r, &self.index.items); },
             Msg::Index(l) => { log!("index: {} titles", l.len()); self.index = find::Index::new(l); self.show_hits(); self.phone_library(); }
             Msg::SignedOut => if self.signed_in {
-                if self.player.is_some() { self.mini = None; self.finish(); }
-                self.reader.stop.store(true, std::sync::atomic::Ordering::Relaxed); self.map = None; self.cast = None; self.warm_drop(); sync::stop(); self.linked = false; self.group = None;
-                self.signed_in = false; self.client.token.clear(); self.over.clear(); self.tab = 0; self.tab_at = 0;
-                self.renew(); self.index = find::Index::default(); self.indexed = None; self.sign_in();
+                self.who_out(); self.leave_account(); self.sign_in(); if !self.profiles.is_empty() { self.who_open(); }
             },
-            Msg::Loaded(v, head, rows) => {
+            Msg::People(l) => self.who_people(l), Msg::There(r) => self.ready_came(r),
+            Msg::Fresh(id, l) => self.fresh_came(id, l), Msg::Back => self.front(), Msg::Tube(n) => self.tube_app(&n),
+            Msg::Loaded(v, head, mut rows) => {
+                if let (View::Detail(_), Some(h)) = (&v, &head) { self.fresh(h, &mut rows); }
                 if let (View::Detail(_), Some(h)) = (&v, &head) { self.fetch_stars(&h.clone()); }
                 // The page on screen fills only now: it fades in instead of popping up.
                 if self.page_mut().is_some_and(|p| p.view == v && !p.loaded) && self.signed_in { self.keep(self.over.is_empty()); }
@@ -362,11 +367,11 @@ impl App {
                 if matches!(v, View::Home | View::Kids) { self.phone_library(); }
             }
             // Chosen in the launcher while the app was already running.
-            Msg::Open(id) => { log!("launcher asks for a title"); if !self.kids_may(&id) { return self.say(tr("Im Kindermodus nicht freigegeben")); } if self.signed_in { if self.player.is_some() { self.stop(); } self.context = None; self.sheet.on = false; self.menu = None; self.surprise = None; self.review = None; self.map = None; self.pairing = None; self.over.clear(); self.push(View::Detail(id), ""); } else { self.wanted = Some(id); } }
+            Msg::Open(id) => { log!("launcher asks for a title"); self.front(); if !self.kids_may(&id) { return self.say(tr("Im Kindermodus nicht freigegeben")); } if self.signed_in { if self.player.is_some() { self.stop(); } self.context = None; self.sheet.on = false; self.menu = None; self.surprise = None; self.review = None; self.map = None; self.pairing = None; self.over.clear(); self.push(View::Detail(id), ""); } else { self.wanted = Some(id); } }
             Msg::Changed => self.reload(), Msg::Rated => log!("rated"),
             Msg::Service(n, r) => self.form_done(n, r),
             Msg::Asked(id, r) => match r {
-                Ok(()) => { log!("asked for a title"); for i in self.items_mut() { if i.id == id { i.asked = 3; } } for i in self.search.hits.iter_mut().chain(&mut self.search.lack) { if i.id == id { i.asked = 3; } } self.say(tr("Angefragt. Seerr kümmert sich darum")); }
+                Ok(()) => { log!("asked for a title"); let all = id.rsplit_once('-').filter(|_| id.starts_with("fresh-")).map(|x| format!("{}-", x.0)); for i in self.items_mut() { if i.id == id || all.as_ref().is_some_and(|a| i.id.starts_with(a)) { i.asked = 3; } } for i in self.search.hits.iter_mut().chain(&mut self.search.lack) { if i.id == id { i.asked = 3; } } self.say(tr("Angefragt. Seerr kümmert sich darum")); }
                 Err(e) => { log!("Seerr: {e}"); self.say(&e); }
             },
             Msg::Offers(id, l) => if self.subject().is_some_and(|i| i.id == id) && self.menu.is_some_and(|m| m.what == What::Fetch) {
@@ -387,7 +392,7 @@ impl App {
             },
             Msg::Told(job, l) => self.told.take(job, l),
             Msg::Stars(id, l) => { self.stars.insert(id, Some(l)); }
-            Msg::Admin(a, name) => { self.me = name; log!("may change the library: {a}"); self.admin = a; for p in self.tabs.iter_mut().chain(&mut self.over) { p.admin = a; } }
+            Msg::Admin(a, name, pic) => { if !name.is_empty() { self.me = name.clone(); self.who_in(name, pic); } log!("may change the library: {a}"); self.admin = a; for p in self.tabs.iter_mut().chain(&mut self.over) { p.admin = a; } }
             // Several changes in a row count as one.
             Msg::News(n) => if on(K::Live) { self.added += n.added; for id in n.changed { self.forget(&id); } self.news = Some(Instant::now()); }
             Msg::Replaced(id) => { log!("picture exchanged"); self.forget(&id); self.back = Default::default(); if matches!(self.over.last().map(|p| &p.view), Some(View::Pictures(..))) { self.over.pop(); } self.reload(); self.notice = tr("Bild übernommen").into(); self.note_at = Some(Instant::now()); }
@@ -486,7 +491,7 @@ impl App {
         p.set(v);
     }
     /// First content after signing in, or the title another app asked for.
-    fn begin(&mut self) { self.fill_index(); self.quotes_start(); self.linked = on(K::Live) || on(K::Remote); if self.linked { sync::start(self.client.clone(), self.tx.clone()); } if on(K::Remote) { self.announce(); } self.fetch(|c| { let (a, n) = c.me(); Ok(Msg::Admin(a, n)) }); self.show_tab(); if let Some(id) = self.wanted.take().filter(|_| !settings::kids()) { self.over.clear(); self.push(View::Detail(id), ""); } }
+    fn begin(&mut self) { self.fill_index(); self.quotes_start(); self.linked = on(K::Live) || on(K::Remote); if self.linked { sync::start(self.client.clone(), self.tx.clone()); } if on(K::Remote) { self.announce(); } self.fetch(|c| { let (a, n, p) = c.me(); Ok(Msg::Admin(a, n, p)) }); self.show_tab(); if let Some(id) = self.wanted.take().filter(|_| !settings::kids()) { self.over.clear(); self.push(View::Detail(id), ""); } }
 
     // ---- playback
     /// `url` replaces the usual address; `sub` overrides the remembered subtitle.
@@ -653,7 +658,7 @@ impl App {
     fn job(&mut self, j: settings::Job) {
         use settings::Job;
         match j {
-            Job::Service(n) => self.form_open(n), Job::Phone => self.phone_link(), Job::PhoneOff => self.phone_unlink(),
+            Job::Who => self.who_open(), Job::Tell => self.ready_arrange(), Job::Service(n) => self.form_open(n), Job::Phone => self.phone_link(), Job::PhoneOff => self.phone_unlink(),
             Job::Kids => { self.pin_then = !self.prefs["pin"].is_object(); self.kids_start(); }
             Job::Pin => { let old = self.prefs["pin"].is_object(); self.pin_then = old; self.pin = Some(kids::Pin::new(if old { kids::Why::Leave } else { kids::Why::New }, if old { tr("Zuerst die bisherige") } else { "" })); }
             Job::Refresh => { self.renew(); self.indexed = None; self.fill_index(); self.say(tr("Wird neu geladen")); }
@@ -662,7 +667,7 @@ impl App {
             Job::SignOut => {
                 if self.client.readonly { return self.say("Testmodus: nichts geändert"); }
                 let c = self.client.clone(); thread::spawn(move || { let _ = c.post("/Sessions/Logout", &json!({})); });
-                self.on_msg(Msg::SignedOut); save_session(&self.session, &self.client);
+                self.on_msg(Msg::SignedOut); self.keep_session();
             }
         }
     }
@@ -739,6 +744,8 @@ impl App {
         // The server needs a moment to store the position.
         self.fetch(|_| { thread::sleep(Duration::from_millis(900)); Ok(Msg::Changed) });
     }
+    /// Back on screen. A started app that is already running only hears that it was chosen; its window it has to bring up itself.
+    fn front(&mut self) { unsafe { (self.g.sdl.SDL_ShowWindow)(self.window); (self.g.sdl.SDL_RestoreWindow)(self.window); (self.g.sdl.SDL_RaiseWindow)(self.window); } self.dirty = true; log!("window to the front"); }
     /// Parameters of a start, also while the app is already running.
     fn asked(&mut self, v: &Value) {
         if let Some(a) = cam::parse(&v["camera"]) { self.cam_open(a); }
@@ -750,7 +757,7 @@ impl App {
             LIFE => {
                 // Parameters may hold keys to a camera: only their names are noted.
                 log!("system: {} {:?}", v["event"].as_str().unwrap_or("-"), v["parameters"].as_object().map(|o| o.keys().collect::<Vec<_>>()));
-                match v["event"].as_str() { Some("close") => self.quit = true, Some("relaunch") => self.asked(&v["parameters"]), _ => {} } return;
+                match v["event"].as_str() { Some("close") => self.quit = true, Some("relaunch") => { self.front(); self.asked(&v["parameters"]); } _ => {} } return;
             }
             LOCALE => {
                 let Some(at) = v["settings"]["localeInfo"]["locales"]["UI"].as_str() else { log!("language of the TV: {v}"); return };
@@ -843,7 +850,7 @@ impl App {
         self.context = Some((i, a, 0)); self.context_at = Instant::now(); self.press = None; self.pressed = None;
     }
     /// A page lies open with nothing in front of it.
-    fn bare(&self) -> bool { !self.full() && self.pin.is_none() && self.form.is_none() && self.surprise.is_none() && self.review.is_none() && self.map.is_none() && self.pairing.is_none() && self.signed_in && self.context.is_none() && !self.sheet.on }
+    fn bare(&self) -> bool { !self.full() && self.who.is_none() && self.pin.is_none() && self.form.is_none() && self.surprise.is_none() && self.review.is_none() && self.map.is_none() && self.pairing.is_none() && self.signed_in && self.context.is_none() && !self.sheet.on }
     /// OK: on a card it acts on release, so that holding it can open the menu.
     fn on_ok(&mut self, down: bool) {
         self.dirty = true;
@@ -865,6 +872,7 @@ impl App {
         if self.fine.drop() && k == Key::Back { return; }
         if self.pairing.take().is_some() { return; }
         if self.pin.is_some() { return self.pin_key(k); }
+        if self.who.is_some() && !self.full() { return self.who_key(k); }
         if self.review.is_some() && !self.full() { return self.review_key(k); }
         if self.map.is_some() && !self.full() { return self.map_key(k); }
         if self.form.is_some() { return self.form_key(k); }
@@ -942,6 +950,8 @@ impl App {
         }
         if self.on_tabs && self.over.is_empty() {
             if settings::kids() { match k { Key::Down | Key::Left => self.on_tabs = false, Key::Ok => self.pin = Some(kids::Pin::new(kids::Why::Leave, tr("Hier geht es für Erwachsene hinaus"))), _ => {} } return; }
+            if self.face { match k { Key::Ok => self.who_open(), Key::Left => { self.face = false; self.tab_at = SETUP; self.focus_at = Instant::now(); } Key::Right => { self.face = false; self.tab_at = SEARCH; self.focus_at = Instant::now(); } Key::Down => { self.face = false; self.on_tabs = false; self.focus_at = Instant::now(); } _ => {} } return; }
+            if (k, self.tab_at) == (Key::Right, SETUP) || (k, self.tab_at) == (Key::Left, SEARCH) { self.face = true; self.tab_at = self.tab; return; }
             match k {
                 Key::Left | Key::Right => { self.tab_at = Self::tab_beside(self.tab_at, if k == Key::Left { ORDER.len() - 1 } else { 1 }); self.focus_at = Instant::now(); self.fetch_tab(self.tab_at); }
                 Key::Down | Key::Ok => { if self.tab != self.tab_at { self.go_tab(self.tab_at); } self.on_tabs = false; self.focus_at = Instant::now(); }
@@ -1011,6 +1021,7 @@ impl App {
         if self.full() { self.osd = Instant::now(); self.calm = false; }
         if self.fine_motion() { return; }
         self.hover = self.hit();
+        if !matches!(self.hover, Some(Hit::Me)) { self.face = false; }
         // Off the bar again without opening anything: the mark goes back to the open tab.
         if !matches!(self.hover, Some(Hit::Tab(_))) { self.aim.off(); if self.on_tabs { self.tab_at = self.tab; } }
         if self.strip_motion() { return; }
@@ -1028,7 +1039,7 @@ impl App {
             Hit::Letter(_) => {}
             Hit::Pick(n) => if let Some(x) = &mut self.surprise { x.at = n; },
             Hit::Node(n) => if let Some(m) = &mut self.map { m.at = n; },
-            Hit::Lock => self.on_tabs = true, Hit::Pad(n) => if let Some(p) = &mut self.pin { p.at = n; },
+            Hit::Me => { self.on_tabs = true; self.face = true; } Hit::Face(n) => self.who_hover(n), Hit::Lock => self.on_tabs = true, Hit::Pad(n) => if let Some(p) = &mut self.pin { p.at = n; },
             Hit::Part(n) => { self.on_tabs = false; self.panel.right = false; if self.panel.part != n { self.panel.part = n; self.panel.line = 0; } }
             Hit::Line(n) => { self.on_tabs = false; self.panel.right = true; if self.panel.line != n { self.panel.line = n; self.panel.sure = None; } }
             Hit::Opt(n) => if self.panel.pick.is_some() { self.panel.pick = Some(n); },
@@ -1073,13 +1084,13 @@ impl App {
                 Ctl::Return => self.fine_back(),
                 Ctl::Bar => if let Some(dur) = self.player.as_ref().map(|p| p.dur).filter(|d| *d > 0) { self.fine_go((self.mouse.0 - LEFT).clamp(0, WIDE) as i64 * dur / WIDE as i64); },
             } }
-            Hit::Lock | Hit::Node(_) | Hit::Pad(_) | Hit::Pick(_) | Hit::Card(..) | Hit::Button(_) | Hit::Key(_) | Hit::Found(_) | Hit::Act(_) | Hit::Line(_) | Hit::Opt(_) | Hit::Login(_) | Hit::Board(..) => self.on_key(Key::Ok),
+            Hit::Me | Hit::Face(_) | Hit::Lock | Hit::Node(_) | Hit::Pad(_) | Hit::Pick(_) | Hit::Card(..) | Hit::Button(_) | Hit::Key(_) | Hit::Found(_) | Hit::Act(_) | Hit::Line(_) | Hit::Opt(_) | Hit::Login(_) | Hit::Board(..) => self.on_key(Key::Ok),
         }
     }
     /// Letters from a real keyboard; typing anywhere leads to the search.
     fn on_letter(&mut self, sym: i32, shift: bool) -> bool {
         if self.pin.is_some() { if let Some(c) = char::from_u32(sym as u32).filter(char::is_ascii_digit) { self.pin_digit(c); } return true; }
-        if self.surprise.is_some() || self.review.is_some() || self.map.is_some() || self.pairing.is_some() { return true; }
+        if self.who.is_some() || self.surprise.is_some() || self.review.is_some() || self.map.is_some() || self.pairing.is_some() { return true; }
         if self.form.is_some() { let c = char::from_u32(sym as u32).filter(|_| matches!(sym, 0x20..=0x7e)); self.dirty = true; if sym == 8 { self.form_type(login::Typed::Delete); } else if let Some(c) = c { self.form_type(login::Typed::Char(if shift { c.to_ascii_uppercase() } else { c })); } return true; }
         if settings::kids() && self.signed_in { return true; }
         if self.full() || self.context.is_some() || self.sheet.on { return false; }
@@ -1096,7 +1107,7 @@ impl App {
     fn on_wheel(&mut self, dy: i32) {
         self.dirty = true;
         let k = if dy > 0 { Key::Up } else { Key::Down };
-        if self.pin.is_some() || self.form.is_some() || self.surprise.is_some() || self.review.is_some() || self.map.is_some() || self.pairing.is_some() { return; }
+        if self.who.is_some() || self.pin.is_some() || self.form.is_some() || self.surprise.is_some() || self.review.is_some() || self.map.is_some() || self.pairing.is_some() { return; }
         if self.context.is_some() || self.sheet.on || self.menu.is_some() { return self.on_key(k); }
         if self.full() || !self.signed_in { return; }
         if self.on_tabs { if dy < 0 { self.on_tabs = false; } else { return; } }
@@ -1108,7 +1119,7 @@ impl App {
     fn tick_input(&mut self) {
         if self.press.is_some_and(|t| t.elapsed() > LONG) { self.press = None; self.pressed = None; self.open_context(); self.dirty = true; }
         // Tabs open once the focus or the pointer rests on them; no click needed.
-        if !self.on_tabs || !self.over.is_empty() { return; }
+        if !self.on_tabs || !self.over.is_empty() { self.face = false; return; }
         if self.pointer { if self.bare() && self.menu.is_none() { if let Some(n) = self.aim.due(Instant::now()).filter(|n| *n != self.tab) { self.go_tab(n); self.dirty = true; } } }
         else if self.tab != self.tab_at && self.focus_at.elapsed() > Duration::from_millis(200) { self.go_tab(self.tab_at); self.dirty = true; }
     }
@@ -1181,18 +1192,18 @@ fn run() -> Result<(), String> {
     let cfg = read_json(&dir.join("config.json"));
     // Development aid: {"testServer": "..."} runs against a mock and never touches the saved sign-in.
     let test = args["testServer"].as_str();
-        let wanted = args["itemId"].as_str().and_then(|i| phone::title_id(&format!("/open/{i}")));
+    let wanted = args["itemId"].as_str().and_then(|i| phone::title_id(&format!("/open/{i}")));
     let session = data.join(if test.is_some() { "test-session.json" } else { "session.json" });
     let old = if test.is_some() { Value::Null } else { read_json(&session) };
     let server = test.or(old["server"].as_str()).or(cfg["server"].as_str()).unwrap_or("");
     let mut client = Client::new(server, old["device"].as_str().unwrap_or(&new_device()));
     client.readonly = args["quiet"] == true && test.is_none();
     client.token = old["token"].as_str().unwrap_or("").into(); client.user = old["user"].as_str().unwrap_or("").into();
-    let signed_in = !client.token.is_empty();
+    let signed_in = !client.token.is_empty(); let profiles = who::read(&old); let wishes_at = data.join(if test.is_some() { "test-wishes.json" } else { "wishes.json" });
 
     let sdl: &'static Sdl = Box::leak(Box::new(Sdl::load()?));
     let err = || unsafe { string((sdl.SDL_GetError)()) };
-    let renderer = unsafe {
+    let (window, renderer) = unsafe {
         for (k, v) in [("SDL_WEBOS_ACCESS_POLICY_KEYS_BACK", "true"), ("SDL_RENDER_SCALE_QUALITY", "1"), ("SDL_WEBOS_CURSOR_SLEEP_TIME", "3000"), ("SDL_WEBOS_REGISTER_APP", "false")] { (sdl.SDL_SetHint)(cstr(k).as_ptr(), cstr(v).as_ptr()); }
         if (sdl.SDL_Init)(0x20) != 0 { return Err(err()); }
         for (k, v) in [(0, 8), (1, 8), (2, 8), (3, 8)] { (sdl.SDL_GL_SetAttribute)(k, v); }
@@ -1200,7 +1211,7 @@ fn run() -> Result<(), String> {
         if w.is_null() { return Err(err()); }
         let r = (sdl.SDL_CreateRenderer)(w, -1, 0x2 | 0x4);
         if r.is_null() { return Err(err()); }
-        r
+        (w, r)
     };
     let g = Gfx::new(sdl, Ttf::load()?, renderer);
     let luna = luna::Luna::connect(&[APP, "com.webos.media.client.cherryfin", ""])?;
@@ -1228,15 +1239,15 @@ fn run() -> Result<(), String> {
         pics: HashMap::new(), ready: VecDeque::new(), jobs, tick: 0, dt: 0.0, moving: false, lifts: HashMap::new(), pill: Default::default(), sheet: Default::default(), hero: (String::new(), now), back: Default::default(), back_at: now, thumb: String::new(),
         player: None, generation: 0, osd: now, reported: now, play_session: String::new(),
         stamp: std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0), next: None, parts: Parts::default(), stars: HashMap::new(), rescued: HashMap::new(), spare: match args["rescue"].as_i64() { Some(1) => Some(REPACK), Some(2) => Some(Level { w: 1920, h: 1080, mbit: 6 }), _ => None }, hint: None, osd_tick: 0, tech: false, offers: None, offer_hidden: false, cut_hidden: -1, alone: 0, sleep: None, panel: Default::default(), view: Default::default(), me: String::new(), hz: 0, minute: 0, leaving: None,
-        bar: None, calm: false, mini: None, edge: None, strip: Default::default(), fine: Default::default(), rest: false, left: None, news: None, note_at: None, added: 0, admin: false, services: discover::Services::load(&data.join(services_name)), told: told::Told::load(data.join(if test.is_some() { "test-texts.json" } else { "texts.json" })), services_at: data.join(services_name), form: None, surprise: None, pin: None, pin_wrong: 0, pin_wait: None, pin_then: false, cam: None, cam_turn: 0, pairing: None, review: None, group: None, groups: None, group_want: None, offset: 0, clock_at: None, linked: false, push: Default::default(), warm: Default::default(), asked_at: now, second: Default::default(), reader: Default::default(), lines_at: data.join(if test.is_some() { "test-lines" } else { "lines" }), found: Default::default(), know: Default::default(), map: None, cast: None, quit: false, dirty: true, menu: None, look: motion::Look::new(Rect { x: W - LEFT - 76, y: H - 240, w: 76, h: 76 }), subs: None, sub_note: None, sub_key: None, sub_drawn: Drawn::Text(vec![]), picks: HashMap::new(), quality: HashMap::new(), quiet: args["quiet"] == true };
+        profiles, who: None, face: false, ready_for: ready::Ready::new(&read_json(&wishes_at)), wishes_at, testing: test.is_some(), window, port: 0, tube: None, fresh: Default::default(), bar: None, calm: false, mini: None, edge: None, strip: Default::default(), fine: Default::default(), rest: false, left: None, news: None, note_at: None, added: 0, admin: false, services: discover::Services::load(&data.join(services_name)), told: told::Told::load(data.join(if test.is_some() { "test-texts.json" } else { "texts.json" })), services_at: data.join(services_name), form: None, surprise: None, pin: None, pin_wrong: 0, pin_wait: None, pin_then: false, cam: None, cam_turn: 0, pairing: None, review: None, group: None, groups: None, group_want: None, offset: 0, clock_at: None, linked: false, push: Default::default(), warm: Default::default(), asked_at: now, second: Default::default(), reader: Default::default(), lines_at: data.join(if test.is_some() { "test-lines" } else { "lines" }), found: Default::default(), know: Default::default(), map: None, cast: None, quit: false, dirty: true, menu: None, look: motion::Look::new(Rect { x: W - LEFT - 76, y: H - 240, w: 76, h: 76 }), subs: None, sub_note: None, sub_key: None, sub_drawn: Drawn::Text(vec![]), picks: HashMap::new(), quality: HashMap::new(), quiet: args["quiet"] == true };
     let mut hz = 0; unsafe { (sdl.SDL_webOSGetRefreshRate)(&mut hz); }
     settings::set_kids(app.prefs["kids"] == true && app.prefs["pin"].is_object()); app.renew();
     app.hz = hz; app.tab = Some(match get(K::First) { 6 => SEARCH, 9 => 6, n => n as usize }).filter(|n| App::tab_shown(*n) && !settings::kids()).unwrap_or(0); app.tab_at = app.tab;
     log!("start, signed in: {signed_in}, panel {hz} Hz");
-    if signed_in { app.begin(); } else { app.sign_in(); }
+    if signed_in { app.begin(); if on(K::Ask) && app.profiles.len() > 1 && app.wanted.is_none() && args["camera"].is_null() { app.who_show(); } } else { app.sign_in(); if !app.profiles.is_empty() { app.who_open(); } }
     if app.linked_phone() { app.key = app.prefs["phone"].as_str().unwrap_or("").into(); }
     if let Some(a) = cam::parse(&args["camera"]) { app.cam_open(a); }
-    phone::local(app.tx.clone());
+    app.port = phone::local(app.tx.clone());
     // Development aid: {"testUrl": "...", "width":…, "height":…} plays a file without Jellyfin.
     if let Some(u) = args["testUrl"].as_str() {
         app.play(Item { id: "test".into(), title: "Testdatei".into(), width: args["width"].as_i64().unwrap_or(1920) as i32, height: args["height"].as_i64().unwrap_or(1080) as i32, ..Item::default() }, Some(u.into()), None);
@@ -1288,7 +1299,7 @@ fn run() -> Result<(), String> {
         while let Some([_, x, y, w]) = mouse.pop_front_if(|m| m[0] <= begun.elapsed().as_millis() as i64) { app.on_motion(x as i32, y as i32); match w { 0 => {} 100 | 101 => app.on_click(w == 100), _ => app.on_wheel(w as i32) } }
         while let Ok(m) = app.rx.try_recv() { app.on_msg(m); app.tell_cards(); }
         for (t, v) in app.luna.poll() { app.on_luna(t, v); }
-        app.group_tick(); app.cam_tick(); app.push_tick();
+        app.group_tick(); app.cam_tick(); app.push_tick(); app.ready_tick();
         if let Some(p) = &mut app.player { p.tick(&app.luna); }
         if app.player.as_ref().is_some_and(|p| p.started) && app.reported.elapsed() > Duration::from_secs(10) { app.report("/Progress"); }
         app.dt = motion::steady(last.elapsed().as_secs_f32().min(0.05)) / slow; last = Instant::now();

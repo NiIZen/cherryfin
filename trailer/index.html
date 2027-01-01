@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Trailer</title><style>html,body{margin:0;height:100%;background:#000}</style></head><body><script>
+// The app itself serves the page with YouTube's player: that one wants to know who embeds it.
+function params() { try { return JSON.parse((window.PalmSystem || window.webOSSystem).launchParams || '{}'); } catch (e) { return {}; } }
+var p = params(), id = p.id || '', port = +p.port || 8098;
+if (/^[\w-]{11}$/.test(id)) location.replace('http://127.0.0.1:' + port + '/trailer/' + id); else window.close();
+</script></body></html>

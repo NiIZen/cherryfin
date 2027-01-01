@@ -1,0 +1,17 @@
+{
+  "id": "org.cherryfin.nativetv.trailer",
+  "version": "0.9.9",
+  "vendor": "Cherryfin",
+  "type": "web",
+  "main": "index.html",
+  "title": "Cherryfin Trailer",
+  "appDescription": "Plays YouTube trailers inside Cherryfin Native",
+  "icon": "icon.png",
+  "iconColor": "#120a0e",
+  "bgColor": "#000000",
+  "splashBackground": "",
+  "noSplashOnLaunch": true,
+  "visible": false,
+  "disableBackHistoryAPI": true,
+  "resolution": "1920x1080"
+}

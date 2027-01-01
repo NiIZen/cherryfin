@@ -155,7 +155,7 @@ pub fn owned<'a>(library: &'a [Item], i: &Item) -> Option<&'a Item> { library.it
 pub fn request(sv: &Services, i: &Item) -> Result<(), String> {
     let x = sv.0[SEERR].as_ref().ok_or("Seerr ist nicht verbunden")?;
     let id: i64 = i.tmdb_id.parse().map_err(|_| "Seerr kennt diesen Titel nicht")?;
-    let mut b = json!({ "mediaType": i.series, "mediaId": id }); if i.series == "tv" { b["seasons"] = json!("all"); }
+    let mut b = json!({ "mediaType": i.series, "mediaId": id }); if i.series == "tv" { b["seasons"] = i.set.parse::<i64>().map_or(json!("all"), |n| json!([n])); }
     web::call(&format!("{}/api/v1/request", x.url), Some(&x.key), Some(&b.to_string()), 20).map(|_| ()).map_err(|e| match e.as_str() { "HTTP 409" => "Ist schon angefragt".into(), "HTTP 403" => "Seerr erlaubt dir das nicht (Rechte oder Kontingent)".into(), _ => format!("Seerr: {e}") })
 }
 

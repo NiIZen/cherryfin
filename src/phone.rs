@@ -132,8 +132,10 @@ impl Phone {
 pub fn title_id(path: &str) -> Option<String> { path.strip_prefix("/open/").filter(|i| !i.is_empty() && i.len() < 40 && i.bytes().all(|b| b.is_ascii_alphanumeric())).map(String::from) }
 /// Lets the launcher on this TV open a title while the app is already running, where launch parameters do not arrive.
 /// Only reachable from the TV itself, and all it can do is show a title's page.
-pub fn local(tx: Sender<Msg>) {
-    let l = match TcpListener::bind("127.0.0.1:8098") { Ok(l) => l, Err(e) => { log!("launcher port: {e}"); return; } };
+/// The page for trailers comes from here as well and says when it is done. Returns the port, 0 without one.
+pub fn local(tx: Sender<Msg>) -> u16 {
+    let l = match TcpListener::bind("127.0.0.1:8098").or_else(|_| TcpListener::bind("127.0.0.1:0")) { Ok(l) => l, Err(e) => { log!("launcher port: {e}"); return 0; } };
+    let port = l.local_addr().map_or(0, |a| a.port());
     thread::spawn(move || for mut c in l.incoming().flatten() {
         let _ = c.set_read_timeout(Some(Duration::from_millis(700)));
         let (mut b, mut part) = (vec![], [0u8; 1024]);
@@ -142,10 +144,17 @@ pub fn local(tx: Sender<Msg>) {
             if let Some(r) = parse(&b) { break Some(r); }
             if b.len() > 8000 { break None; }
         };
+        if let Some((m, rest)) = r.as_ref().and_then(|r| Some((r.0.as_str(), r.1.strip_prefix("/trailer/")?))) {
+            let page = if m == "GET" && crate::trailer::good(rest) { include_str!("trailer.html") } else { "" };
+            let _ = write!(c, "HTTP/1.1 {}\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n{page}", if m == "GET" && page.is_empty() { "404 Not Found" } else { "200 OK" }, page.len());
+            if m == "POST" { if let Some(m) = crate::trailer::word(rest) { if tx.send(m).is_err() { return; } } }
+            continue;
+        }
         let id = r.filter(|r| r.0 == "POST").and_then(|r| title_id(&r.1));
         let _ = write!(c, "HTTP/1.1 {}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n", if id.is_some() { "204 No Content" } else { "404 Not Found" });
         if let Some(id) = id { if tx.send(Msg::Open(id)).is_err() { return; } }
     });
+    port
 }
 
 #[cfg(test)]

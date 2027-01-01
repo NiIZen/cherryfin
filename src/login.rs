@@ -1,6 +1,6 @@
 //! Signing in: phone (QR code), Quick Connect, or profile and password with the remote. The password is never stored or logged.
 use crate::lang::{tf, tr};
-use crate::{dl::*, gfx::*, jellyfin::*, log, page::LEFT, phone, save_session, ui::*, App, Hit, How, Key, Msg};
+use crate::{dl::*, gfx::*, jellyfin::*, log, page::LEFT, phone, ui::*, App, Hit, How, Key, Msg};
 use std::{sync::atomic::{AtomicUsize, Ordering}, thread, time::{Duration, Instant}};
 
 /// Counts sign-in attempts; workers of an older one stop.
@@ -95,7 +95,7 @@ impl App {
         log!("signed in"); self.client.token = token; self.client.user = user; self.signed_in = true; self.notice.clear();
         self.login = crate::login::Login::default();
         *self.shared.lock().unwrap() = self.client.clone();
-        save_session(&self.session, &self.client);
+        self.who_in(String::new(), false);
         self.begin();
     }
     /// Signs in with a name and password, on another server if an address is given.
@@ -122,7 +122,7 @@ impl App {
     pub fn set_server(&mut self, address: String) { self.client.server = address; *self.shared.lock().unwrap() = self.client.clone(); }
 
     // ---- input
-    fn edit(&mut self, f: Field) { self.login.stage = Stage::Type(f); self.login.board = Board { row: 1, ..Board::default() }; self.notice.clear(); }
+    pub fn edit(&mut self, f: Field) { self.login.stage = Stage::Type(f); self.login.board = Board { row: 1, ..Board::default() }; self.notice.clear(); }
     pub fn login_done(&mut self) {
         match self.login.stage {
             Stage::Type(Field::Name) => if !self.login.name.trim().is_empty() { self.login.password.clear(); self.edit(Field::Password) },
@@ -141,7 +141,7 @@ impl App {
     pub fn login_key(&mut self, k: Key) {
         let n = self.login.entries();
         match (self.login.stage, k) {
-            (Stage::Main, Key::Back) => self.quit = true,
+            (Stage::Main, Key::Back) => if self.profiles.is_empty() { self.quit = true; } else { self.who_open(); },
             (Stage::Type(Field::Password), Key::Back) if !self.login.users.iter().any(|u| u.0.title == self.login.name) => self.edit(Field::Name),
             (Stage::Type(Field::Address), Key::Back) => { self.login.stage = Stage::Servers; self.notice.clear(); }
             (_, Key::Back) => { self.login.stage = Stage::Main; self.login.at = 0; self.notice.clear(); }

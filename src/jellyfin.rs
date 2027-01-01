@@ -417,7 +417,7 @@ impl Client {
 
     /// Whether this account may change the library.
     /// Whether the account may change the library, and its name.
-    pub fn me(&self) -> (bool, String) { self.get("/Users/Me").map_or((false, String::new()), |v| (v["Policy"]["IsAdministrator"] == true, s(&v, "Name"))) }
+    pub fn me(&self) -> (bool, String, bool) { self.get("/Users/Me").map_or((false, String::new(), false), |v| (v["Policy"]["IsAdministrator"] == true, s(&v, "Name"), v["PrimaryImageTag"].is_string())) }
     /// Lets the server fetch and keep a picture for a title.
     pub fn use_picture(&self, id: &str, kind: &str, url: &str) -> Result<(), String> {
         if self.readonly { return Err("Testmodus: nichts geändert".into()); }

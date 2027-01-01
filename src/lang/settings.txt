@@ -276,6 +276,18 @@ Die meistgesuchten Filme der Woche|The most searched movies of the week|Les film
 Beliebte Filme bei TMDb|Popular movies on TMDb|Films populaires sur TMDb|Películas populares en TMDb|Film popolari su TMDb|Populaire films bij TMDb
 Beliebte Serien bei TMDb|Popular shows on TMDb|Séries populaires sur TMDb|Series populares en TMDb|Serie popolari su TMDb|Populaire series bij TMDb
 Fehlende Titel zeigen|Show missing titles|Afficher les titres manquants|Mostrar los títulos que faltan|Mostra i titoli mancanti|Ontbrekende titels tonen
+Profil wechseln|Switch profile|Changer de profil|Cambiar de perfil|Cambia profilo|Van profiel wisselen
+Jeder behält seinen eigenen Stand, ohne sich neu anzumelden|Everyone keeps their own progress without signing in again|Chacun garde sa progression sans se reconnecter|Cada uno conserva su progreso sin volver a iniciar sesión|Ognuno mantiene i propri progressi senza accedere di nuovo|Iedereen houdt de eigen voortgang, zonder opnieuw aan te melden
+Auch bei ausgeschaltetem Fernseher melden|Notify even when the TV is off|Prévenir même quand le téléviseur est éteint|Avisar aunque el televisor esté apagado|Avvisa anche a televisore spento|Ook melden als de tv uit is
+Richtet in Seerr eine Mitteilung an Home Assistant ein|Sets up a notification to Home Assistant in Seerr|Configure dans Seerr une notification vers Home Assistant|Configura en Seerr un aviso a Home Assistant|Configura in Seerr una notifica a Home Assistant|Stelt in Seerr een melding aan Home Assistant in
+Mitteilung, wenn Angefragtes da ist|Notify when a request has arrived|Prévenir quand une demande est disponible|Avisar cuando llegue algo solicitado|Avvisa quando una richiesta è disponibile|Melden als iets aangevraagds er is
+Am Fernseher, und am Handy über Home Assistant|On the TV, and on the phone through Home Assistant|Sur le téléviseur, et sur le téléphone via Home Assistant|En el televisor y en el móvil a través de Home Assistant|Sul televisore e sul telefono tramite Home Assistant|Op de tv, en op de telefoon via Home Assistant
+Beim Öffnen fragen, wer schaut|Ask who is watching on start|Demander qui regarde à l’ouverture|Preguntar quién ve al abrir|Chiedi chi guarda all’apertura|Bij het openen vragen wie er kijkt
+Ab zwei Profilen|With two or more profiles|À partir de deux profils|A partir de dos perfiles|Da due profili in su|Vanaf twee profielen
+Wenn etwas Angefragtes da ist|When a request has arrived|Quand une demande est disponible|Cuando llega algo solicitado|Quando una richiesta è disponibile|Als iets aangevraagds er is
+Profile|Profiles|Profils|Perfiles|Profili|Profielen
+Neue Staffeln auf der Serienseite|New seasons on the show page|Nouvelles saisons sur la page de la série|Temporadas nuevas en la página de la serie|Nuove stagioni nella pagina della serie|Nieuwe seizoenen op de seriepagina
+Angekündigte und erschienene, die noch nicht in deiner Bibliothek sind|Announced and released ones that are not in your library yet|Annoncées ou sorties, mais pas encore dans votre médiathèque|Anunciadas y estrenadas que aún no están en tu biblioteca|Annunciate e uscite che non sono ancora nella tua libreria|Aangekondigde en verschenen seizoenen die nog niet in je bibliotheek staan
 Stehen hinter denen, die du schon hast|Listed after the ones you already have|Placés après ceux que vous avez déjà|Van detrás de los que ya tienes|Dopo quelli che hai già|Staan achter de titels die je al hebt
 Kalender zeigt die nächsten|Calendar shows the next|Le calendrier montre les prochains|El calendario muestra los próximos|Il calendario mostra i prossimi|Kalender toont de komende
 7 Tage|7 days|7 jours|7 días|7 giorni|7 dagen

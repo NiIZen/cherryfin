@@ -65,7 +65,7 @@ impl App {
         if self.kids_done(&i.id) { return self.tell(tr("Für heute ist Schluss. Morgen geht es weiter!")); }
         if self.group.is_some() { return self.group_queue(&i.id, i.resume_ms); }
         if self.player.is_some() { self.finish(); } self.mini = None;
-        self.surprise = None; self.review = None; self.map = None; self.form = None; self.pairing = None; self.context = None; self.sheet.on = false; self.pin = None;
+        self.who = None; self.surprise = None; self.review = None; self.map = None; self.form = None; self.pairing = None; self.context = None; self.sheet.on = false; self.pin = None;
         self.play(i, None, None);
     }
     fn volume(&mut self, by: i32) {

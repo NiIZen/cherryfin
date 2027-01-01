@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Trailer</title><style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0}
+</style></head><body><script>
+// Plays one trailer in YouTube's own embedded player. Served by the app to this TV only.
+// All web apps of the TV share their cookies, and removing one clears those of every site it opened: with youtube.com here
+// the YouTube app would be signed out. So the player comes from the address without cookies and is steered by messages,
+// since YouTube's script for that only exists at the other address.
+var NONE = 'https://www.youtube-nocookie.com', id = location.pathname.split('/').pop(), film, over = false, state = -1, at = 0, heard = false;
+function tell(what) { try { var r = new XMLHttpRequest(); r.open('POST', '/trailer/' + what, true); r.send(); } catch (e) {} }
+function leave(what) { if (over) return; over = true; tell(what); if (film) film.remove(); setTimeout(function () { window.close(); }, 250); }
+function post(m) { m.id = 1; m.channel = 'widget'; if (film && film.contentWindow) film.contentWindow.postMessage(JSON.stringify(m), NONE); }
+function ask(f, a) { post({ event: 'command', func: f, args: a || [] }); }
+function now(s) { if (typeof s !== 'number' || s === state) return; var was = state; state = s; tell('state' + s); if (s === 0 && was > 0) leave('done'); }
+window.addEventListener('message', function (e) {
+  if (e.origin !== NONE || over) return;
+  var m; try { m = JSON.parse(e.data); } catch (x) { return; }
+  if (!heard) { heard = true; ask('addEventListener', ['onError']); ask('addEventListener', ['onStateChange']); ask('playVideo'); hold(); }
+  if (m.event === 'onError') { tell('error' + m.info); return leave('tube/' + id); }
+  if (m.event === 'onStateChange') now(m.info);
+  if (m.info && typeof m.info === 'object') { if (typeof m.info.currentTime === 'number') at = m.info.currentTime; now(m.info.playerState); }
+});
+// Keys have to arrive here, not inside the player.
+function hold() { window.focus(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
+window.addEventListener('blur', function () { setTimeout(hold, 120); });
+function jump(t) { at = Math.max(0, at + t); ask('seekTo', [at, true]); }
+document.addEventListener('keydown', function (e) {
+  var k = e.keyCode;
+  if (k === 461 || k === 27 || k === 413) leave('done');
+  else if (k === 13 || k === 10252) ask(state === 1 ? 'pauseVideo' : 'playVideo');
+  else if (k === 415) ask('playVideo'); else if (k === 19) ask('pauseVideo');
+  else if (k === 37 || k === 412) jump(-10);
+  else if (k === 39 || k === 417) jump(10);
+  else return;
+  e.preventDefault();
+});
+// Off screen it must not go on talking.
+document.addEventListener('visibilitychange', function () { if (document.hidden) ask('pauseVideo'); });
+// Chosen again while the last one is still open.
+document.addEventListener('webOSRelaunch', function (e) { var n = e.detail && e.detail.id; if (/^[\w-]{11}$/.test(n || '')) location.replace('/trailer/' + n); });
+if (/^[\w-]{11}$/.test(id)) {
+  film = document.createElement('iframe'); film.tabIndex = -1; film.allow = 'autoplay; encrypted-media';
+  film.src = NONE + '/embed/' + id + '?autoplay=1&controls=1&rel=0&playsinline=1&fs=0&disablekb=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+  document.body.appendChild(film);
+  // The player answers once it is there and has been greeted.
+  var t = setInterval(function () { if (heard || over) clearInterval(t); else post({ event: 'listening' }); }, 250);
+}
+// Without an answer from YouTube its own app takes over.
+setTimeout(function () { if (!heard) { tell('slow'); leave('tube/' + id); } }, 12000);
+</script></body></html>

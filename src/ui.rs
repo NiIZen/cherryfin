@@ -34,7 +34,7 @@ fn hidden(i: &Item) -> bool { on(K::Spoiler) && i.kind == Kind::Episode && !i.pl
 /// Picture for a card: cache key and server path.
 fn art(i: &Item, s: Shape) -> Option<(String, String)> {
     if i.kind == Kind::Picture { return Some((format!("o{}", i.other), i.other.clone())); }
-    if matches!(i.kind, Kind::Wish | Kind::Soon) { return (!i.other.is_empty()).then(|| (format!("{}o{}", s as u8, i.other), i.other.clone())); }
+    if matches!(i.kind, Kind::Wish | Kind::Soon) { if !i.other.is_empty() || i.backdrop_of.is_empty() { return (!i.other.is_empty()).then(|| (format!("{}o{}", s as u8, i.other), i.other.clone())); } }
     if i.kind == Kind::Scene && s == Shape::Wide { if let Some(t) = &i.trick { return Some((format!("w{}-{}", i.series, i.resume_ms), format!("/Videos/{}/Trickplay/{}/{}.jpg?mediaSourceId={}", i.series, t.w, t.tile(i.resume_ms).0, i.source))); } }
     let [w, h, _, _] = size(s);
     let (w, h) = (w * 11 / 10, h * 11 / 10);
@@ -81,7 +81,7 @@ impl App {
         if self.setup() && !self.full() { let l = settings::lines(self.panel.part, &self.facts()); let (n, p) = (self.panel.line, self.panel.pick); self.draw_choices(&l, n, p); }
         if !self.full() { self.draw_menu(); }
         self.draw_sheet();
-        if !self.full() { self.draw_surprise(); self.draw_review(); self.draw_map(); self.draw_form(); self.draw_mini(); }
+        if !self.full() { self.draw_surprise(); self.draw_review(); self.draw_map(); self.draw_form(); self.draw_mini(); self.draw_who(); }
         self.draw_context(); self.draw_pin(); self.draw_pairing();
         // Without signing in there is nothing to stand in front of, but the house may still show its camera.
         self.draw_cam();
@@ -107,7 +107,7 @@ impl App {
         if !self.over.is_empty() { return; }
         if settings::kids() { if get(K::Season) > 0 { self.draw_season(); } return self.draw_lock(); }
         if get(K::Season) > 0 && self.tab != SETUP { self.draw_season(); }
-        self.draw_tabs(); if on(K::Clock) { let t = local(0).0; let y = self.tabs.get(self.tab).map_or(0, |p| p.y as i32); self.g.print(&t, W - LEFT, 48 - y, 30, true, fade(WHITE, 0.85), 2); }
+        self.draw_tabs(); let y = self.tabs.get(self.tab).map_or(0, |p| p.y as i32); self.draw_me(32 - y); if on(K::Clock) { let t = local(0).0; self.g.print(&t, W - LEFT - 84, 48 - y, 30, true, fade(WHITE, 0.85), 2); }
     }
     /// Keeps a picture of the page before another one takes its place. `bar`: the bar stays.
     pub fn keep(&mut self, bar: bool) {
@@ -147,7 +147,7 @@ impl App {
         let wide = if mark == SEARCH { 56.0 } else { widths[mark] as f32 };
         if self.pill.1.x == 0.0 { self.pill = (Spring::at(to), Spring::at(wide)); }
         if self.pill.0.go(to, self.dt, 22.0, 0.85) | self.pill.1.go(wide, self.dt, 22.0, 1.0) { self.moving = true; }
-        let here = self.on_tabs && !self.mini_focus(); let on = self.lift((1, 0, 0), here);
+        let here = self.on_tabs && !self.face && !self.mini_focus(); let on = self.lift((1, 0, 0), here);
         let d = box_at(self.pill.0.x as i32, y + 6, self.pill.1.x.round() as i32, 56); self.g.ox = self.pill.0.x.fract();
         if on > 0.0 { self.g.shadow(d, 0.45 * on); }
         let c = accent(); let m = |v: u8| mix(255.0, v as f32, on) as u8; self.g.round(d, 28, Color { r: m(c.r), g: m(c.g), b: m(c.b), a: (50.0 + 205.0 * on) as u8 }); self.g.rim(d, 28, 1.0); self.g.ox = 0.0;
@@ -447,7 +447,7 @@ impl App {
             Shape::Poster if l > 0.02 || get(K::Labels) == 1 => { let a = if get(K::Labels) == 1 { mix(0.7, 1.0, l) } else { l }; let t = self.g.cut(&i.title, 25, true, at.w + 30); self.g.print(&t, mid, y, 25, true, fade(WHITE, a), 1); }
             Shape::Face => for (n, s) in [&i.title, &i.sub].into_iter().enumerate() { let t = self.g.cut(s, 24, n == 0, at.w + 50); self.g.print(&t, mid, y + n as i32 * 32, 24, n == 0, if n == 0 { WHITE } else { DIM }, 1); },
             Shape::Wide => {
-                let (a, b) = if detail { let (n, t) = i.sub.split_once(" · ").unwrap_or(("", &i.sub)); (t.to_string(), format!("{n}  ·  {}", minutes(i.runtime_ms))) }
+                let (a, b) = if detail && i.kind != Kind::Soon { let (n, t) = i.sub.split_once(" · ").unwrap_or(("", &i.sub)); (t.to_string(), format!("{n}  ·  {}", minutes(i.runtime_ms))) }
                     else if matches!(i.kind, Kind::Episode | Kind::Soon | Kind::Scene) { (i.title.clone(), i.sub.clone()) }
                     else if direct && i.resume_ms > 0 { (i.title.clone(), tf("Noch {}", &[&minutes(i.runtime_ms - i.resume_ms)])) } else { (i.title.clone(), String::new()) };
                 let (a, b) = (self.g.cut(&a, 26, true, at.w - 8), self.g.cut(&b, 24, false, at.w - 8));
@@ -733,11 +733,12 @@ impl App {
         self.g.pane(box_at(x, y, w, h), 34, Color { r: 44, g: 44, b: 50, a: 250 }, t);
         let title = if i.kind == Kind::Episode { i.sub.clone() } else { i.title.clone() };
         let title = self.g.cut(&title, 30, true, w - 80); self.g.print(&title, x + 40, y + 28, 30, true, fade(WHITE, t), 0);
+        let season = tf("Staffel {} anfragen", &[&i.set]);
         for (n, a) in acts.iter().enumerate() {
             let d = box_at(x + 20, y + 88 + n as i32 * 78, w - 40, 70); let on = n == at;
             if on { self.g.round(d, 22, fade(accent(), t)); self.g.rim(d, 22, t); }
             let (icon, text) = match a { Act::Play => (Icon::Play, if i.resume_ms > 0 { tr("Fortsetzen") } else { tr("Abspielen") }), Act::Restart => (Icon::Restart, tr("Von vorn abspielen")), Act::Details => (Icon::Text, if i.kind == Kind::Episode { tr("Zur Serie") } else { tr("Details") }),
-                Act::Seen => (Icon::Check, if i.played { tr("Als ungesehen markieren") } else { tr("Als gesehen markieren") }), Act::Pictures => (Icon::Photo, tr("Bilder ändern")), Act::Wish => (Icon::Plus, tr("Bei Seerr anfragen")), Act::Trailer => (Icon::Film, tr("Trailer ansehen")), Act::Info => (Icon::Info, tr("Worum geht es?")), Act::Rate | Act::Options => (Icon::Tune, tr("Einstellungen")), Act::Drop => (Icon::Check, tr("Szene entfernen")), Act::Use => (Icon::Check, tr("Dieses Bild verwenden")), Act::Favorite => (Icon::Heart, if i.favorite { tr("Aus Favoriten entfernen") } else { tr("Zu Favoriten") }) };
+                Act::Seen => (Icon::Check, if i.played { tr("Als ungesehen markieren") } else { tr("Als gesehen markieren") }), Act::Pictures => (Icon::Photo, tr("Bilder ändern")), Act::Wish => (Icon::Plus, if crate::fresh::known(&i) { season.as_str() } else { tr("Bei Seerr anfragen") }), Act::Trailer => (Icon::Film, tr("Trailer ansehen")), Act::Info => (Icon::Info, tr("Worum geht es?")), Act::Rate | Act::Options => (Icon::Tune, tr("Einstellungen")), Act::Drop => (Icon::Check, tr("Szene entfernen")), Act::Use => (Icon::Check, tr("Dieses Bild verwenden")), Act::Favorite => (Icon::Heart, if i.favorite { tr("Aus Favoriten entfernen") } else { tr("Zu Favoriten") }) };
             let c = if on { ink() } else { WHITE };
             self.g.icon(icon, d.x + 42, d.y + 35, 30, fade(c, t)); self.g.print(text, d.x + 82, d.y + 17, 29, true, fade(c, t), 0);
             self.hits.push((d, Hit::Act(n)));

@@ -15,7 +15,7 @@ impl App {
     /// The title the open page would play untouched, and its sound track.
     fn warm_for(&self) -> Option<(&Item, usize)> {
         if get(K::Instant) == 0 || self.player.is_some() || !self.signed_in || self.group.is_some() || self.wanted.is_some() { return None; }
-        if self.surprise.is_some() || self.review.is_some() || self.map.is_some() || self.form.is_some() || self.pin.is_some() || self.pairing.is_some() { return None; }
+        if self.who.is_some() || self.surprise.is_some() || self.review.is_some() || self.map.is_some() || self.form.is_some() || self.pin.is_some() || self.pairing.is_some() { return None; }
         let page = self.over.last().or_else(|| self.tabs.get(self.tab))?;
         let card = || page.rows.get(page.row).filter(|r| r.direct && !self.on_tabs).and_then(|_| page.current()).filter(|i| matches!(i.kind, Kind::Movie | Kind::Episode));
         let i = if page.detail() { page.playable() } else { card() }.filter(|i| !i.source.is_empty() && !i.clip)?;

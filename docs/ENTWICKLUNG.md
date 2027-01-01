@@ -23,10 +23,19 @@ spielt LGs Medienserver (`com.webos.media`) als Originaldatei auf der Ebene dahi
 - Wissen in der Pause (`src/know.rs`): Dreharbeiten und Hintergründe aus der deutschen Wikipedia, ohne Handlung
 - Sofortstart (`src/warm.rs`): lädt den Film schon auf seiner Seite unsichtbar vor. HDR-Filme bereitet die App nur vor,
   weil der Fernseher sonst schon auf der Filmseite das Bild umschaltet
-- Trailer (`src/trailer.rs`): eigene Dateien vom Server, sonst über die YouTube-App des Fernsehers; auch für Titel, die
+- Trailer (`src/trailer.rs`): eigene Dateien vom Server, sonst von YouTube (Fenster oder, wenn es fehlt, die YouTube-App des Fernsehers); auch für Titel, die
   noch fehlen, und für kommende aus dem Kalender. Zurück aus YouTube
   geht es über das App-Symbol, die App merkt sich die Stelle. Von selbst zurückzuspringen erlaubt webOS fremden Apps nicht. Startet YouTube dabei neu,
   fragt es zuerst nach dem Profil.
+- Trailer von YouTube laufen im Fenster einer kleinen Web-App (`trailer/`, eigenes Paket; eine native App kann keine Webseite zeigen).
+  Die Seite `src/trailer.html` liefert Cherryfin selbst über 127.0.0.1. Nur `youtube-nocookie.com` verwenden: Web-Apps teilen sich die
+  Cookies, und beim Entfernen einer App löscht webOS die Daten ihrer besuchten Seiten, auch die Anmeldung der YouTube-App.
+- Profile (`src/who.rs`): `data/session.json` hält alle Angemeldeten, jeder mit eigener Gerätenummer und eigenem Schlüssel. `who::TURN` zählt bei jedem
+  Wechsel hoch, damit späte Antworten des vorigen Kontos verfallen. Szenen, letzte Suchen und gemerkte Sprachen liegen je Person in `prefs["of"]`.
+- „Jetzt zum Ansehen da“ (`src/ready.rs`): vergleicht alle fünf Minuten die Anfragen bei Seerr mit `data/wishes.json`. Ist der Fernseher aus, meldet Seerr
+  selbst über seinen Webhook an Home Assistant; den trägt die App auf Wunsch ein und schweigt dann selbst, damit nichts doppelt kommt.
+- Neue Staffeln (`src/fresh.rs`): TVmaze über die IMDb-Nummer, Titel und Handlung in der Sprache der App von JustWatch.
+- Ein `relaunch` holt das Fenster nicht nach vorn, das macht `App::front`.
 - Kamerabild im Film (`src/cam.rs`): kommt als Startparameter von Home Assistant, steht oben rechts in der Ecke und hält
   den Film auf Wunsch an. Zurück schließt es, OK lässt den Film weiterlaufen.
 - Handy als Fernbedienung (`src/phone.html`, `src/remote.rs`): stöbern, am Fernseher starten, spulen, Ton und Untertitel

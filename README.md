@@ -13,11 +13,36 @@ The app was written entirely by Claude Code.
 
 [![Demo video](docs/demo.webp)](docs/demo.mp4)
 
-*Click the preview for the full video. All movies, shows, people and ratings in it are invented; the artwork was drawn for this demo.*
+*Click the preview for the full video (recorded with 0.9.8). All movies, shows, people and ratings in it and in the pictures are invented; the artwork was drawn for this demo.*
+
+## Special features
+
+**New in 0.9.9**
 
 | | |
 | --- | --- |
-| ![Home](docs/screens/home.jpg) | ![Movies](docs/screens/movies.jpg) |
+| ![Profiles](docs/screens/profiles.jpg) | ![Home with your own picture at the top right](docs/screens/home.jpg) |
+| **Who's watching?** Everybody in the house stays signed in and keeps their own progress, favorites, kept scenes and languages. | **One press to change over.** Your own picture at the top right opens the choice. With two people the other one is already selected. |
+| ![A requested movie has arrived](docs/screens/ready.jpg) | ![Next season on the series page](docs/screens/seasons.jpg) |
+| **Your request is here.** The TV and your phone tell you as soon as something you requested can be watched. With Seerr and Home Assistant this also works while the TV is off. | **The next season, before you have it.** A series page also shows seasons that are announced, or out but missing in your library, with dates and episodes. OK requests them through Seerr. |
+
+**Trailers inside the app**, also new: they play in a window of their own instead of the YouTube app, and the remote can pause and wind them. This needs the small second package “Cherryfin Trailer”.
+
+**Also special**
+
+- **Finer winding:** hold OK on the time line and pull up; the higher, the finer. One press takes you back after a jump.
+- **Quote search:** type a line from a movie and it starts at that point.
+- **Movie map:** wander from movies to people and on to other movies.
+- **“Surprise me”:** a few questions, one suggestion. **“Must be over by …”** only offers what still fits tonight.
+- **Missing parts:** finds the gaps in your movie series and requests them.
+- **Background facts** while a movie is paused, without spoilers, and **two subtitles** at once.
+- **The phone** types for you, works as a remote control and gets a note when the TV waits for text.
+
+## Pictures
+
+| | |
+| --- | --- |
+| ![Liquid Glass home](docs/screens/glass-home.jpg) | ![Movies](docs/screens/movies.jpg) |
 | ![Movie page](docs/screens/details.jpg) | ![Player](docs/screens/player.jpg) |
 | ![Time line with chapters and preview](docs/screens/timeline.jpg) | ![Finer winding: hold OK and pull up](docs/screens/finer.jpg) |
 | ![Request titles](docs/screens/requests.jpg) | ![Surprise me](docs/screens/surprise.jpg) |
@@ -45,7 +70,7 @@ It is built to work without root. The app is a normal webOS package, runs inside
 1. Create a free LG developer account and install the **Developer Mode** app from the LG Content Store on the TV.
 2. Sign in there, turn on **Dev Mode Status** and then **Key Server**.
 3. Install [webOS Dev Manager](https://github.com/webosbrew/dev-manager-desktop) on a computer in the same network and add the TV.
-4. Download `org.cherryfin.nativetv_<version>_arm.ipk` from [Releases](../../releases/latest) and install it in Dev Manager under **Apps**.
+4. Download `org.cherryfin.nativetv_<version>_arm.ipk` from [Releases](../../releases/latest) and install it in Dev Manager under **Apps**. For trailers inside the app also install `org.cherryfin.nativetv.trailer_<version>_all.ipk`; without it they open in the YouTube app.
 
 Extend the session in the Developer Mode app from time to time. Once it has expired, the apps installed this way are gone, including their sign-in and settings.
 
@@ -56,7 +81,7 @@ Extend the session in the Developer Mode app from time to time. Once it has expi
 
        https://raw.githubusercontent.com/NiIZen/cherryfin/main/homebrew.json
 
-3. Go back to the list, open **Cherryfin Native** and install it. Later versions show up there as an update.
+3. Go back to the list, open **Cherryfin Native** and install it. Later versions show up there as an update. **Cherryfin Trailer** in the same list plays trailers inside the app; without it they open in the YouTube app.
 
 ## First start
 
@@ -75,8 +100,9 @@ The connection to the Jellyfin server is plain **HTTP**, HTTPS is not supported 
 - Keep watching in the corner while you browse: press Back twice during a movie (once ends it)
 - Two looks: classic, or Liquid Glass with bars, buttons and windows that let the background shine through
 - “Surprise me”: a few questions, one suggestion
+- Profiles for everybody in the house, trailers inside the app, announced and missing seasons on the series page
 - Phone as remote control, SyncPlay, kids mode with PIN, yearly review
-- Optional: requests through Seerr, starting with the missing parts of your film series, calendar from Sonarr and Radarr, notifications and camera picture through Home Assistant
+- Optional: requests through Seerr with a note on the phone once the title has arrived, starting with the missing parts of your film series, calendar from Sonarr and Radarr, notifications and camera picture through Home Assistant
 
 How to connect the phone and Home Assistant, with ready-made automations: [Phone and Home Assistant](docs/PHONE-AND-HOME-ASSISTANT.md).
 
@@ -86,12 +112,12 @@ No tracking and no account with the app. For extras it asks public services, usi
 
 | Service | For |
 | --- | --- |
-| api.agregarr.org, Wikidata, api.tvmaze.com | ratings, movie series |
+| api.agregarr.org, Wikidata, api.tvmaze.com | ratings, movie series, new seasons |
 | Wikipedia (in your language) | facts while paused |
 | JustWatch, mdblist.com | rows under “Discover”, posters of missing titles |
-| api.kinocheck.com, YouTube app | trailers |
+| api.kinocheck.com, YouTube (its own player with “Cherryfin Trailer”, else the YouTube app) | trailers |
 
-Ratings, facts and the discover rows can be turned off in the settings.
+Ratings, facts, new seasons and the discover rows can be turned off in the settings.
 
 ## Building
 

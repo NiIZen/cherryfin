@@ -22,13 +22,13 @@ fn tongue(t: &str) -> Option<usize> {
     (n[best] >= 2 && n[best] > next).then_some(best)
 }
 /// Text without tags and entities, as TVmaze sends it.
-fn plain(t: &str) -> String {
+pub fn plain(t: &str) -> String {
     let (mut o, mut tag) = (String::new(), false);
     for c in t.chars() { match c { '<' => tag = true, '>' if tag => tag = false, _ if !tag => o.push(c), _ => {} } }
     for (a, b) in [("&nbsp;", " "), ("&quot;", "\""), ("&#39;", "'"), ("&lt;", "<"), ("&gt;", ">"), ("&amp;", "&")] { o = o.replace(a, b); } o.trim().into()
 }
 /// "S2 E5 · Name" as numbers.
-fn place(sub: &str) -> Option<(i64, i64)> { let mut p = sub.split_whitespace(); Some((p.next()?.strip_prefix('S')?.parse().ok()?, p.next()?.strip_prefix('E')?.parse().ok()?)) }
+pub fn place(sub: &str) -> Option<(i64, i64)> { let mut p = sub.split_whitespace(); Some((p.next()?.strip_prefix('S')?.parse().ok()?, p.next()?.strip_prefix('E')?.parse().ok()?)) }
 /// Under which name a text is kept: a title by its number, an episode by its place in the series.
 fn key(i: &Item) -> Option<String> {
     let l = lang::code();
@@ -59,13 +59,23 @@ fn from_tvmaze(imdb: &str, series: &str) -> Result<Vec<(String, String)>, String
 }
 fn tvmaze(v: &Value, series: &str) -> Vec<(String, String)> { named(v.as_array().into_iter().flatten().map(|e| (e["season"].as_i64(), e["number"].as_i64(), s(e, "summary"))), "en", series) }
 fn ask(q: String) -> Result<Value, String> { serde_json::from_slice(&web::call("https://apis.justwatch.com/graphql", None, Some(&json!({ "query": q }).to_string()), 12)?).map_err(|e| e.to_string()) }
-fn from_justwatch(show: &Item, lang: &str, series: &str) -> Result<Vec<(String, String)>, String> {
+/// Where JustWatch keeps a series.
+fn at_justwatch(show: &Item, lang: &str) -> Result<Option<Value>, String> {
     let land = lang::land();
     let v = ask(format!("query{{popularTitles(country:{land},first:8,filter:{{objectTypes:[SHOW],searchQuery:{}}}){{edges{{node{{id content(country:{land},language:\"{lang}\"){{externalIds{{tmdbId imdbId}}}}}}}}}}}}", json!(show.title)))?;
     // The very series, not one of a similar name.
     let same = |e: &Value| { let x = &e["node"]["content"]["externalIds"]; (!show.tmdb_id.is_empty() && x["tmdbId"] == show.tmdb_id.as_str()) || (!show.imdb.is_empty() && x["imdbId"] == show.imdb.as_str()) };
-    let Some(id) = v["data"]["popularTitles"]["edges"].as_array().into_iter().flatten().find(|e| same(e)).map(|e| e["node"]["id"].clone()) else { return Ok(vec![]) };
+    Ok(v["data"]["popularTitles"]["edges"].as_array().into_iter().flatten().find(|e| same(e)).map(|e| e["node"]["id"].clone()))
+}
+fn from_justwatch(show: &Item, lang: &str, series: &str) -> Result<Vec<(String, String)>, String> {
+    let land = lang::land(); let Some(id) = at_justwatch(show, lang)? else { return Ok(vec![]) };
     Ok(justwatch(&ask(format!("query{{node(id:{id}){{... on Show{{seasons{{episodes{{content(country:{land},language:\"{lang}\"){{seasonNumber episodeNumber shortDescription}}}}}}}}}}}}"))?, lang, series))
+}
+/// Names and plots of all episodes by season and number, in the language of the app.
+pub fn names(show: &Item) -> Result<HashMap<(i64, i64), (String, String)>, String> {
+    let (land, lang) = (lang::land(), lang::code()); let Some(id) = at_justwatch(show, lang)? else { return Ok(HashMap::new()) };
+    let v = ask(format!("query{{node(id:{id}){{... on Show{{seasons{{episodes{{content(country:{land},language:\"{lang}\"){{title seasonNumber episodeNumber shortDescription}}}}}}}}}}}}"))?;
+    Ok(v["data"]["node"]["seasons"].as_array().into_iter().flatten().flat_map(|x| x["episodes"].as_array().into_iter().flatten()).map(|e| &e["content"]).filter_map(|c| Some(((c["seasonNumber"].as_i64()?, c["episodeNumber"].as_i64()?), (s(c, "title"), plain(&s(c, "shortDescription")))))).collect())
 }
 fn justwatch(v: &Value, lang: &str, series: &str) -> Vec<(String, String)> {
     let l = v["data"]["node"]["seasons"].as_array().into_iter().flatten().flat_map(|x| x["episodes"].as_array().into_iter().flatten()).map(|e| &e["content"]);

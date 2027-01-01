@@ -11,6 +11,8 @@ def png(w, h, seed):
     return b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)) + chunk(b'IDAT', zlib.compress(rows, 1)) + chunk(b'IEND', b'')
 
 SOCKETS = []
+BORN = time.time(); QUICK = []; HOOK = {'enabled': False, 'types': 0, 'options': {'webhookUrl': os.environ.get('HOOK', '')}}
+READY = float(os.environ.get('READY', 1e9))  # seconds until what was asked for is there
 def tell(w, d):
     b = json.dumps(d).encode(); w.write(bytes([0x81]) + (bytes([len(b)]) if len(b) < 126 else b'\x7e' + struct.pack('>H', len(b))) + b); w.flush()
 SKEW = 5.0  # this server's clock runs ahead, so that the app has to notice
@@ -59,6 +61,11 @@ def service(path, q, key):
     if p == 'api/v3/system/status': return {'appName': name.title()}
     m = lambda i, st=0: {'id': 5000 + i, 'mediaType': 'tv' if i % 3 == 2 else 'movie', 'title': f'Wunschfilm {i}', 'name': f'Wunschserie {i}', 'overview': 'Ein Titel, den es hier noch nicht gibt.', 'releaseDate': '2025-03-01', 'firstAirDate': '2024-01-01', **({'mediaInfo': {'status': st}} if st else {})}
     if p == 'api/v1/search': return {'results': [m(i, 2 if i == 1 else 0) for i in range(6)] + [{**m(6), 'mediaInfo': {'status': 5, 'jellyfinMediaId': 'x'}}]}
+    there = lambda first=3: 5 if time.time() - BORN > READY else first
+    if p == 'api/v1/settings/notifications/webhook': return HOOK
+    if p == 'api/v1/request' and READY < 1e9: return {'results': [{'type': 'movie', 'status': 2, 'media': {'tmdbId': 5003, 'status': there()}}, {'type': 'tv', 'status': 2, 'media': {'tmdbId': 5005, 'status': 4}, 'seasons': [{'seasonNumber': 2}]}, {'type': 'movie', 'status': 2, 'media': {'tmdbId': 5006, 'status': 5}}]}
+    if p == 'api/v1/movie/5003': return m(3, there())
+    if p == 'api/v1/tv/5005': return {**m(5), 'mediaInfo': {'status': 4, 'seasons': [{'seasonNumber': 1, 'status': 5}, {'seasonNumber': 2, 'status': there()}]}}
     if p == 'api/v1/request': return {'results': [{'type': 'movie', 'status': 2, 'media': {'tmdbId': 5000 + i, 'status': 3}} for i in (3, 4)]}
     if p.startswith('api/v1/collection/'): return {'name': 'Der lange Weg Filmreihe', 'parts': [{'id': 700 + i, 'mediaType': 'movie', 'title': f'Der lange Weg {i + 1}', 'releaseDate': f'{y}-05-01' if y else ''} for i, y in enumerate((1990, 1991, 2004, 2031, 0))] + [{'id': 7900 + y, 'mediaType': 'movie', 'title': f'Der lange Weg: {n}', 'releaseDate': f'{y}-05-01'} for y, n in ((2008, 'Heimkehr'), (2012, 'Nordwind'))] * bool(os.environ.get('GAPS'))}
     if p.startswith(('api/v1/movie/', 'api/v1/tv/')): return m(int(p.rsplit('/', 1)[1]) - 5000)
@@ -82,11 +89,12 @@ def episode(s, n, details=False):
         'Overview': 'Im Leuchtturm brennt wieder Licht, obwohl er seit Jahren leer steht.', 'UserData': {'PlaybackPositionTicks': 0, 'Played': s == 1 and n < 3}}
     if details: e['MediaSources'] = movie(0)['MediaSources']
     return e
-SERIES = {'Id': 'x1', 'ProviderIds': {'Tmdb': '901'}, 'OfficialRating': 'FSK-6', 'ImageTags': {'Primary': 'x'}, 'Genres': ['Mystery'], 'People': PEOPLE[:5], 'Type': 'Series', 'Name': 'Leuchtfeuer', 'ProductionYear': 2021, 'BackdropImageTags': ['x'], 'Overview': 'Eine Insel, ein Turm und zu viele Geheimnisse.'}
+SERIES = {'Id': 'x1', 'ProviderIds': {'Tmdb': '901'} | ({'Imdb': os.environ['SHOW'].split(',')[0], 'Tmdb': os.environ['SHOW'].split(',')[1]} if os.environ.get('SHOW') else {}), 'OfficialRating': 'FSK-6', 'ImageTags': {'Primary': 'x'}, 'Genres': ['Mystery'], 'People': PEOPLE[:5], 'Type': 'Series', 'Name': (os.environ.get('SHOW') or ',,Leuchtfeuer').split(',')[2], 'ProductionYear': 2021, 'BackdropImageTags': ['x'], 'Overview': 'Eine Insel, ein Turm und zu viele Geheimnisse.'}
 ORDER = [(s, n) for s in (1, 2) for n in range(1, 9)]
 
 class H(http.server.BaseHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
+    def guest(self): return 'guesttoken' in (self.headers.get('Authorization') or '')
     def out(self, body, kind='application/json', code=200, head=()):
         b = body if isinstance(body, bytes) else json.dumps(body).encode()
         self.send_response(code); self.send_header('Content-Type', kind); self.send_header('Content-Length', str(len(b)))
@@ -127,10 +135,12 @@ class H(http.server.BaseHTTPRequestHandler):
         if path.endswith('/LocalTrailers'): return self.out([movie(6) | {'Id': 't1', 'Type': 'Trailer', 'Name': 'trailer'}])
         if path == '/Items' and 'isPlayed=true' in p.query and 'Movie,Episode' in p.query: return self.out({'Items': watched()})
         if path == '/Items' and 'ids=' in p.query: return self.out({'Items': [{'Id': i, 'People': PEOPLE[n % 3:n % 3 + 4]} for n, i in enumerate(parse_qs(p.query)['ids'][0].split(','))]})
-        if path == '/QuickConnect/Connect': return self.out({'Authenticated': 'manual' not in sys.argv})
+        if path == '/QuickConnect/Connect': QUICK.append(1); return self.out({'Authenticated': 'manual' not in sys.argv and len(QUICK) == 1})
         if path == '/System/Info/Public': return self.out({'ServerName': 'Testserver'})
-        if path == '/Users/Public': return self.out([{'Id': 'u1', 'Name': 'Mara', 'HasPassword': True}, {'Id': 'u2', 'Name': 'Gast', 'HasPassword': False}])
+        if path == '/Users/Public': return self.out([{'Id': 'u1', 'Name': 'Mara', 'HasPassword': True, 'PrimaryImageTag': 'x'}, {'Id': 'u2', 'Name': 'Gast', 'HasPassword': False}, {'Id': 'u3', 'Name': 'Jonas', 'HasPassword': True}])
         if path == '/Persons': return self.out({'Items': [{'Id': 'p1', 'Type': 'Person', 'Name': 'Jonas Petersen', 'ImageTags': {'Primary': 'x'}}]})
+        if path == '/ha/manifest.json': return self.out({'name': 'Home Assistant'})
+        if path == '/UserItems/Resume' and self.guest(): return self.out({'Items': [movie(6, 900000000)]})
         if path == '/UserItems/Resume': return self.out({'Items': [movie(3, 600000000), {'Id': 'e1', 'Type': 'Episode', 'Name': 'Ankunft', 'SeriesName': 'Leuchtfeuer', 'SeriesId': 'x1', 'ParentIndexNumber': 1, 'IndexNumber': 2, 'RunTimeTicks': 27000000000, 'ParentBackdropItemId': 'x1', 'Overview': 'Kurz.', 'UserData': {'PlaybackPositionTicks': 9000000000}}]})
         if path == '/Shows/NextUp': return self.out({'Items': [episode(1, 3, True)]})
         if path == '/Shows/x1/Episodes':
@@ -139,7 +149,7 @@ class H(http.server.BaseHTTPRequestHandler):
         if path.startswith('/MediaSegments/'): return self.out({'Items': [{'Type': 'Intro', 'StartTicks': 30000000, 'EndTicks': 250000000}, {'Type': 'Outro', 'StartTicks': 650000000}] if path.endswith('e1x3') else []})
         if path == '/Genres': return self.out({'Items': [{'Id': f'g{n}', 'Type': 'Genre', 'Name': t} for n, t in enumerate(['Abenteuer', 'Animation', 'Dokumentarfilm', 'Drama', 'Familie', 'Komödie', 'Krimi', 'Science Fiction', 'Thriller', 'Western'])]})
         if path.endswith('/Similar'): return self.out({'Items': [movie(i) for i in range(20, 32)]})
-        if path == '/Users/Me': return self.out({'Policy': {'IsAdministrator': True}})
+        if path == '/Users/Me': return self.out({**({'Name': 'Gast'} if self.guest() else {'Name': 'Mara', 'PrimaryImageTag': 'x'}), 'Policy': {'IsAdministrator': True}})
         if path.endswith('/RemoteImages'):
             k = p.query.split('type=')[1].split('&')[0]; me = f'http://{self.headers["Host"]}'
             return self.out({'Images': [{'Url': f'{me}/Images/{"Primary" if k == "Primary" else "Backdrop"}/{k}{n}', 'Type': k, 'Language': ['de', 'en', None][n % 3], 'Width': 2000, 'Height': 3000, 'ProviderName': 'TheMovieDb'} for n in range(17)]})
@@ -185,6 +195,10 @@ class H(http.server.BaseHTTPRequestHandler):
         if '/Rating' in self.path: print('unrate', self.path.split('?')[0], flush=True); return self.out({})
         self.mark(False)
     def do_POST(self):
+        if self.path.startswith('/ha/') or '/notifications/webhook' in self.path:
+            b = self.rfile.read(int(self.headers.get('Content-Length') or 0)).decode(); print('hook', self.path, b, flush=True)
+            if self.path.endswith('/webhook'): HOOK.update(json.loads(b))
+            return self.out({})
         if self.path.startswith('/seerr/') or '/UserData' in self.path: print('post', self.path.split('?')[0], self.rfile.read(int(self.headers.get('Content-Length') or 0)).decode(), flush=True); return self.out({}, code=201)
         if '/RemoteSearch/Subtitles/' in self.path:
             i = self.path.split('/')[2]; FETCHED.setdefault(i, []).append('Deutsch - SUBRIP - Extern'); print('subtitle load', self.path, flush=True); return self.out({})
@@ -197,7 +211,7 @@ class H(http.server.BaseHTTPRequestHandler):
         if self.path == '/QuickConnect/Initiate': return self.out({'Code': '123456', 'Secret': 'mock'})
         if self.path.endswith('AuthenticateByName'):
             d = json.loads(b); ok = d.get('Pw') == ('' if d.get('Username') == 'Gast' else 'test1'); print('login', d.get('Username'), ok, flush=True)
-            return self.out({'AccessToken': 'mocktoken', 'User': {'Id': 'u1'}}, code=200 if ok else 401)
+            g = d.get('Username') == 'Gast'; return self.out({'AccessToken': 'guesttoken' if g else 'mocktoken', 'User': {'Id': 'u2' if g else 'u1'}}, code=200 if ok else 401)
         if self.path.endswith('AuthenticateWithQuickConnect'): return self.out({'AccessToken': 'mocktoken', 'User': {'Id': 'u1'}})
         if self.path.startswith('/SyncPlay/'):
             self.send_response(204); self.send_header('Content-Length', '0'); self.end_headers(); return syncplay(self.path.split('/')[2], json.loads(b or b'{}'))

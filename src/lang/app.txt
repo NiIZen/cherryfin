@@ -78,6 +78,7 @@ Staffeln|seasons|saisons|temporadas|stagioni|seizoenen
 Staffel {}|Season {}|Saison {}|Temporada {}|Stagione {}|Seizoen {}
 Extras|Extras|Bonus|Extras|Extra|Extra’s
 Folge|Episode|Épisode|Episodio|Episodio|Aflevering
+Folge {}|Episode {}|Épisode {}|Episodio {}|Episodio {}|Aflevering {}
 Folgen|Episodes|Épisodes|Episodios|Episodi|Afleveringen
 Folgenlänge|Episode length|Durée des épisodes|Duración del episodio|Durata degli episodi|Lengte per aflevering
 Freigabe|Age rating|Classification|Clasificación|Classificazione|Leeftijd
@@ -179,6 +180,8 @@ vollständig|complete|complète|completa|completa|compleet
 1 Teil fehlt|1 part missing|1 film manquant|falta 1 parte|manca 1 parte|1 deel ontbreekt
 {} Teile fehlen|{} parts missing|{} films manquants|faltan {} partes|mancano {} parti|{} delen ontbreken
 Angekündigt|Announced|Annoncé|Anunciada|Annunciato|Aangekondigd
+Ab {}|From {}|À partir du {}|A partir del {}|Dal {}|Vanaf {}
+Noch nicht in deiner Bibliothek|Not in your library yet|Pas encore dans votre médiathèque|Aún no está en tu biblioteca|Non ancora nella tua libreria|Nog niet in je bibliotheek
 Kommt {}|Coming {}|Prévu en {}|Llega en {}|In arrivo nel {}|Komt in {}
 Filmreihen werden verglichen. Beim ersten Mal dauert das etwas|Comparing movie series. The first time takes a while|Comparaison des sagas. La première fois, cela prend un peu de temps|Comparando sagas. La primera vez tarda un poco|Confronto delle saghe. La prima volta richiede un po’ di tempo|Filmreeksen worden vergeleken. De eerste keer duurt dat even
 Alle deine Filmreihen sind vollständig|All your movie series are complete|Toutes vos sagas sont complètes|Todas tus sagas están completas|Tutte le tue saghe sono complete|Al je filmreeksen zijn compleet
@@ -449,6 +452,24 @@ Warte auf die anderen …|Waiting for the others …|En attente des autres …|E
 Trailer|Trailer|Bande-annonce|Tráiler|Trailer|Trailer
 Zu diesem Titel gibt es keinen Trailer|There is no trailer for this title|Aucune bande-annonce pour ce titre|No hay tráiler de este título|Non c’è un trailer per questo titolo|Er is geen trailer voor deze titel
 Trailer wird gesucht …|Looking for a trailer …|Recherche de la bande-annonce …|Buscando el tráiler …|Ricerca del trailer …|Trailer wordt gezocht …
+Wer schaut?|Who’s watching?|Qui regarde ?|¿Quién está viendo?|Chi guarda?|Wie kijkt er?
+Profil|Profile|Profil|Perfil|Profilo|Profiel
+Anderes Konto|Another account|Autre compte|Otra cuenta|Altro account|Ander account
+Noch nicht angemeldet|Not signed in yet|Pas encore connecté|Aún sin iniciar sesión|Accesso non ancora effettuato|Nog niet aangemeld
+Abmelden nimmt ein Profil hier heraus: Einstellungen, Server und App|Signing out removes a profile here: Settings, Server and app|Se déconnecter retire un profil d’ici : Réglages, Serveur et application|Cerrar sesión quita un perfil de aquí: Ajustes, Servidor y aplicación|Uscire rimuove un profilo da qui: Impostazioni, Server e app|Afmelden haalt een profiel hier weg: Instellingen, Server en app
+{0}, Staffel {1}|{0}, season {1}|{0}, saison {1}|{0}, temporada {1}|{0}, stagione {1}|{0}, seizoen {1}
+{}: erste Folgen|{}: first episodes|{} : premiers épisodes|{}: primeros episodios|{}: primi episodi|{}: eerste afleveringen
+Jetzt zum Ansehen da|Ready to watch|Prêt à regarder|Listo para ver|Pronto da guardare|Klaar om te kijken
+Jetzt zum Ansehen da: {}|Ready to watch: {}|Prêt à regarder : {}|Listo para ver: {}|Pronto da guardare: {}|Klaar om te kijken: {}
+Erste Folgen sind da: {}|First episodes are here: {}|Premiers épisodes disponibles : {}|Ya están los primeros episodios: {}|Primi episodi disponibili: {}|Eerste afleveringen zijn er: {}
+{} angefragte Titel sind jetzt da|{} requested titles are ready to watch|{} titres demandés sont prêts à regarder|{} títulos solicitados ya están listos|{} titoli richiesti sono pronti|{} aangevraagde titels zijn er nu
+Dafür braucht es den API-Schlüssel eines Seerr-Administrators|This needs the API key of a Seerr administrator|Il faut la clé API d’un administrateur Seerr|Hace falta la clave API de un administrador de Seerr|Serve la chiave API di un amministratore di Seerr|Hiervoor is de API-sleutel van een Seerr-beheerder nodig
+In Seerr ist schon ein anderer Webhook eingetragen. Er bleibt, wie er ist|Seerr already has another webhook. It stays as it is|Seerr a déjà un autre webhook. Il reste tel quel|Seerr ya tiene otro webhook. Se queda como está|In Seerr c’è già un altro webhook. Resta com’è|In Seerr staat al een andere webhook. Die blijft zoals hij is
+Dafür zuerst Seerr und Home Assistant verbinden|Connect Seerr and Home Assistant first|Connectez d’abord Seerr et Home Assistant|Conecta primero Seerr y Home Assistant|Collega prima Seerr e Home Assistant|Verbind eerst Seerr en Home Assistant
+Seerr wird eingerichtet …|Setting up Seerr …|Configuration de Seerr …|Configurando Seerr …|Configurazione di Seerr …|Seerr wordt ingesteld …
+Eingerichtet. Gleich kommt eine Testmitteilung aufs Handy|Done. A test notification will reach the phone shortly|C’est fait. Une notification de test arrive sur le téléphone|Listo. En breve llegará un aviso de prueba al móvil|Fatto. A breve arriva una notifica di prova sul telefono|Ingesteld. Er komt zo een testmelding op de telefoon
+Staffel {} anfragen|Request season {}|Demander la saison {}|Solicitar la temporada {}|Richiedi la stagione {}|Seizoen {} aanvragen
+Trailer startet …|Trailer is starting …|La bande-annonce démarre …|El tráiler está empezando …|Il trailer sta per partire …|Trailer start …
 Trailer startet in YouTube …|Trailer starts in YouTube …|La bande-annonce démarre dans YouTube …|El tráiler empieza en YouTube …|Il trailer parte su YouTube …|Trailer start in YouTube …
 Die YouTube-App fehlt auf diesem Fernseher|The YouTube app is missing on this TV|L’application YouTube manque sur ce téléviseur|Falta la aplicación de YouTube en este televisor|L’app YouTube manca su questo televisore|De YouTube-app ontbreekt op deze tv
 # -- pages and player

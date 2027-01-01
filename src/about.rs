@@ -9,7 +9,7 @@ pub struct Sheet { pub item: Option<Item>, pub on: bool, pub from: Rect, pub ope
 
 pub const MONTHS: [&str; 12] = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 /// "2003-06-05T…" as "5. Juni 2003".
-fn date(t: &str) -> String {
+pub fn date(t: &str) -> String {
     let n: Vec<usize> = t.split('T').next().unwrap_or("").split('-').filter_map(|x| x.parse().ok()).collect();
     match n[..] { [y, m @ 1..=12, d] if y > 1 => tf("{}. {} {}", &[&d, &tr(MONTHS[m - 1]), &y]), _ => String::new() }
 }

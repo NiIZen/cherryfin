@@ -51,6 +51,7 @@ dylib!(Sdl, ["libSDL2-2.0.so.0"];
     SDL_GL_SetAttribute(c_int, c_int) -> c_int;
     SDL_CreateWindow(S, c_int, c_int, c_int, c_int, u32) -> P;
     SDL_CreateRenderer(P, c_int, u32) -> P;
+    SDL_ShowWindow(P); SDL_RestoreWindow(P); SDL_RaiseWindow(P);
     SDL_SetRenderDrawBlendMode(P, c_int) -> c_int;
     SDL_SetRenderDrawColor(P, u8, u8, u8, u8) -> c_int;
     SDL_RenderClear(P) -> c_int;

@@ -30,9 +30,9 @@ impl App {
         let busy = self.phone.as_ref().is_some_and(|p| p.watched()) || field == "search" && !self.search.text.is_empty();
         match self.push.step(field, Instant::now(), busy) { Do::Send => self.push_call(note(field, &url)), Do::Clear => self.push_call(json!({ "open": false })), Do::Nothing => {} }
     }
-    fn push_call(&self, v: Value) {
+    pub fn push_call(&self, v: Value) {
         let Some(s) = self.services.0[HOME].clone() else { return };
-        log!("phone note: {}", if v["open"] == true { v["title"].as_str().unwrap_or("") } else { "taken back" });
+        log!("phone note: {}", if v["open"] == true || v["ready"] == true { v["title"].as_str().unwrap_or("") } else { "taken back" });
         thread::spawn(move || if let Err(e) = web::call(&format!("{}/api/webhook/{}", s.url, s.key), None, Some(&v.to_string()), 5) { log!("phone note: {e}"); });
     }
     /// The app closes: no note stays behind.

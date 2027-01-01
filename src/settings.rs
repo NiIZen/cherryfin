@@ -132,6 +132,9 @@ settings! {
     ListMeter "IMDb MovieMeter" "Die meistgesuchten Filme der Woche" 0 ONOFF;
     ListTmdbMovies "Beliebte Filme bei TMDb" "" 1 ONOFF;
     ListTmdbSeries "Beliebte Serien bei TMDb" "" 0 ONOFF;
+    Seasons "Neue Staffeln auf der Serienseite" "Angekündigte und erschienene, die noch nicht in deiner Bibliothek sind" 1 ONOFF;
+    Ready "Mitteilung, wenn Angefragtes da ist" "Am Fernseher, und am Handy über Home Assistant" 1 ONOFF;
+    Ask "Beim Öffnen fragen, wer schaut" "Ab zwei Profilen" 0 ONOFF;
     Missing "Fehlende Titel zeigen" "Stehen hinter denen, die du schon hast" 1 ONOFF;
     Ahead "Kalender zeigt die nächsten" "" 21 &[(7, "7 Tage"), (14, "2 Wochen"), (21, "3 Wochen"), (42, "6 Wochen")];
 
@@ -197,12 +200,13 @@ pub fn sorting(k: K) -> String {
 pub enum Line { Head(&'static str), Set(K), Do(Job), Info(&'static str, String), /// Connects another service: title and how it stands.
     Link(Job, &'static str, String) }
 #[derive(Clone, Copy, PartialEq, Debug)]
-pub enum Job { Refresh, Pictures, Reset, SignOut, Kids, Pin, Phone, PhoneOff, Service(usize) }
+pub enum Job { Refresh, Pictures, Reset, SignOut, Kids, Pin, Phone, PhoneOff, Service(usize), Who, Tell }
 impl Job {
     pub fn text(self) -> (&'static str, &'static str) { let (a, b) = self.words(); (tr(a), tr(b)) }
     fn words(self) -> (&'static str, &'static str) { match self {
         Job::Refresh => ("Bibliothek neu laden", "Holt alle Listen frisch vom Server"), Job::Pictures => ("Bilder neu laden", "Leert den Zwischenspeicher der App"),
         Job::Phone => ("Handy verbinden", "Als Fernbedienung und zum Aussuchen"), Job::PhoneOff => ("Handy trennen", "Der bisherige Code gilt dann nicht mehr"),
+        Job::Who => ("Profil wechseln", "Jeder behält seinen eigenen Stand, ohne sich neu anzumelden"), Job::Tell => ("Auch bei ausgeschaltetem Fernseher melden", "Richtet in Seerr eine Mitteilung an Home Assistant ein"),
         Job::Service(_) => ("", ""), Job::Kids => ("Kindermodus starten", "Bleibt an, bis jemand oben rechts die PIN eingibt"), Job::Pin => ("PIN festlegen oder ändern", "Vier Ziffern"),
         Job::Reset => ("Alle Einstellungen zurücksetzen", "Anmeldung und gemerkte Sprachen bleiben"), Job::SignOut => ("Abmelden", "Die App vergisst deinen Zugang zum Server") } }
     pub fn risky(self) -> bool { matches!(self, Job::Reset | Job::SignOut) }
@@ -227,10 +231,10 @@ pub fn lines(part: usize, about: &[(&'static str, String)]) -> Vec<Line> {
         7 => { add("Auswahl", of(&[Subs, SubLang])); add("Aussehen von Text-Untertiteln", of(&[SubSize, SubColor, SubBold, SubEdge, SubBox, SubPlace])); add("Alle Untertitel", of(&[SubAlpha, SubDelay])); add("Szenensuche", vec![Set(Quotes), Info(tr(SAID), about.iter().find(|a| a.0 == SAID).map_or(String::new(), |a| a.1.clone()))]); }
         8 => {
             add("Dienste in deinem Netz", about.iter().filter_map(|(a, b)| crate::discover::NAMES.iter().position(|n| n == a).filter(|n| *n != crate::discover::HOME).map(|n| Link(Job::Service(n), a, b.clone()))).collect());
-            add("Reihen", of(&crate::discover::LISTS)); add("Verhalten", of(&[Missing, Ahead]));
+            add("Wenn etwas Angefragtes da ist", vec![Set(Ready), Do(Job::Tell)]); add("Reihen", of(&crate::discover::LISTS)); add("Verhalten", of(&[Seasons, Missing, Ahead]));
         }
         9 => { add("Kindermodus", vec![Do(Job::Kids), Do(Job::Pin)]); add("Was Kinder sehen", of(&[KidsAge, KidsOpen, KidsStop])); }
-        _ => { add("Verbindung", about.iter().filter(|a| !crate::discover::NAMES.contains(&a.0) && a.0 != SAID).map(|(a, b)| Info(a, b.clone())).collect()); add("Handy und andere Geräte", vec![Do(Job::Phone), Do(Job::PhoneOff), Set(Remote), Set(Push), Link(Job::Service(crate::discover::HOME), "Home Assistant", about.iter().find(|a| a.0 == "Home Assistant").map_or(String::new(), |a| a.1.clone()))]); add("Aufräumen", vec![Do(Job::Refresh), Do(Job::Pictures), Do(Job::Reset), Do(Job::SignOut)]);
+        _ => { add("Profile", vec![Do(Job::Who), Set(Ask)]); add("Verbindung", about.iter().filter(|a| !crate::discover::NAMES.contains(&a.0) && a.0 != SAID).map(|(a, b)| Info(a, b.clone())).collect()); add("Handy und andere Geräte", vec![Do(Job::Phone), Do(Job::PhoneOff), Set(Remote), Set(Push), Link(Job::Service(crate::discover::HOME), "Home Assistant", about.iter().find(|a| a.0 == "Home Assistant").map_or(String::new(), |a| a.1.clone()))]); add("Aufräumen", vec![Do(Job::Refresh), Do(Job::Pictures), Do(Job::Reset), Do(Job::SignOut)]);
             add("Fernbedienung", [("OK lange halten", "Menü zu einem Titel"), ("Hoch im Film", "Zeitleiste und Optionen ein und aus"), ("Zurück im Film", "Einmal: beenden, zweimal: klein weiterschauen"), ("Blaue Taste", "Film klein oder groß"), ("Gelbe Taste im Film", "Szene merken"), ("Links von „Start“", "Suche, noch einmal links Einstellungen"), ("Zeiger am Bildrand", "Reihen und Seiten laufen weiter")].map(|(a, b)| Info(tr(a), tr(b).into())).to_vec()); }
     }
     out
@@ -311,6 +315,7 @@ mod tests {
         p.step(Key::Up, &l); p.step(Key::Ok, &l); assert_eq!(p.pick, Some(0)); p.step(Key::Up, &l); assert_eq!(p.pick, Some(12)); p.step(Key::Back, &l); assert!(p.pick.is_none() && p.right);
         assert_eq!(p.step(Key::Up, &l), Did::Leave); p.step(Key::Back, &l); assert!(!p.right);
         let l = lines(10, &[("Server", "x".into())]); let mut p = Panel { part: 10, ..Default::default() }; p.step(Key::Ok, &l);
+        assert_eq!(p.step(Key::Ok, &l), Did::Do(Job::Who)); p.step(Key::Down, &l); p.step(Key::Down, &l);
         assert_eq!(p.step(Key::Ok, &l), Did::Do(Job::Phone)); for _ in 0..5 { p.step(Key::Down, &l); } assert_eq!(p.step(Key::Ok, &l), Did::Do(Job::Refresh)); p.step(Key::Down, &l); p.step(Key::Down, &l); assert_eq!(p.step(Key::Ok, &l), Did::Moved); assert_eq!(p.step(Key::Ok, &l), Did::Do(Job::Reset));
     }
 }
